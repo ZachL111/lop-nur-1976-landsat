@@ -5,6 +5,7 @@
     python code/fetch.py bands          bands 4, 6 and 7 of the usable pictures among them that show at least 45 % of the inner circle (Test 4)
     python code/fetch.py weather        ERA5 at the patch and station reports around it (Test 4)
     python code/fetch.py kh9            public previews of the KH-9 frames listed in data/manifest/kh9_frames.json (Test 8, Addendum 2)
+    python code/fetch.py kh9b           those of data/manifest/kh9_frames2.json (Test 7, second part, Addendum 4)
 
 Collection 2 comes from the copy on Microsoft Planetary Computer, which needs no account, only a public read key that anyone can ask for.
 Collection 1 comes from Google's public Landsat bucket. Both are products of the US Geological Survey."""
@@ -86,8 +87,8 @@ def main(what):
             jobs.append((f"https://archive-api.open-meteo.com/v1/archive?{q}&{span}", f"weather/era5_{name}.json", False))
         for st in "51463 51467 51495 51573 51656 51765 51777 51828 51886 52203 52418".split():
             jobs += [(f"https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/{y}/{st}099999.csv", f"weather/gsod_{y}_{st}.csv", False) for y in (1973, 1976, 1977)]
-    elif what == "kh9":
-        for e, d in json.loads((ROOT / "data/manifest/kh9_frames.json").read_text()).items():
+    elif what in ("kh9", "kh9b"):
+        for e, d in json.loads((ROOT / f"data/manifest/kh9_frames{'2' if what == 'kh9b' else ''}.json").read_text()).items():
             jobs.append((d["browse"], f"kh9/{e}.jpg", False))
     with cf.ThreadPoolExecutor(12) as pool:
         done = list(pool.map(lambda j: save(*j), jobs))

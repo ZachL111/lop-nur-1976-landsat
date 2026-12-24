@@ -181,6 +181,17 @@
  "share_of_window_within_8_km_of_G0": 0.033523333333333336,
  "factor_from_the_area": 29.829969175698515,
  "factor_in_the_rules": 30.0,
+ "even_ground": {
+  "spread_at_the_centre_pct": 10.510000228881836,
+  "factor": {
+   "16": 28.96319018404908,
+   "12": 19.659259259259258
+  },
+  "probability_with_the_smaller_factor": {
+   "central": 0.9721937879645962,
+   "strict": 0.9201813617525654
+  }
+ },
  "without_the_book": {
   "central": 0.8421561980862086,
   "strict": 0.6375803690019551,

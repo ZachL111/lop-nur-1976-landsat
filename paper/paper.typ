@@ -24,7 +24,7 @@
 // a number stays on one line with its unit, a name with its number
 #show regex("\d (%|(km|m|cm|mm|µm|m/s|h|UTC|N|E|kilotons|megatons?|degrees|days|dollars)\b)"): it => it.text.replace(" ", sym.space.nobreak)
 #show regex("(Landsat|Opus|Tests?|bands?|Collection) \d"): it => it.text.replace(" ", sym.space.nobreak)
-#show regex("± \d"): it => it.text.replace(" ", sym.space.nobreak)
+#show regex("[\d.]+ ± [\d.]+"): it => it.text.replace(" ", sym.space.nobreak)
 #set table(stroke: none, inset: (x: 5pt, y: 4pt), align: left)
 #show table: set par(justify: false)
 #set figure(gap: 0.7em, placement: auto)
@@ -32,7 +32,7 @@
 #align(center)[
   #text(8.5pt, fill: rgb("#666666"))[Preprint, not peer reviewed #sym.dot.c #meta.date]
   #std.v(0.4em)
-  #text(16pt, weight: "bold")[#meta.title.replace("'", "’")]
+  #text(16pt, weight: "bold")[#meta.title.replace("'", "’").replace("17 November 1976", "17\u{a0}November\u{a0}1976")]
   #std.v(0.2em)
   #text(11pt)[#meta.author]
   #linebreak()
@@ -190,7 +190,7 @@ Test 6 is UNCLEAR. A new session of the AI got the #v("68", "summary/blind_look/
 
 The verdict is SUPPORTED (@tab-odds). Both counts are above #f("90", "rules") %, and no test failed. It is not firm. Without the book the values are #v("84", "summary/without_the_book/central", scale: 100), #v("64", "summary/without_the_book/strict", scale: 100) and #v("6", "summary/without_the_book/least", scale: 100) %, and the verdict was UNDETERMINED. P moves the result most. At its less favourable end alone it brings the first count to #v("89.9", "verdict/one_number_changed/P", scale: 100) %, m to #v("95.5", "verdict/one_number_changed/m", scale: 100) %, w to #v("93.5", "verdict/one_number_changed/w", scale: 100) %, and less weight for the passed tests to #v("92.3", "verdict/one_number_changed/tests", scale: 100) %. The stricter count falls to #v("74.6", "summary/strict_one_number_changed/P", scale: 100) % with P, to #v("87.6", "summary/strict_one_number_changed/m", scale: 100) % with m and to #v("79.7", "summary/strict_one_number_changed/tests", scale: 100) % with less weight for the tests. So somebody who thinks that the place spoke against the test before the book, or that such a test leaves a mark in only one case of ten, will not call the claim supported.
 
-P and the pass of Test 7 together give a factor of #v("30", "summary/factor_in_the_rules"). We checked it afterwards in another way. If a natural patch could lie anywhere in the window with the same chance, its centre would be within #f("8", "rules") km of G0 in #v("3.4", "summary/share_of_window_within_8_km_of_G0", scale: 100) % of all cases, and that is the same factor. If nature prefers this plain, the factor is smaller.
+P and the pass of Test 7 together give a factor of #v("30", "summary/factor_in_the_rules"). We checked it afterwards in another way. If a natural patch could lie anywhere in the window with the same chance, its centre would be within #f("8", "rules") km of G0 in #v("3.4", "summary/share_of_window_within_8_km_of_G0", scale: 100) % of all cases, and that is the same factor. If only ground as even as in Test 5 can carry a patch, the factor is #v("29", "summary/even_ground/factor/16"). If the ground must be nearly as even as here, it is #v("20", "summary/even_ground/factor/12"), and the stricter value is #v("92", "summary/even_ground/probability_with_the_smaller_factor/strict", scale: 100) %. If nature prefers this plain for other reasons, the factor is smaller still.
 
 = What speaks against it
 
@@ -217,10 +217,10 @@ Everything is at #link(meta.repo). One command, rebuild.sh, works out the result
 // REFERENCES
 #pagebreak(weak: true)
 #heading(numbering: none)[References]
-#set text(7.6pt)
+#set text(8.2pt)
 #set par(justify: false, leading: 0.44em, spacing: 0.48em)
-#columns(2, gutter: 1.4em)[
-  #for (i, r) in REFS.enumerate() [
-    #block(above: 0.42em, breakable: false)[#grid(columns: (1.8em, 1fr), [#(i + 1).], [#r.text #link(r.url)])#label("ref" + str(i + 1))]
-  ]
+#let half = calc.ceil(REFS.len() / 2)
+#let list(from, to) = for (i, r) in REFS.enumerate().slice(from, to) [
+  #block(above: 0.62em, breakable: false)[#grid(columns: (1.8em, 1fr), [#(i + 1).], [#r.text #link(r.url)])#label("ref" + str(i + 1))]
 ]
+#grid(columns: (1fr, 1fr), gutter: 1.6em, list(0, half), list(half, REFS.len()))

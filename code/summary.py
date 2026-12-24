@@ -92,6 +92,11 @@ def main():
     out["share_of_window_within_8_km_of_G0"] = float((r <= 8).mean())
     out["factor_from_the_area"] = float(1 / (r <= 8).mean())
     out["factor_in_the_rules"] = verdict.P[0] * verdict.NUMBERS["test7"]["PASS"]
+    # the same if it can only lie on ground as even as Test 5 demands (16 %), or nearly as even as the patch itself (12 %)
+    z = np.load(mss.KEPT / "even_ground.npz")
+    e, n = np.meshgrid(z["east"], z["north"])
+    near = np.hypot(e - xy["G0"][0], n - xy["G0"][1]) <= 8000
+    out["even_ground"] = dict(spread_at_the_centre_pct=float(z["spread_pct"][e.shape[0] // 2, e.shape[1] // 2]), factor={str(k): float((z["spread_pct"] <= k).sum() / ((z["spread_pct"] <= k) & near).sum()) for k in (16, 12)})
 
     # the odds without the book, and with the checks made afterwards counted as passes
     res, w = verdict.results(), verdict.rates()
@@ -107,6 +112,7 @@ def main():
     out["if_tests_3_and_8_had_passed"] = three({**res, "test3": "PASS", "test8": "PASS"})
     out["strict_one_number_changed"] = {"m": verdict.share(verdict.odds(res, verdict.M[1], verdict.P[0], w[2])), "P": verdict.share(verdict.odds(res, verdict.M[0], verdict.P[1], w[2])), "tests": verdict.share(verdict.odds(res, verdict.M[0], verdict.P[0], w[2], True))}
     out["odds"] = dict(central=verdict.odds(res, verdict.M[0], verdict.P[0], w[0]), strict=verdict.odds(res, verdict.M[0], verdict.P[0], w[2]))
+    out["even_ground"]["probability_with_the_smaller_factor"] = {k: verdict.share(v * out["even_ground"]["factor"]["12"] / out["factor_in_the_rules"]) for k, v in out["odds"].items()}
     out["tests"] = len(res)
     out["passed"] = sum(v == "PASS" for v in res.values())
     out["unclear"] = sum(v == "UNCLEAR" for v in res.values())

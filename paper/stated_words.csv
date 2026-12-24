@@ -1,4 +1,5 @@
 text,phrase,times,place
+paper,ground as even as in Test 5 can carry,1,PREDICTIONS.md: the ground is as even as at the patch (standard deviation within 10 km at most 16 % of the mean)
 paper,"the second all, and the third takes the upper limit",1,"code/verdict.py: w, chance that nature puts such a patch into the window"
 paper,November 1976 China made its largest nuclear test,1,"PREDICTIONS.md: took place in between, on 17 November 1976"
 paper,We checked that claim with eight tests,1,results/summary/tests

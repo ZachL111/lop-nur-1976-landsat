@@ -16,7 +16,7 @@ pct = lambda v: f"{100 * v:.1f} %" if v >= 0.895 or v < 0.10 else f"{100 * v:.0f
 
 HEAD = {
     "CONFIRMED": "The test of 17 November 1976 made the patch, by the rules fixed before the work.",
-    "SUPPORTED": "The test of 17 November 1976 very probably made the patch.",
+    "SUPPORTED": "The test of 17 November 1976 probably made the patch, but this is not confirmed.",
     "UNDETERMINED": "The change of the ground is real, but we cannot show that the test made it.",
     "REFUTED": "The change of the ground is real, but the test very probably did not make it.",
     "NO VERDICT": "The change is not in the original files."}
@@ -105,7 +105,7 @@ On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in
 
 - **The change is real.** It is in the original files in two versions ({t1['collection2']['as_they_are']['B5']['contrast_pct']:+.2f} and {t1['collection1']['as_they_are']['B5']['contrast_pct']:+.2f} %). On {pl['test2']['n']} other dates the same place changed by {pl['test2']['lowest']:+.1f} to {pl['test2']['highest']:+.1f} %.
 - **It is not snow.** The colours fit bright silt, not snow, on both December dates.
-- **It was very probably there three days after the test.** A declassified KH-9 film picture of 20 November 1976 shows it with {s8['strength']:.2f} of its strength of 2 December, with an error of {s8['error']:.2f}. The highest value at {s8['places']} other places is {s8['highest_at_a_place']:.2f}. The film was taken with the sun {sun['sun_height']:.0f} degrees high, nearly as high as in October ({oct_:.0f}) and much higher than in December (20 to 22), so this is not an old change that only shows at low sun. The ground changed between 27 October and 20 November. Landsat cannot say more, because its pictures of 14 and 15 November are clouded.
+- **It was probably there three days after the test.** A declassified KH-9 film picture of 20 November 1976 shows it with {s8['strength']:.2f} of its strength of 2 December, with an error of {s8['error']:.2f}. The highest value at {s8['places']} other places is {s8['highest_at_a_place']:.2f}. The film was taken with the sun {sun['sun_height']:.0f} degrees high, nearly as high as in October ({oct_:.0f}) and much higher than in December (20 to 22), so this is not an old change that only shows at low sun. The ground changed between 27 October and 20 November. Landsat cannot say more, because its pictures of 14 and 15 November are clouded.
 - **Someone who did not know put it first.** A blind look at {look1['pictures']} pictures from {look1['days']} days put this patch first of {len(t6['areas'])}, {dates['km_from_C']:.1f} km from the centre in the package, and named only pictures from after the test.
 - **But nature does this too.** In the deserts around, {100 * worst['rate']:.1f} % of all places became brighter by at least two thirds as much from one picture to the next at low sun. A window of the size that was searched holds at least one such place in {100 * worst['window_rate']:.0f} % of all cases, and in {100 * L('summary.json')['lookalikes']['window_rate_as_strong']:.0f} % one that changed as much as the patch. {windy}
 - **The burst point.** {test7_text(t7)}{target}

@@ -17,7 +17,7 @@ Everything that the one-command build needs is in this folder (45 MB). The origi
 |---|---|---|---|
 | Landsat 1 to 3 MSS, Collection 2 Level-1, all 106 pictures that touch the patch | US Geological Survey, copy on Microsoft Planetary Computer | `code/fetch.py` | `derived/place/` (red light at 120 m, one file for each picture), `derived/window/` (bands 4 to 7 of three pictures at 60 m, unchanged points), `derived/test4_controls.json`, `derived/veil_controls.json` |
 | Landsat 2 MSS, Collection 1, two pictures | US Geological Survey, copy in Google's public Landsat bucket | `code/fetch.py` | `derived/window/` |
-| Landsat MSS, 705 pictures of the deserts around | as the first row | `code/lookalikes.py` | the trials, in `results/lookalikes_trials.csv` |
+| Landsat MSS, 705 pictures of the deserts around | as the first row | `code/lookalikes.py` | the trials, in `results/lookalikes_trials.csv`, and `derived/even_ground.npz` (by `code/even_ground.py`) |
 | KH-9 film, public previews | US Geological Survey, EarthExplorer | `code/kh9.py`, `code/kh9_marks.py` | `derived/kh9_change.npz`, `derived/kh9_places.json`, `derived/kh9_sizes.json`, `derived/target.npz`, and the strips in `review/kh9_strips/` |
 | ERA5, hour by hour at the patch | Open-Meteo archive | `code/fetch.py` | `derived/weather/era5_1976.json` |
 | ERA5, snow on the ground | ARCO-ERA5, public copy on Google Cloud | `code/fetch_snow.py` | `derived/era5_snow_1976.csv` |

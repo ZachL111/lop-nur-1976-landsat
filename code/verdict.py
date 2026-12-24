@@ -38,6 +38,9 @@ def odds(res, m, p, w, least=False):
     out = m * p / w
     for t, table in NUMBERS.items():
         x = table[res[t]]
+        if t == "test7":                        # Addendum 4: 5 or 0.2 if Landsat cannot tell from which test the new mark comes
+            x = load("test7_records.json").get("number", x)
+            assert x in {"PASS": (10.0, 5.0), "FAIL": (0.1, 0.2)}.get(res[t], (1.0,)), "this number is not in the rules"
         out *= math.sqrt(x) if least and x > 1 else x
     return out
 

@@ -35,7 +35,7 @@ def test7_text(t7):
         return "The declassified film shows a new burst mark, but it is too far from the patch."
     if t7["result"] == "UNCLEAR":
         return "The parts of the search for the burst point do not give one clear answer (" + "; ".join(f"{k}: {v}" for k, v in parts.items()) + ")."
-    return "Nobody has published where the bomb went off, apart from seismic positions, and the small versions of the declassified film show no burst mark that counts by our rules."
+    return "We found no published position of the burst that does not come from earthquake stations. The small public versions of the declassified film show no burst mark that counts by our rules."
 
 
 def text():
@@ -69,7 +69,7 @@ On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in
 - **The change is real.** It is in the original files in two versions ({t1['collection2']['as_they_are']['B5']['contrast_pct']:+.2f} and {t1['collection1']['as_they_are']['B5']['contrast_pct']:+.2f} %). On {pl['test2']['n']} other dates the same place changed by {pl['test2']['lowest']:+.1f} to {pl['test2']['highest']:+.1f} %.
 - **It is not snow.** The colours fit bright silt, not snow, on both December dates.
 - **It was very probably there three days after the test.** A declassified KH-9 film picture of 20 November 1976 shows it with {s8['strength']:.2f} of its strength of 2 December, with an error of {s8['error']:.2f}. The highest value at {s8['places']} other places is {s8['highest_at_a_place']:.2f}. The film was taken with the sun {sun['sun_height']:.0f} degrees high, nearly as high as in October ({oct_:.0f}) and much higher than in December (20 to 22), so this is not an old change that only shows at low sun. The ground changed between 27 October and 20 November. Landsat cannot say more, because its pictures of 14 and 15 November are clouded.
-- **Someone who did not know found it first.** A blind look at 22 pictures put this patch first of {len(t6['areas'])}, {dates['km_from_C']:.1f} km from the centre in the package, and gave only dates after the test.
+- **Someone who did not know found it first.** A blind look at 22 pictures put this patch first of {len(t6['areas'])}, {dates['km_from_C']:.1f} km from the centre in the package, and named only pictures from after the test.
 - **But nature does this too.** In the deserts around, {100 * worst['rate']:.1f} % of all places changed as much from one picture to the next at low sun. A window of the size that was searched holds at least one such place in {100 * worst['window_rate']:.0f} % of all cases.
 - **The burst point.** {test7_text(t7)} The seismic positions lie {seis[0]:.0f} and {seis[-1]:.0f} km from the patch.
 
@@ -113,7 +113,7 @@ The rule fixed before the work (`PREDICTIONS.md`, section 5) allows it only for 
 - `DECISIONS.md`: choices made on the way, with reasons. `REVIEW.md`: what is wrong or weak in the package and in our own work.
 - `code/`: every program says at its top what it does and how to start it. `results/`: all results. `figures/`: the pictures.
 - `review/`: tasks, answers and keys of the three blind looks. The checksum of each key was pushed before the answer was read.
-- `data/manifest/`: address, time, size and checksum of every file we fetched. The files themselves (2.5 GB, all free and without login) are not in the repository.
+- `data/manifest/`: address, time, size and checksum of every file we fetched. The files themselves (2.7 GB, all free and without login) are not in the repository.
 
 To repeat it: Python 3.12, `pip install -r requirements.txt`, then `code/fetch.py`, `code/test1_files.py`, `code/place.py`, `code/test4_snow.py`, `code/lookalikes.py`, `code/kh9.py`, `code/test8_kh9.py`, `code/kh9_marks.py`, `code/test7.py`, `code/verdict.py` and `code/report.py`.
 

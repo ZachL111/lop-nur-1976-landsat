@@ -110,8 +110,15 @@ def one(name):
 
 
 def lineup():
-    with cf.ProcessPoolExecutor(5) as pool:
-        out = dict(pool.map(one, json.loads(LIST.read_text())))
+    """Two frames at a time (0.9 GB each); every result is written at once, and frames that are done already are skipped."""
+    out = json.loads(LINE.read_text()) if LINE.exists() else {}
+    todo = [n for n in json.loads(LIST.read_text()) if n not in out]
+    with cf.ProcessPoolExecutor(2) as pool:
+        for n, v in pool.map(one, todo):
+            out[n] = v
+            LINE.write_text(json.dumps(out, indent=1))
+            print(n, "lined up" if v["lined_up"] else "NOT lined up", flush=True)
+    out = {n: out[n] for n in json.loads(LIST.read_text())}
     LINE.write_text(json.dumps(out, indent=1))
     for n, v in out.items():
         print(n, v["date"], "lined up" if v["lined_up"] else "NOT lined up", "start %.1f %s" % (v["start"][0], [round(z, 2) for z in v["start"][1:]]) if v["start"] else "", {k: (round(v[k], 2) if isinstance(v[k], float) else v[k]) for k in ("tiles", "clear", "on_the_fit", "rms_m", "match", "inner_circle_seen") if k in v}, [round(z) for z in v.get("seen_km") or []])

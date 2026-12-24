@@ -30,7 +30,7 @@ def results():
 def rates():
     g = load("lookalikes.json")["groups"]
     worst = max(g.values(), key=lambda x: x["rate"])        # the group with the higher rate of hits, as in Test 5
-    return worst["window_lasting_rate"], worst["window_rate_upper95"]
+    return worst["window_lasting_rate"], worst["window_rate_upper95"], (worst["windows_with_hit"] + 0.5) / (worst["windows"] + 1)       # the third is the stricter one of Addendum 1
 
 
 def odds(res, m, p, w, least=False):
@@ -45,24 +45,24 @@ def share(o):
     return o / (1 + o)
 
 
-def scale(res, central, least):
+def scale(res, central, least, strict):
     if res["test1"] != "PASS":
         return "NO VERDICT"
-    if central >= 0.99 and least >= 0.90 and all(res[t] == "PASS" for t in ("test1", "test2", "test3", "test4", "test5")):
+    if min(central, strict) >= 0.99 and least >= 0.90 and all(res[t] == "PASS" for t in ("test1", "test2", "test3", "test4", "test5")):
         return "CONFIRMED"
-    if central >= 0.90 and "FAIL" not in res.values():
+    if min(central, strict) >= 0.90 and "FAIL" not in res.values():
         return "SUPPORTED"
     return "REFUTED" if central <= 0.10 else "UNDETERMINED"
 
 
 def main():
     res = results()
-    w, w_least = rates()
-    c, l = share(odds(res, M[0], P[0], w)), share(odds(res, M[1], P[1], w_least, True))
+    w, w_least, w_strict = rates()
+    c, l, strict = share(odds(res, M[0], P[0], w)), share(odds(res, M[1], P[1], w_least, True)), share(odds(res, M[0], P[0], w_strict))
     # each number alone at its other end, the rest central
     moves = dict(m=share(odds(res, M[1], P[0], w)), P=share(odds(res, M[0], P[1], w)), w=share(odds(res, M[0], P[0], w_least)), tests=share(odds(res, M[0], P[0], w, True)))
     most = min(moves, key=moves.get)
-    out = dict(results=res, m=M, P=P, w=[w, w_least], odds=[odds(res, M[0], P[0], w), odds(res, M[1], P[1], w_least, True)], central=c, least_favourable=l, one_number_changed=moves, moves_most=most, verdict=scale(res, c, l))
+    out = dict(results=res, m=M, P=P, w=[w, w_least, w_strict], odds=[odds(res, M[0], P[0], w), odds(res, M[1], P[1], w_least, True)], central=c, central_strict=strict, least_favourable=l, one_number_changed=moves, moves_most=most, verdict=scale(res, c, l, strict))
     (R / "verdict.json").write_text(json.dumps(out, indent=1))
     t1, pl, t4, t5, t6, t7 = load("test1_files.json"), load("place.json"), load("test4_snow.json"), load("lookalikes.json"), load("test6_blind.json"), load("test7_records.json")
     worst = max(t5["groups"].values(), key=lambda x: x["rate"])

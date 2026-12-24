@@ -107,3 +107,11 @@ Only if the verdict is SUPPORTED or CONFIRMED, no fatal point of the final hosti
 1. These rules are committed and pushed before any file for the tests is opened.
 2. Every file is entered in data/manifest with source, time and checksum before it is analysed.
 3. If a rule turns out to be bad after its data were seen, it is not changed. The result is given under the old rule and, marked as such, under a better one.
+
+## Addendum 1, 24 December 2026, after Tests 1 to 4 and before the run of Test 5
+
+A technical check of the program on the one pair that we already knew showed a weakness of our rule for w. Test 5 follows each place in the pictures of one path and row. There the next usable picture after 2 December 1976 is that of 2 March 1977, and its contrast is only +0.4 %. So our own patch would not count as a lasting hit by the measure of Test 5. It lasts only because the neighbouring path saw it on 21 December 1976. The rate of lasting hits is therefore too small a number for w and helps the claim.
+
+The rule stays, and its result will be given. Next to it we will always give the stricter probability with the rate of all hits, w = (windows with a hit + 0.5) / (windows + 1). The verdict is SUPPORTED only if the stricter probability is at least 90 % too, and CONFIRMED only if it is at least 99 %.
+
+Known when this was written: the results of Tests 1 to 4, the contrast at the places of the pair of 27 October and 2 December 1976, and nothing else from Test 5. Tests 6 and 7 were still running.

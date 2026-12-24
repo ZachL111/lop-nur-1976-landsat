@@ -183,7 +183,7 @@ FIELDS = ["path", "row", "first", "second", "days", "sun_first", "sun_second", "
 
 def run():
     groups, pairs = plan()
-    frames = {k: frame(v) for k, v in groups.items()}
+    frames = {k: frame(v) for k, v in groups.items() if v}
     jobs = [(k, a, b, [s for s in groups[k] if s["t"] > b["t"]], frames[k]) for k, a, b in pairs]
     info = {(a["id"], b["id"]): (k, (when(b) - when(a)).days, a["sun"], b["sun"]) for k, a, b in pairs}
     n = 0

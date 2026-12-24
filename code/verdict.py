@@ -1,0 +1,84 @@
+"""The verdict of PREDICTIONS.md, section 4, from the results files.   Writes results/verdict.json and results/scorecard.csv"""
+import csv
+import json
+import math
+
+import mss
+
+R = mss.ROOT / "results"
+NUMBERS = {
+    "test1": {"PASS": 1.0},
+    "test2": {"PASS": 1.5, "UNCLEAR": 0.6, "FAIL": 0.2},
+    "test3": {"PASS": 2.0, "UNCLEAR": 0.7, "NO DATA": 0.8, "FAIL": 0.02},
+    "test4": {"PASS": 2.0, "UNCLEAR": 0.7, "FAIL": 0.1},
+    "test6": {"PASS": 1.5, "UNCLEAR": 0.7, "FAIL": 0.3},
+    "test7": {"PASS": 10.0, "UNCLEAR": 1.0, "NO DATA": 1.0, "FAIL": 0.1},
+}
+M, P = (0.25, 0.1), (3.0, 0.5)              # central, least favourable
+
+
+def load(name):
+    return json.loads((R / name).read_text())
+
+
+def results():
+    place, look = load("place.json"), load("lookalikes.json")
+    return dict(test1=load("test1_files.json")["result"], test2=place["test2"]["result"], test3=place["test3_result"], test4=load("test4_snow.json")["result"], test5=look["result"],
+                test6=load("test6_blind.json")["result"], test7=load("test7_records.json")["result"])
+
+
+def rates():
+    g = load("lookalikes.json")["groups"]
+    worst = max(g.values(), key=lambda x: x["rate"])        # the group with the higher rate of hits, as in Test 5
+    return worst["window_lasting_rate"], worst["window_rate_upper95"]
+
+
+def odds(res, m, p, w, least=False):
+    out = m * p / w
+    for t, table in NUMBERS.items():
+        x = table[res[t]]
+        out *= math.sqrt(x) if least and x > 1 else x
+    return out
+
+
+def share(o):
+    return o / (1 + o)
+
+
+def scale(res, central, least):
+    if res["test1"] != "PASS":
+        return "NO VERDICT"
+    if central >= 0.99 and least >= 0.90 and all(res[t] == "PASS" for t in ("test1", "test2", "test3", "test4", "test5")):
+        return "CONFIRMED"
+    if central >= 0.90 and "FAIL" not in res.values():
+        return "SUPPORTED"
+    return "REFUTED" if central <= 0.10 else "UNDETERMINED"
+
+
+def main():
+    res = results()
+    w, w_least = rates()
+    c, l = share(odds(res, M[0], P[0], w)), share(odds(res, M[1], P[1], w_least, True))
+    # each number alone at its other end, the rest central
+    moves = dict(m=share(odds(res, M[1], P[0], w)), P=share(odds(res, M[0], P[1], w)), w=share(odds(res, M[0], P[0], w_least)), tests=share(odds(res, M[0], P[0], w, True)))
+    most = min(moves, key=moves.get)
+    out = dict(results=res, m=M, P=P, w=[w, w_least], odds=[odds(res, M[0], P[0], w), odds(res, M[1], P[1], w_least, True)], central=c, least_favourable=l, one_number_changed=moves, moves_most=most, verdict=scale(res, c, l))
+    (R / "verdict.json").write_text(json.dumps(out, indent=1))
+    t1, pl, t4, t5, t6, t7 = load("test1_files.json"), load("place.json"), load("test4_snow.json"), load("lookalikes.json"), load("test6_blind.json"), load("test7_records.json")
+    worst = max(t5["groups"].values(), key=lambda x: x["rate"])
+    rows = [("1", "The change is in the original files", res["test1"], "; ".join(f"{k}: {v['K']:+.2f} %" if isinstance(v, dict) and "K" in v else str(k) for k, v in t1.items() if isinstance(v, dict))[:120], "results/test1_files.json"),
+            ("2", "The same place on all other dates", res["test2"], f"{pl['test2']['n']} control dates {pl['test2']['lowest']:+.1f} to {pl['test2']['highest']:+.1f} %; at the limit: {', '.join(pl['test2']['hits']) or 'none'}", "results/place.json"),
+            ("3", "When the ground changed", res["test3"], f"three days before: {pl['test3a_result']}; equal sun: s = {pl['test3b']['strength']:+.2f}, error {pl['test3b']['error']:.2f}", "results/place.json"),
+            ("4", "Snow or frost", res["test4"], "; ".join(f"{d}: snow worse than silt by {x['as_it_is']['snow_minus_silt']:.1f} in chi-square" for d, x in t4["dates"].items()), "results/test4_snow.json"),
+            ("5", "How often nature does it", res["test5"], f"{worst['hits']} hits in {worst['trials']} places ({100 * worst['rate']:.1f} %, upper limit {100 * worst['rate_upper95']:.1f} %)", "results/lookalikes.json"),
+            ("6", "A look by someone who does not know", res["test6"], "; ".join(f"area {a['rank']}: {a['km_from_C']:.1f} km from C" for a in t6["areas"][:3]), "results/test6_blind.json"),
+            ("7", "Records of the burst point", res["test7"], t7["key_number"], "results/test7_records.json")]
+    with open(R / "scorecard.csv", "w", newline="") as f:
+        csv.writer(f).writerows([("test", "question", "result", "key number", "file"), *rows])
+    for r in rows:
+        print(" | ".join(r))
+    print({k: (v if not isinstance(v, float) else round(v, 4)) for k, v in out.items()})
+
+
+if __name__ == "__main__":
+    main()

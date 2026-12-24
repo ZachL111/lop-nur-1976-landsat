@@ -1,0 +1,102 @@
+{
+ "result_for_test7": "NO DATA",
+ "new_marks": [],
+ "marks_that_count_in_control_pairs": 0,
+ "marks": [
+  {
+   "pair": "p1",
+   "in_picture": "B",
+   "change": "fresher",
+   "column": 666,
+   "row": 1288,
+   "diameter_km": 1.2,
+   "centre_shown_by": [
+    "rings",
+    "round spot"
+   ],
+   "certainty_percent": 45,
+   "why": "A target that looks man-made (ring of bright dots 0.3 km across with a cross in the middle, six more dots further out, 1.2 km in all) is in both pictures, but in B the ground inside and around it has turned pale, ring and cross are thicker and blurred, and many new vehicle tracks lead to it. It may count as a built thing, and part of the paleness may be a thin cloud streak.",
+   "kind": "target",
+   "operation": "300532",
+   "other_operation": "300528",
+   "east_km": -2.428818378752447,
+   "north_km": -2.320013406871818,
+   "from_C_km": 3.3588124277831657,
+   "counts": false
+  },
+  {
+   "pair": "p6",
+   "in_picture": "A",
+   "change": "bigger",
+   "column": 1023,
+   "row": 1666,
+   "diameter_km": 1.2,
+   "centre_shown_by": [
+    "rings",
+    "round spot"
+   ],
+   "certainty_percent": 50,
+   "why": "The same target as in p1 (p6_A is the same photograph as p1_B): A shows ring, cross, six outer dots, pale ground and new tracks, while B shows only a weak speckled ring 0.3 km across, without the outer dots and without pale ground. It may count as a built thing.",
+   "kind": "target",
+   "operation": "300532",
+   "other_operation": "100148",
+   "east_km": -2.43051270047226,
+   "north_km": -2.3147062076879665,
+   "from_C_km": 3.3563755473823496,
+   "counts": true
+  },
+  {
+   "pair": "p7",
+   "in_picture": "B",
+   "change": "new",
+   "column": 854,
+   "row": 1482,
+   "diameter_km": 0.35,
+   "centre_shown_by": [
+    "rings",
+    "round spot"
+   ],
+   "certainty_percent": 15,
+   "why": "At the place of the same target B shows a faint speckled patch at the end of a thin dark line from the west, and A shows nothing. A is so grainy that the target could be there unseen, so the change is not proven.",
+   "kind": "same place",
+   "operation": "100094",
+   "other_operation": "200490",
+   "east_km": -2.381588976068306,
+   "north_km": -2.3182173800179733,
+   "from_C_km": 3.323567040387102,
+   "counts": false
+  }
+ ],
+ "same_ground": [
+  [
+   "p1",
+   "p2",
+   "p4",
+   "p6",
+   "p7"
+  ],
+  [
+   "p3",
+   "p5",
+   "p8"
+  ]
+ ],
+ "cloud_percent": {
+  "p1_A": 0,
+  "p1_B": 5,
+  "p2_A": 0,
+  "p2_B": 0,
+  "p3_A": 0,
+  "p3_B": 0,
+  "p4_A": 2,
+  "p4_B": 0,
+  "p5_A": 0,
+  "p5_B": 0,
+  "p6_A": 5,
+  "p6_B": 0.1,
+  "p7_A": 0,
+  "p7_B": 0,
+  "p8_A": 1,
+  "p8_B": 0
+ }
+}

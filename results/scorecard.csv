@@ -1,0 +1,9 @@
+test,question,result,key number,file
+1,The change is in the original files,PASS,present processing: +9.27 %; older processing: +9.26 %,results/test1_files.json
+2,The same place on all other dates,UNCLEAR,27 control dates -4.6 to +3.3 %; at the limit: 1978-11-22,results/place.json
+3,When the ground changed,UNCLEAR,"three days before: NO DATA; equal sun: s = +0.23, error 0.20",results/place.json
+4,Snow or frost,PASS,1976-12-02: snow worse than silt by 14.0 in chi-square; 1976-12-21: snow worse than silt by 14.2 in chi-square,results/test4_snow.json
+5,How often nature does it,UNCLEAR,"304 hits in 10460 places (2.9 %, upper limit 3.6 %)",results/lookalikes.json
+6,A look by someone who does not know,UNCLEAR,area 1: 1.1 km from C; area 2: 24.8 km from C; area 3: 30.9 km from C,results/test6_blind.json
+7,Records of the burst point,NO DATA,"written records: NO DATA; KH-9, 20 November 1976: NO DATA; KH-9, September 1976 against 1977: NO DATA",results/test7_records.json
+8,Three days after the test (KH-9),UNCLEAR,"s = +1.14 ± 1.14 (2 December = 1), contrast +14.0 %, 49 % of the inner circle seen",results/test8_kh9.json

@@ -1,0 +1,40 @@
+{
+ "results": {
+  "test1": "PASS",
+  "test2": "UNCLEAR",
+  "test3": "UNCLEAR",
+  "test4": "PASS",
+  "test5": "UNCLEAR",
+  "test6": "UNCLEAR",
+  "test7": "NO DATA",
+  "test8": "UNCLEAR"
+ },
+ "m": [
+  0.25,
+  0.1
+ ],
+ "P": [
+  3.0,
+  0.5
+ ],
+ "w": [
+  0.08265582655826559,
+  0.30534660614813286,
+  0.2506775067750677
+ ],
+ "odds": [
+  5.335377049180327,
+  0.0680830863952657
+ ],
+ "central": 0.8421561980862086,
+ "central_strict": 0.6375803690019551,
+ "least_favourable": 0.06374324924949722,
+ "one_number_changed": {
+  "m": 0.6809343080354341,
+  "P": 0.4706836857770102,
+  "w": 0.5908782814408237,
+  "tests": 0.7904741718775721
+ },
+ "moves_most": "P",
+ "verdict": "UNDETERMINED"
+}

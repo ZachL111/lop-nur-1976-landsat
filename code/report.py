@@ -48,6 +48,14 @@ def text():
     pt = {p["label"]: p["km_from_C"] for p in t7["points"]}
     seis = sorted(p["km_from_C"] for p in t7["points"] if p["seismic"])
     rows = list(csv.reader(open(R / "scorecard.csv")))[1:]
+    sun = L("film_sun.json")
+    oct_ = next(s["sun_elevation"] for s in mss.scenes() if s["id"][10:25] == "151032_19761027")
+    # what if the checks made afterwards had counted: Test 3 (when the ground changed) and Test 8 (three days after) passed
+    import verdict
+    res = verdict.results()
+    better = {**res, "test3": "PASS", "test8": "PASS"}
+    w = verdict.rates()
+    what_if = [verdict.share(verdict.odds(better, verdict.M[0], verdict.P[0], q)) for q in (w[0], w[2])]
     open_ = v["verdict"] in ("SUPPORTED", "CONFIRMED")
     mpp = sorted(L("kh9_lineup.json")["D3C1212-400951F009"]["metres_per_point"])
     out = f"""# Lop Nur 1976: audit of a possible burst mark in Landsat pictures
@@ -60,7 +68,7 @@ On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in
 
 - **The change is real.** It is in the original files in two versions ({t1['collection2']['as_they_are']['B5']['contrast_pct']:+.2f} and {t1['collection1']['as_they_are']['B5']['contrast_pct']:+.2f} %). On {pl['test2']['n']} other dates the same place changed by {pl['test2']['lowest']:+.1f} to {pl['test2']['highest']:+.1f} %.
 - **It is not snow.** The colours fit bright silt, not snow, on both December dates.
-- **It was very probably there three days after the test.** A declassified KH-9 film picture of 20 November 1976 shows it with {s8['strength']:.2f} of its strength of 2 December, with an error of {s8['error']:.2f}. The highest value at {s8['places']} other places is {s8['highest_at_a_place']:.2f}. So the ground changed between 27 October and 20 November. Landsat cannot say more, because its pictures of 14 and 15 November are clouded.
+- **It was very probably there three days after the test.** A declassified KH-9 film picture of 20 November 1976 shows it with {s8['strength']:.2f} of its strength of 2 December, with an error of {s8['error']:.2f}. The highest value at {s8['places']} other places is {s8['highest_at_a_place']:.2f}. The film was taken with the sun {sun['sun_height']:.0f} degrees high, nearly as high as in October ({oct_:.0f}) and much higher than in December (20 to 22), so this is not an old change that only shows at low sun. The ground changed between 27 October and 20 November. Landsat cannot say more, because its pictures of 14 and 15 November are clouded.
 - **Someone who did not know found it first.** A blind look at 22 pictures put this patch first of {len(t6['areas'])}, {dates['km_from_C']:.1f} km from the centre in the package, and gave only dates after the test.
 - **But nature does this too.** In the deserts around, {100 * worst['rate']:.1f} % of all places changed as much from one picture to the next at low sun. A window of the size that was searched holds at least one such place in {100 * worst['window_rate']:.0f} % of all cases.
 - **The burst point.** {test7_text(t7)} The seismic positions lie {seis[0]:.0f} and {seis[-1]:.0f} km from the patch.
@@ -81,6 +89,8 @@ On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in
 | Least favourable numbers everywhere | {pct(v['least_favourable'])} |
 
 The verdict needs 90 % in the first two lines. The number that moves the result most is {MOVES[v['moves_most']]}: at its less favourable end the central value is {pct(v['one_number_changed'][v['moves_most']])}. Two of the numbers behind this, the chance that such a test leaves a mark and the weight of the place, are judgements and not measurements.
+
+The film of 20 November was read more closely after its test had been judged (sun height, edge of the film). If this counted as a pass of Tests 3 and 8, the first two lines would be {pct(what_if[0])} and {pct(what_if[1])}. We give this only for information, because it was not in the rules.
 
 """
     if open_:

@@ -56,6 +56,15 @@ def text():
     windy = (f"And there was a chance for it: between 27 October and 20 November the weather model ERA5 has one windy day, {int(day[8:])} November, "
              f"with {w1['hours_above_10']} hours above 10 m/s and gusts of {w1['strongest_gust_ms']:.0f} m/s. That was five days before the test.")
     assert day == "1976-11-12"
+    # the mark of the second blind look, in a picture from before the test, against the target of the drop of 1968
+    spot = [m for m in L("kh9_blind.json")["marks"] if m["counts"]]
+    assert len(spot) == 1 and spot[0]["date"] == "1976/09/11", "the sentence on the drop target needs to be written anew"
+    drop = next(p for p in t7["points"] if "1968" in p["label"])
+    from pyproj import Transformer
+    dx, dy = Transformer.from_crs(4326, 32645, always_xy=True).transform(drop["lon"], drop["lat"])
+    apart = 1000 * ((spot[0]["east"] - dx) ** 2 + (spot[0]["north"] - dy) ** 2) ** 0.5 / 1000
+    target = (f" In a film picture of 11 September 1976 a blind look found a round spot where tracks meet. It lies {10 * round(apart / 10):.0f} m from the published target of the hydrogen bomb drop of 27 December 1968 "
+              f"and {spot[0]['km_from_C']:.1f} km from the centre of the patch. So the target for bombs from aircraft lies inside the patch and could still be seen two months before the test. We found no source that says that the bomb of 17 November 1976 was dropped there.")
     # what if the checks made afterwards had counted: Test 3 (when the ground changed) and Test 8 (three days after) passed
     import verdict
     res = verdict.results()
@@ -77,7 +86,7 @@ On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in
 - **It was very probably there three days after the test.** A declassified KH-9 film picture of 20 November 1976 shows it with {s8['strength']:.2f} of its strength of 2 December, with an error of {s8['error']:.2f}. The highest value at {s8['places']} other places is {s8['highest_at_a_place']:.2f}. The film was taken with the sun {sun['sun_height']:.0f} degrees high, nearly as high as in October ({oct_:.0f}) and much higher than in December (20 to 22), so this is not an old change that only shows at low sun. The ground changed between 27 October and 20 November. Landsat cannot say more, because its pictures of 14 and 15 November are clouded.
 - **Someone who did not know found it first.** A blind look at 22 pictures put this patch first of {len(t6['areas'])}, {dates['km_from_C']:.1f} km from the centre in the package, and named only pictures from after the test.
 - **But nature does this too.** In the deserts around, {100 * worst['rate']:.1f} % of all places changed as much from one picture to the next at low sun. A window of the size that was searched holds at least one such place in {100 * worst['window_rate']:.0f} % of all cases. {windy}
-- **The burst point.** {test7_text(t7)} The seismic positions lie {seis[0]:.0f} and {seis[-1]:.0f} km from the patch.
+- **The burst point.** {test7_text(t7)}{target} The seismic positions lie {seis[0]:.0f} and {seis[-1]:.0f} km from the patch.
 
 ## Scorecard
 

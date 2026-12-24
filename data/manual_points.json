@@ -1,17 +1,73 @@
 {
  "note": "Written by hand from the documents named here. 'for_1976' means that the source gives this point for the test of 17 November 1976 itself. 'seismic' means that it comes from the seismic network. Accuracy in km as stated by the source or evident from it, null if it says nothing.",
  "points": [
-  {"label": "GZ-2, air drop marker, 1970", "lat": 40.78639, "lon": 89.71278, "for_1976": false, "seismic": false, "accuracy_km": null,
-   "source": "CIA reading room, CIA-RDP78B03824A000800030029-5, cable of 15 September 1970, page 1, and CIA-RDP78B03824A000700020004-4, cable of 21 August 1970, page 2: 40-47-11N 089-42-46E. The first says the marker was being refurbished in August 1970."},
-  {"label": "GZ-3, tower, 1966", "lat": 40.79694, "lon": 89.82028, "for_1976": false, "seismic": false, "accuracy_km": null,
-   "source": "CIA-RDP78B03824A000700020004-4, page 2: 40-47-49N 089-49-13E"},
-  {"label": "First test, 1964", "lat": 40.8152, "lon": 89.7925, "for_1976": false, "seismic": false, "accuracy_km": 0.05,
-   "source": "Gupta and Rich 1996, abstract"},
-  {"label": "Test of 27 June 1973", "lat": 40.7985, "lon": 89.8091, "for_1976": false, "seismic": false, "accuracy_km": 0.05,
-   "source": "Gupta 1995, page 211, found in Landsat pictures of 12 and 30 June 1973"},
-  {"label": "Seismic, bulletin", "lat": 40.782, "lon": 89.661, "for_1976": true, "seismic": true, "accuracy_km": null,
-   "source": "seismic bulletin, as quoted by Gupta 1995"},
-  {"label": "Seismic, Gupta 1995", "lat": 40.696, "lon": 89.627, "for_1976": true, "seismic": true, "accuracy_km": null, "ellipse_95": [12.35, 3.0, 141.44],
-   "source": "Gupta 1995, Table 2 and Table D.1"}
+  {
+   "label": "GZ-2, air drop marker, 1970",
+   "lat": 40.78639,
+   "lon": 89.71278,
+   "for_1976": false,
+   "seismic": false,
+   "accuracy_km": null,
+   "source": "CIA reading room, CIA-RDP78B03824A000800030029-5, cable of 15 September 1970, page 1, and CIA-RDP78B03824A000700020004-4, cable of 21 August 1970, page 2: 40-47-11N 089-42-46E. The first says the marker was being refurbished in August 1970."
+  },
+  {
+   "label": "Drop of 27 December 1968",
+   "lat": 40.78667,
+   "lon": 89.72611,
+   "for_1976": false,
+   "seismic": false,
+   "accuracy_km": null,
+   "source": "Wikipedia, 'Operation 21-75', 40°47′12″N 89°43′34″E, after Hui Zhang, The Untold Story of China's Nuclear Weapon Development and Testing (MIT Press, 2025), pages 236 to 240. The book was not opened. Added after the first KH-9 part of Test 7 had been judged; it does not touch the rule, because it is no record of 1976."
+  },
+  {
+   "label": "GZ-3, tower, 1966",
+   "lat": 40.79694,
+   "lon": 89.82028,
+   "for_1976": false,
+   "seismic": false,
+   "accuracy_km": null,
+   "source": "CIA-RDP78B03824A000700020004-4, page 2: 40-47-49N 089-49-13E"
+  },
+  {
+   "label": "First test, 1964",
+   "lat": 40.8152,
+   "lon": 89.7925,
+   "for_1976": false,
+   "seismic": false,
+   "accuracy_km": 0.05,
+   "source": "Gupta and Rich 1996, abstract"
+  },
+  {
+   "label": "Test of 27 June 1973",
+   "lat": 40.7985,
+   "lon": 89.8091,
+   "for_1976": false,
+   "seismic": false,
+   "accuracy_km": 0.05,
+   "source": "Gupta 1995, page 211, found in Landsat pictures of 12 and 30 June 1973"
+  },
+  {
+   "label": "Seismic, bulletin",
+   "lat": 40.782,
+   "lon": 89.661,
+   "for_1976": true,
+   "seismic": true,
+   "accuracy_km": null,
+   "source": "seismic bulletin, as quoted by Gupta 1995"
+  },
+  {
+   "label": "Seismic, Gupta 1995",
+   "lat": 40.696,
+   "lon": 89.627,
+   "for_1976": true,
+   "seismic": true,
+   "accuracy_km": null,
+   "ellipse_95": [
+    12.35,
+    3.0,
+    141.44
+   ],
+   "source": "Gupta 1995, Table 2 and Table D.1"
+  }
  ]
 }

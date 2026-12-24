@@ -79,7 +79,7 @@ def fig_places():
     fig, ax = plt.subplots(figsize=(4.6, 3.5), layout="constrained")
     im = ax.imshow(change_map(place.DEC2, ref, r, level, 4), extent=EXTENT, cmap=CHANGE, vmin=-20, vmax=20, interpolation="none", alpha=0.75)
     ax.add_patch(Circle((0, 0), mss.INNER, fill=False, ec=INK, lw=0.8))
-    where = {"GZ-2, air drop marker, 1970": ((4, 10), "right"), "GZ-3, tower, 1966": ((7, -4), "left"), "First test, 1964": ((-2, 9), "left"), "Test of 27 June 1973": ((7, 4), "left"),
+    where = {"GZ-2, air drop marker, 1970": ((4, 10), "right"), "GZ-3, tower, 1966": ((7, -4), "left"), "Drop of 27 December 1968": ((2, -10), "left"), "First test, 1964": ((-2, 9), "left"), "Test of 27 June 1973": ((7, 4), "left"),
              "Seismic, bulletin": ((-7, -3), "right"), "Seismic, Gupta 1995": ((9, 0), "left")}
     for p in load("test7_records.json")["points"]:
         x, y = km(p["lat"], p["lon"])

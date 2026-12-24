@@ -1,0 +1,206 @@
+{
+ "marks": [
+  {
+   "picture": "q13",
+   "column": 4121,
+   "row": 538,
+   "diameter_km": 0.35,
+   "centre_shown_by": [
+    "rays",
+    "inner spot"
+   ],
+   "certainty_percent": 55,
+   "why": "Round bright spot made of small bright dots, where a long track from the west-south-west and a short line from the north-east meet (a third line from the east may be a film scratch); four single bright dots stand around it at about 0.4 km. In q05 and q09, which are hazy there, only a faint trace is left at the same point; it could also be just a camp or buildings where tracks meet."
+  },
+  {
+   "picture": "q10",
+   "column": 5344,
+   "row": 289,
+   "diameter_km": 0.6,
+   "centre_shown_by": [
+    "inner spot"
+   ],
+   "certainty_percent": 35,
+   "why": "Smooth dark star-shaped spot with a tail pointing down, lying across a small ridge and hiding its relief; the same shape is at the same ground point in q11 and q07. It could also be natural: dark rock, or plants or water at a gap in the ridge."
+  },
+  {
+   "picture": "q11",
+   "column": 3703,
+   "row": 278,
+   "diameter_km": 0.6,
+   "centre_shown_by": [
+    "inner spot"
+   ],
+   "certainty_percent": 35,
+   "why": "The same dark spot as in q10, seen in another picture, with the same doubts."
+  },
+  {
+   "picture": "q07",
+   "column": 28,
+   "row": 278,
+   "diameter_km": 0.6,
+   "centre_shown_by": [
+    "inner spot"
+   ],
+   "certainty_percent": 35,
+   "why": "The same dark spot as in q10 and q11 (q07 and q11 are cuts of one picture), with the same doubts; its left arm touches the left edge of the strip."
+  }
+ ],
+ "same_ground": [
+  [
+   "q01",
+   "q04"
+  ],
+  [
+   "q01",
+   "q05"
+  ],
+  [
+   "q01",
+   "q09"
+  ],
+  [
+   "q01",
+   "q10"
+  ],
+  [
+   "q01",
+   "q12"
+  ],
+  [
+   "q02",
+   "q05"
+  ],
+  [
+   "q02",
+   "q09"
+  ],
+  [
+   "q02",
+   "q10"
+  ],
+  [
+   "q02",
+   "q12"
+  ],
+  [
+   "q02",
+   "q13"
+  ],
+  [
+   "q03",
+   "q07"
+  ],
+  [
+   "q04",
+   "q05"
+  ],
+  [
+   "q04",
+   "q09"
+  ],
+  [
+   "q04",
+   "q10"
+  ],
+  [
+   "q04",
+   "q11"
+  ],
+  [
+   "q04",
+   "q12"
+  ],
+  [
+   "q04",
+   "q13"
+  ],
+  [
+   "q05",
+   "q09"
+  ],
+  [
+   "q05",
+   "q10"
+  ],
+  [
+   "q05",
+   "q11"
+  ],
+  [
+   "q05",
+   "q12"
+  ],
+  [
+   "q05",
+   "q13"
+  ],
+  [
+   "q07",
+   "q10"
+  ],
+  [
+   "q07",
+   "q11"
+  ],
+  [
+   "q07",
+   "q13"
+  ],
+  [
+   "q09",
+   "q10"
+  ],
+  [
+   "q09",
+   "q11"
+  ],
+  [
+   "q09",
+   "q12"
+  ],
+  [
+   "q09",
+   "q13"
+  ],
+  [
+   "q10",
+   "q11"
+  ],
+  [
+   "q10",
+   "q12"
+  ],
+  [
+   "q10",
+   "q13"
+  ],
+  [
+   "q11",
+   "q12"
+  ],
+  [
+   "q11",
+   "q13"
+  ],
+  [
+   "q12",
+   "q13"
+  ]
+ ],
+ "cloud_percent": {
+  "q01": 50,
+  "q02": 0,
+  "q03": 85,
+  "q04": 0,
+  "q05": 12,
+  "q06": 0,
+  "q07": 0,
+  "q08": 45,
+  "q09": 12,
+  "q10": 1,
+  "q11": 0,
+  "q12": 0,
+  "q13": 3
+ }
+}

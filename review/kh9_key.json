@@ -1,0 +1,136 @@
+{
+ "seed": null,
+ "note": "The key was lost in a restart of the computer and recovered by comparing the pictures in the record of the session with the film frames, pixel by pixel.",
+ "strips": {
+  "q01": {
+   "frame": "D3C1212-300655A002",
+   "holds_C": true,
+   "first_column": 934,
+   "first_row": 110,
+   "size": [
+    4835,
+    1705
+   ]
+  },
+  "q02": {
+   "frame": "D3C1212-300532A002",
+   "holds_C": false,
+   "first_column": 770,
+   "first_row": 110,
+   "size": [
+    6627,
+    1705
+   ]
+  },
+  "q03": {
+   "frame": "D3C1212-300655A002",
+   "holds_C": false,
+   "first_column": 12212,
+   "first_row": 110,
+   "size": [
+    7629,
+    1705
+   ]
+  },
+  "q04": {
+   "frame": "D3C1212-400951F009",
+   "holds_C": false,
+   "first_column": 13632,
+   "first_row": 110,
+   "size": [
+    7682,
+    1745
+   ]
+  },
+  "q05": {
+   "frame": "D3C1212-100161A012",
+   "holds_C": true,
+   "first_column": 22890,
+   "first_row": 110,
+   "size": [
+    5319,
+    1718
+   ]
+  },
+  "q06": {
+   "frame": "D3C1212-400951F009",
+   "holds_C": false,
+   "first_column": 6029,
+   "first_row": 110,
+   "size": [
+    7604,
+    1745
+   ]
+  },
+  "q07": {
+   "frame": "D3C1212-400951F009",
+   "holds_C": false,
+   "first_column": 23688,
+   "first_row": 110,
+   "size": [
+    4589,
+    1745
+   ]
+  },
+  "q08": {
+   "frame": "D3C1212-300655A002",
+   "holds_C": false,
+   "first_column": 24130,
+   "first_row": 110,
+   "size": [
+    4259,
+    1705
+   ]
+  },
+  "q09": {
+   "frame": "D3C1212-100161F011",
+   "holds_C": true,
+   "first_column": 23127,
+   "first_row": 110,
+   "size": [
+    5271,
+    1730
+   ]
+  },
+  "q10": {
+   "frame": "D3C1212-300532A001",
+   "holds_C": true,
+   "first_column": 1983,
+   "first_row": 110,
+   "size": [
+    5625,
+    1705
+   ]
+  },
+  "q11": {
+   "frame": "D3C1212-400951F009",
+   "holds_C": true,
+   "first_column": 20013,
+   "first_row": 110,
+   "size": [
+    6026,
+    1745
+   ]
+  },
+  "q12": {
+   "frame": "D3C1212-300532A001",
+   "holds_C": false,
+   "first_column": 675,
+   "first_row": 110,
+   "size": [
+    5024,
+    1705
+   ]
+  },
+  "q13": {
+   "frame": "D3C1212-300532A002",
+   "holds_C": true,
+   "first_column": 4476,
+   "first_row": 110,
+   "size": [
+    5467,
+    1705
+   ]
+  }
+ }
+}

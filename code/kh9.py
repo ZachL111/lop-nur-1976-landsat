@@ -91,10 +91,15 @@ def edges(im):
     return int(c.min()) + 6, int(c.max()) - 6, int(r.min()) + 6, int(r.max()) - 4
 
 
+KEPT = {}                       # smoothed frames and edges, so that they are worked out only once
+
+
 def on_ground(im, cam, x, y, smooth=9):
-    x0, x1, y0, y1 = edges(im)
+    if (id(im), smooth) not in KEPT:
+        KEPT[id(im), smooth] = (im, ndi.uniform_filter(im, smooth), edges(im))
+    _, even, (x0, x1, y0, y1) = KEPT[id(im), smooth]
     c, r = cam.pixel(x, y)
-    g = ndi.map_coordinates(ndi.uniform_filter(im, smooth), [r, c], order=1, cval=np.nan)
+    g = ndi.map_coordinates(even, [r, c], order=1, cval=np.nan)
     return np.where((c >= x0) & (c <= x1) & (r >= y0) & (r <= y1), g, np.nan)
 
 

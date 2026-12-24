@@ -2,7 +2,8 @@
 
     python code/fetch.py key            bands 4 to 7 and metadata of 27 October and 2 December 1976, in both processings (Test 1)
     python code/fetch.py place          band 5 and metadata of all pictures that touch the patch (Tests 2 and 3)
-    python code/fetch.py bands          bands 4, 6 and 7 of the same pictures (Test 4)
+    python code/fetch.py bands          bands 4, 6 and 7 of the usable pictures among them that show at least 45 % of the inner circle (Test 4)
+    python code/fetch.py weather        ERA5 at the patch and station reports around it (Test 4)
 
 Collection 2 comes from the copy on Microsoft Planetary Computer, which needs no account, only a public read key that anyone can ask for.
 Collection 1 comes from Google's public Landsat bucket. Both are products of the US Geological Survey."""
@@ -70,9 +71,20 @@ def main(what):
                 n = o["name"].rsplit("/", 1)[1]
                 if n.endswith(("_B4.TIF", "_B5.TIF", "_B6.TIF", "_B7.TIF", "_MTL.txt")):
                     jobs.append(("https://storage.googleapis.com/gcp-public-data-landsat/" + o["name"], f"c1/{n}", False))
-    elif what in ("place", "bands"):
+    elif what == "place":
         for s in scenes:
-            jobs += [(s["href"][k], f"c2/{s['href'][k].rsplit('/', 1)[1]}", True) for k in (("B5", "MTL") if what == "place" else ("B4", "B6", "B7"))]
+            jobs += [(s["href"][k], f"c2/{s['href'][k].rsplit('/', 1)[1]}", True) for k in ("B5", "MTL")]
+    elif what == "bands":                   # only usable pictures that show at least 45 % of the inner circle
+        good = {x["id"] for x in json.loads((ROOT / "results/place.json").read_text())["scenes"] if x["usable"] and x["seen"] >= 0.45}
+        for s in scenes:
+            if s["id"] in good:
+                jobs += [(s["href"][k], f"c2/{s['href'][k].rsplit('/', 1)[1]}", True) for k in ("B4", "B6", "B7")]
+    elif what == "weather":
+        q = "latitude=40.807&longitude=89.755&hourly=temperature_2m,dew_point_2m,precipitation,snowfall,snow_depth,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover&models=era5&timezone=GMT&wind_speed_unit=ms"
+        for name, span in (("1976", "start_date=1976-10-01&end_date=1977-05-31"), ("1972", "start_date=1972-10-01&end_date=1973-07-31"), ("1978", "start_date=1978-10-01&end_date=1978-12-31")):
+            jobs.append((f"https://archive-api.open-meteo.com/v1/archive?{q}&{span}", f"weather/era5_{name}.json", False))
+        for st in "51463 51467 51495 51573 51656 51765 51777 51828 51886 52203 52418".split():
+            jobs += [(f"https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/{y}/{st}099999.csv", f"weather/gsod_{y}_{st}.csv", False) for y in (1973, 1976, 1977)]
     with cf.ThreadPoolExecutor(12) as pool:
         done = list(pool.map(lambda j: save(*j), jobs))
     print(f"{what}: {len(jobs)} files, {sum(d > 0 for d in done)} new, {sum(done) / 1e6:.0f} MB")

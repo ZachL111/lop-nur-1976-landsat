@@ -104,6 +104,8 @@ def line(a, b, where):
         gain, base = np.polyfit(x[good], y[good], 1)
         e = y - gain * x - base
         good = np.abs(e) < 2.5 * e[good].std()
+        if good.sum() < 100:                # no line can be found: the picture is not usable
+            return 1.0, 0.0, float("inf")
     return float(gain), float(base), float(e[good].std())
 
 

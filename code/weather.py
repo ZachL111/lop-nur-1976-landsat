@@ -43,6 +43,14 @@ def main():
             out["spans"][name] = dict(days=len(d), days_with_snow_or_hail_reported=sum(r["FRSHTT"].zfill(6)[2] == "1" for r in d), days_with_rain_reported=sum(r["FRSHTT"].zfill(6)[1] == "1" for r in d), water_mm=round(25.4 * sum(pr), 1), days_with_water_value=len(pr),
                                       snow_depth_days=len(num("SNDP", 999)), highest_mean_wind_ms=round(0.5144 * max(num("MXSPD", 999) or [float("nan")]), 1), mean_temperature_c=round((np.mean(num("TEMP", 9999) or [np.nan]) - 32) / 1.8, 1))
         res["stations"][p.stem[-5:]] = out
+    # added after Test 8: the windy days between the last picture without the patch (27 October) and the film of 20 November
+    h = json.loads((mss.ROOT / "data/external/weather/era5_1976.json").read_text())["hourly"]
+    days = {}
+    for when, v, g in zip(h["time"], h["wind_speed_10m"], h["wind_gusts_10m"]):
+        if "1976-10-27" <= when[:10] <= "1976-11-20" and v > 10:
+            d = days.setdefault(when[:10], dict(hours_above_10=0, strongest_wind_ms=0.0, strongest_gust_ms=0.0))
+            d.update(hours_above_10=d["hours_above_10"] + 1, strongest_wind_ms=max(d["strongest_wind_ms"], v), strongest_gust_ms=max(d["strongest_gust_ms"], g))
+    res["windy_days_27_october_to_20_november_1976"] = days
     OUT.write_text(json.dumps(res, indent=1))
     for n, x in res["era5"].items():
         print(n, x)

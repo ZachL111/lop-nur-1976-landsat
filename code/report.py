@@ -50,6 +50,12 @@ def text():
     rows = list(csv.reader(open(R / "scorecard.csv")))[1:]
     sun = L("film_sun.json")
     oct_ = next(s["sun_elevation"] for s in mss.scenes() if s["id"][10:25] == "151032_19761027")
+    wind = L("weather.json")["windy_days_27_october_to_20_november_1976"]
+    assert len(wind) == 1, "the sentence on the windy day needs to be written anew"
+    (day, w1), = wind.items()
+    windy = (f"And there was a chance for it: between 27 October and 20 November the weather model ERA5 has one windy day, {int(day[8:])} November, "
+             f"with {w1['hours_above_10']} hours above 10 m/s and gusts of {w1['strongest_gust_ms']:.0f} m/s. That was five days before the test.")
+    assert day == "1976-11-12"
     # what if the checks made afterwards had counted: Test 3 (when the ground changed) and Test 8 (three days after) passed
     import verdict
     res = verdict.results()
@@ -70,7 +76,7 @@ On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in
 - **It is not snow.** The colours fit bright silt, not snow, on both December dates.
 - **It was very probably there three days after the test.** A declassified KH-9 film picture of 20 November 1976 shows it with {s8['strength']:.2f} of its strength of 2 December, with an error of {s8['error']:.2f}. The highest value at {s8['places']} other places is {s8['highest_at_a_place']:.2f}. The film was taken with the sun {sun['sun_height']:.0f} degrees high, nearly as high as in October ({oct_:.0f}) and much higher than in December (20 to 22), so this is not an old change that only shows at low sun. The ground changed between 27 October and 20 November. Landsat cannot say more, because its pictures of 14 and 15 November are clouded.
 - **Someone who did not know found it first.** A blind look at 22 pictures put this patch first of {len(t6['areas'])}, {dates['km_from_C']:.1f} km from the centre in the package, and named only pictures from after the test.
-- **But nature does this too.** In the deserts around, {100 * worst['rate']:.1f} % of all places changed as much from one picture to the next at low sun. A window of the size that was searched holds at least one such place in {100 * worst['window_rate']:.0f} % of all cases.
+- **But nature does this too.** In the deserts around, {100 * worst['rate']:.1f} % of all places changed as much from one picture to the next at low sun. A window of the size that was searched holds at least one such place in {100 * worst['window_rate']:.0f} % of all cases. {windy}
 - **The burst point.** {test7_text(t7)} The seismic positions lie {seis[0]:.0f} and {seis[-1]:.0f} km from the patch.
 
 ## Scorecard

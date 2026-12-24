@@ -814,5 +814,12 @@
    0.0,
    0.0
   ]
+ },
+ "windy_days_27_october_to_20_november_1976": {
+  "1976-11-12": {
+   "hours_above_10": 7,
+   "strongest_wind_ms": 11.51,
+   "strongest_gust_ms": 17.6
+  }
  }
 }

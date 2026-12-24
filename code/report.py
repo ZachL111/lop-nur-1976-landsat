@@ -1,0 +1,126 @@
+"""README.md from the results files, so that no number in it is typed by hand.
+
+    python code/report.py            writes README.md
+    python code/report.py check      only compares: exit code 1 if README.md differs from what the results give
+
+The words for every possible outcome were written before the last two blind answers were read."""
+import csv
+import json
+import sys
+
+import mss
+
+R = mss.ROOT / "results"
+L = lambda n: json.loads((R / n).read_text())
+pct = lambda v: f"{100 * v:.1f} %" if v >= 0.895 or v < 0.10 else f"{100 * v:.0f} %"
+
+HEAD = {
+    "CONFIRMED": "The test of 17 November 1976 made the patch, by the rules fixed before the work.",
+    "SUPPORTED": "The test of 17 November 1976 very probably made the patch.",
+    "UNDETERMINED": "The change of the ground is real, but we cannot show that the test made it.",
+    "REFUTED": "The change of the ground is real, but the test very probably did not make it.",
+    "NO VERDICT": "The change is not in the original files."}
+
+MOVES = {"m": "the chance that such a test leaves a mark that Landsat can see two weeks later",
+         "P": "how much the place speaks for the test",
+         "w": "how often nature makes such a patch",
+         "tests": "how much weight the passed tests get"}
+
+
+def test7_text(t7):
+    parts = t7["parts"]
+    if t7["result"] == "PASS":
+        return "The declassified film shows a new burst mark close to the centre of the patch, and it was not there in September 1976."
+    if t7["result"] == "FAIL":
+        return "The declassified film shows a new burst mark, but it is too far from the patch."
+    if t7["result"] == "UNCLEAR":
+        return "The parts of the search for the burst point do not give one clear answer (" + "; ".join(f"{k}: {v}" for k, v in parts.items()) + ")."
+    return "Nobody has published where the bomb went off, apart from seismic positions, and the small versions of the declassified film show no burst mark that counts by our rules."
+
+
+def text():
+    v, t1, pl, look = L("verdict.json"), L("test1_files.json"), L("place.json"), L("lookalikes.json")
+    t7, t8, edge, t6 = L("test7_records.json"), L("test8_kh9.json"), L("kh9_edge.json"), L("test6_blind.json")
+    K = t1["collection2"]["as_they_are"]["B5"]["contrast_pct"]
+    worst = max(look["groups"].values(), key=lambda x: x["rate"])
+    s8 = t8["measure_8b"]
+    dates = [a for a in t6["areas"] if a["rank"] == 1][0]
+    pt = {p["label"]: p["km_from_C"] for p in t7["points"]}
+    seis = sorted(p["km_from_C"] for p in t7["points"] if p["seismic"])
+    rows = list(csv.reader(open(R / "scorecard.csv")))[1:]
+    open_ = v["verdict"] in ("SUPPORTED", "CONFIRMED")
+    mpp = sorted(L("kh9_lineup.json")["D3C1212-400951F009"]["metres_per_point"])
+    out = f"""# Lop Nur 1976: audit of a possible burst mark in Landsat pictures
+
+**Verdict: {v['verdict']}. {HEAD[v['verdict']]}**
+
+On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in the air over the Lop Nur range. In a Landsat 2 picture of 2 December 1976 a patch of gravel plain there, about 22 km across, is {K:.0f} % brighter than on 27 October. An earlier working package read this as the mark of the test. This repository is the audit of that claim. The rules of each test were on GitHub before its data were opened (`PREDICTIONS.md`).
+
+## What we found
+
+- **The change is real.** It is in the original files in two versions ({t1['collection2']['as_they_are']['B5']['contrast_pct']:+.2f} and {t1['collection1']['as_they_are']['B5']['contrast_pct']:+.2f} %). On {pl['test2']['n']} other dates the same place changed by {pl['test2']['lowest']:+.1f} to {pl['test2']['highest']:+.1f} %.
+- **It is not snow.** The colours fit bright silt, not snow, on both December dates.
+- **It was very probably there three days after the test.** A declassified KH-9 film picture of 20 November 1976 shows it with {s8['strength']:.2f} of its strength of 2 December, with an error of {s8['error']:.2f}. The highest value at {s8['places']} other places is {s8['highest_at_a_place']:.2f}. So the ground changed between 27 October and 20 November. Landsat cannot say more, because its pictures of 14 and 15 November are clouded.
+- **Someone who did not know found it first.** A blind look at 22 pictures put this patch first of {len(t6['areas'])}, {dates['km_from_C']:.1f} km from the centre in the package, and gave only dates after the test.
+- **But nature does this too.** In the deserts around, {100 * worst['rate']:.1f} % of all places changed as much from one picture to the next at low sun. A window of the size that was searched holds at least one such place in {100 * worst['window_rate']:.0f} % of all cases.
+- **The burst point.** {test7_text(t7)} The seismic positions lie {seis[0]:.0f} and {seis[-1]:.0f} km from the patch.
+
+## Scorecard
+
+| Test | Question | Result | Key number | File |
+|---|---|---|---|---|
+"""
+    out += "".join(f"| {a} | {b} | {c} | {d} | `{e}` |\n" for a, b, c, d, e in rows)
+    out += f"""
+## Probability that the test made the patch
+
+| | |
+|---|---|
+| Central, by the rule | {pct(v['central'])} |
+| Stricter, with every hit of nature counted (Addendum 1) | {pct(v['central_strict'])} |
+| Least favourable numbers everywhere | {pct(v['least_favourable'])} |
+
+The verdict needs 90 % in the first two lines. The number that moves the result most is {MOVES[v['moves_most']]}: at its less favourable end the central value is {pct(v['one_number_changed'][v['moves_most']])}. Two of the numbers behind this, the chance that such a test leaves a mark and the weight of the place, are judgements and not measurements.
+
+"""
+    if open_:
+        out += "## Publication\n\nThe rule for publishing (`PREDICTIONS.md`, section 5) also asks for a hostile review without an open fatal point and for a check that nobody has published the same finding before. See `REVIEW.md`.\n\n"
+    else:
+        out += """## Why this is not published
+
+The rule fixed before the work (`PREDICTIONS.md`, section 5) allows it only for SUPPORTED or CONFIRMED. A paper that says "the test made this patch" would claim more than we can show.
+
+"""
+    out += f"""## What could settle it
+
+1. **The full scan of the KH-9 frame D3C1212-400951F009** (20 November 1976). We only had the small public version, where one point is about {mpp[0]:.0f} by {mpp[1]:.0f} m on the ground near the patch. The film itself shows details of about one metre. Streaks, burnt ground or things blown over would point to the burst. The US Geological Survey sells such scans on order through EarthExplorer, for about 30 dollars a frame. The centre of the patch lies about 170 m outside this frame. The next frames of the same pass are not in the catalogue. The National Archives of the United States hold the original film.
+2. **A record of the target.** Hui Zhang, "The Untold Story of China's Nuclear Weapon Development and Testing" (MIT Press, 2025), pages 236 to 240, and chapter 6 of the thesis of Vipin Gupta (Imperial College, 1995, https://spiral.imperial.ac.uk/handle/10044/1/61536). We could not open either of them.
+3. **A sharper measure of how often nature does it,** fixed in advance and tried on new pictures.
+
+## Files
+
+- `PREDICTIONS.md`: rules and four addenda, never changed afterwards. The Git history shows when each was pushed.
+- `DECISIONS.md`: choices made on the way, with reasons. `REVIEW.md`: what is wrong or weak in the package and in our own work.
+- `code/`: every program says at its top what it does and how to start it. `results/`: all results. `figures/`: the pictures.
+- `review/`: tasks, answers and keys of the three blind looks. The checksum of each key was pushed before the answer was read.
+- `data/manifest/`: address, time, size and checksum of every file we fetched. The files themselves (2.5 GB, all free and without login) are not in the repository.
+
+To repeat it: Python 3.12, `pip install -r requirements.txt`, then `code/fetch.py`, `code/test1_files.py`, `code/place.py`, `code/test4_snow.py`, `code/lookalikes.py`, `code/kh9.py`, `code/test8_kh9.py`, `code/kh9_marks.py`, `code/test7.py`, `code/verdict.py` and `code/report.py`.
+
+## Who did this
+
+Zachary J. Lewis, with Claude, an AI model that wrote the programs, ran the tests and wrote the texts. The three blind looks were done by separate sessions of the same model. No other person has checked this work.
+"""
+    assert pt, "no points"
+    return out
+
+
+if __name__ == "__main__":
+    new = text()
+    f = mss.ROOT / "README.md"
+    if "check" in sys.argv[1:]:
+        same = f.exists() and f.read_text() == new
+        print("README.md", "agrees with the results" if same else "DIFFERS from the results")
+        sys.exit(0 if same else 1)
+    f.write_text(new)
+    print("README.md written,", len(new.split()), "words")

@@ -62,7 +62,7 @@ def text():
     drop = next(p for p in t7["points"] if "1968" in p["label"])
     from pyproj import Transformer
     dx, dy = Transformer.from_crs(4326, 32645, always_xy=True).transform(drop["lon"], drop["lat"])
-    apart = 1000 * ((spot[0]["east"] - dx) ** 2 + (spot[0]["north"] - dy) ** 2) ** 0.5 / 1000
+    apart = ((spot[0]["east"] - dx) ** 2 + (spot[0]["north"] - dy) ** 2) ** 0.5          # metres
     target = (f" In a film picture of 11 September 1976 a blind look found a round spot where tracks meet. It lies {10 * round(apart / 10):.0f} m from the published target of the hydrogen bomb drop of 27 December 1968 "
               f"and {spot[0]['km_from_C']:.1f} km from the centre of the patch. So the target for bombs from aircraft lies inside the patch and could still be seen two months before the test. We found no source that says that the bomb of 17 November 1976 was dropped there.")
     # what if the checks made afterwards had counted: Test 3 (when the ground changed) and Test 8 (three days after) passed

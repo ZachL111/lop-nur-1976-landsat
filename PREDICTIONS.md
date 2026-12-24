@@ -142,3 +142,24 @@ Test 8 is run as written, and its result counts. Because its error will be large
 - This choice was made on 28 places on the same frame, 30 to 120 km from C, where s should be zero. With a constant the spread of s was 0.33, with the third degree 0.15. The ground within 14 km of C was left out of all these trials. We have not measured, drawn or looked at the frame of 20 November within 30 km of C.
 - Error: the spread of s over these places. "There": s at least 0.5 and at least 3 errors. "Not there": s below 0.25 and s plus 2 errors below 0.5. Otherwise unclear.
 - 8b was chosen after the rules and can therefore only count against the claim. If it says "not there", Test 8 gets the number of FAIL in the verdict, whatever the test as written says. If it says "there", the verdict does not change, and we only say what it would be.
+
+## Addendum 4, 24 December 2026, before any of the frames named here is opened
+
+A wider search of the catalogue shows many more KH-9 frames of the test range. Two groups matter. The whole range was photographed on 11 September 1976, ten weeks before the test, and again on 24 July, 26 August and 16 September 1977. And frames of 6 November 1976, eleven days before the test, end near the western rim of the patch. We know only the list with dates and corners. The answer of the blind look at the 13 strips (Addendum 2) is not in yet.
+
+### Test 7, second part: a new burst mark between September 1976 and summer 1977
+A test of 4 megatons may leave a mark on the ground with a visible centre. If there is one, it must be missing on 11 September 1976 and present in 1977. This finds the burst point without the seismic network, and it can speak against the claim as well as for it.
+Pictures: squares of 40 by 40 km at 16 m, put together from the public previews, lined up with Landsat, frames matched in brightness by a trend of first degree against Landsat of 27 October 1976. Always two pictures of the same square from two dates, in random order, under random names, without dates or places.
+- Three target pairs, square with C off the middle: 11 September 1976 with 24 July, 26 August and 16 September 1977.
+- Three control pairs, same place, no test between the two dates: 25 March and 11 May 1978, 18 March and 5 May 1979, 5 May and 6 June 1979.
+- Three control pairs in a square about 45 km west of C: 11 September 1976 with 24 July 1977 and with 16 September 1977, 11 May 1978 with 5 May 1979.
+If a date cannot be lined up or is clouded over more than half of the square, the pair is left out or, for a control pair, replaced by the nearest other date without a test in between. That is decided before the session starts.
+A fresh session of the AI is asked for each pair which marks with a centre (rays, rings or a distinct round spot) are in one picture and not in the other, or are clearly bigger or fresher in one, where their centres are, and how sure it is. Only marks with at least 50 % count.
+- A new mark is one that is named in at least two of the target pairs, in the 1977 picture, at places less than 1.5 km apart.
+- PASS: there is a new mark within 8 km of C and none more than 12 km away. FAIL: there is a new mark more than 12 km from C and none within 8 km. UNCLEAR: anything else with a new mark. NO DATA: no new mark, or the session names two or more marks of the same kind in the six control pairs.
+- Another test, on 26 September 1976 with about 200 kilotons, also lies between the dates. The Landsat pictures of 10, 27 and 28 October 1976 are looked at for the mark. If it is there in October, it is not from 17 November and does not count. If it is missing in October and there in December, PASS counts 10 and FAIL 0.1 as in the rules. If Landsat cannot tell, PASS counts 5 and FAIL 0.2.
+- Both parts of Test 7 and the written records are judged each on its own. If they contradict each other, Test 7 is UNCLEAR. If at least one gives PASS and none FAIL, it is PASS, and the other way round.
+
+### Measure 8c: was the patch there on 6 November?
+Data: the frames of 6 November 1976 (operation 843, frames F009 to F012 and A010 to A013). If one of them holds at least 15 % of the inner circle, s is measured as in 8b against Landsat of 27 October, on the ground that the frame holds, with the error from other places on the same frame.
+If the patch was already there (s at least 0.5 and at least 3 errors), it is older than the test, and the claim is refuted whatever the other tests say. Any other result does not change the verdict and is only reported.

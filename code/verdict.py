@@ -25,7 +25,7 @@ def load(name):
 def results():
     place, look = load("place.json"), load("lookalikes.json")
     return dict(test1=load("test1_files.json")["result"], test2=place["test2"]["result"], test3=place["test3_result"], test4=load("test4_snow.json")["result"], test5=look["result"],
-                test6=load("test6_blind.json")["result"], test7=load("test7_records.json")["result"], test8=load("test8_kh9.json")["result"])
+                test6=load("test6_blind.json")["result"], test7=load("test7_records.json")["result"], test8=load("test8_kh9.json")["result_for_verdict"])
 
 
 def rates():

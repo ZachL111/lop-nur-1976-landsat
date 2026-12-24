@@ -193,6 +193,17 @@ def camera(name, im):
     return Camera(frames()[name], im.shape, rec.get("correction"))
 
 
+def size(name):
+    """Height and width of a frame in points; kept in data/derived/kh9_sizes.json for those who do not have the previews."""
+    f, kept = mss.EXT / f"kh9/{name}.jpg", mss.KEPT / "kh9_sizes.json"
+    known = json.loads(kept.read_text()) if kept.exists() else {}
+    if f.exists() and name not in known:
+        w, h = Image.open(f).size
+        known[name] = [h, w]
+        kept.write_text(json.dumps(known, indent=1, sort_keys=True))
+    return tuple(known[name])
+
+
 def crops(folder, keyfile):
     """Strips of about 80 km: one of each frame with C somewhere off the middle, and others of the frames of September and November that end at least 15 km from C."""
     import secrets
@@ -259,8 +270,8 @@ def judge():
     marks = []
     for m in answer["marks"]:
         k = key[m["picture"]]
-        im = picture(k["frame"])
-        x, y = ground(camera(k["frame"], im), k["first_column"] + m["column"], k["first_row"] + m["row"])
+        cam = Camera(frames()[k["frame"]], size(k["frame"]), json.loads(OUT.read_text())[k["frame"]].get("correction"))
+        x, y = ground(cam, k["first_column"] + m["column"], k["first_row"] + m["row"])
         by = [b for b in m["centre_shown_by"] if b in ("rays", "rings", "inner spot")]
         marks.append(dict(m, frame=k["frame"], date=frames()[k["frame"]]["Acquisition Date"], holds_C=k["holds_C"], east=x, north=y, km_from_C=float(np.hypot(x - mss.C[0], y - mss.C[1]) / 1000), counts=bool(by) and m["certainty_percent"] >= 50))
     counted = [m for m in marks if m["counts"]]

@@ -1,22 +1,22 @@
 {
  "measure_8b": {
-  "strength": 0.5287485046607067,
+  "strength": 0.5287485047967717,
   "error": 0.15071408776515985,
   "points": 12414,
   "places": 28,
   "highest_at_a_place": 0.32954532641024337,
   "result": "there",
   "with_a_constant": {
-   "strength": 0.9880682564592896,
+   "strength": 0.9880682575344331,
    "error": 0.3298421883544689,
-   "contrast_pct": 12.996846453954191,
+   "contrast_pct": 12.996847214960725,
    "contrast_error_pct": 4.325650623811893
   }
  },
  "result_for_verdict": "UNCLEAR",
- "strength": 1.142082614056309,
+ "strength": 1.1420826137521314,
  "points": 10728,
- "contrast_pct": 13.990172534340577,
+ "contrast_pct": 13.990173352685739,
  "error": 1.1432156651121574,
  "spread_older_frames": 1.1432156651121574,
  "spread_places": 0.7771131263658699,

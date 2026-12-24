@@ -29,6 +29,10 @@ MOVES = {"m": "the chance that such a test leaves a mark that Landsat can see tw
 
 def test7_text(t7):
     parts = t7["parts"]
+    if t7["result"] == "PASS" and parts["written records"] == "PASS":
+        p = next(p for p in t7["points"] if p["for_1976"] and not p["seismic"])
+        return (f"Hui Zhang's book of 2025 gives the target circle of the range for air drops, called G0, as the place of this test. It lies {p['km_from_C']:.1f} km from the centre of the patch, inside it. "
+                "This is the point the bomb was aimed at, not a measured burst point. We opened the book, and only in the extracts of a book search, after a first verdict that did not allow a publication. The rule for such records had been on GitHub before (`DECISIONS.md`, point 17).")
     if t7["result"] == "PASS":
         return "The declassified film shows a new burst mark close to the centre of the patch, and it was not there in September 1976."
     if t7["result"] == "FAIL":
@@ -45,6 +49,8 @@ def text():
     worst = max(look["groups"].values(), key=lambda x: x["rate"])
     s8 = t8["measure_8b"]
     dates = [a for a in t6["areas"] if a["rank"] == 1][0]
+    key = json.loads((mss.ROOT / "review/blind_key.json").read_text())
+    look1 = dict(pictures=len(key), days=len({v.split("_")[3] for v in key.values()}))
     pt = {p["label"]: p["km_from_C"] for p in t7["points"]}
     seis = sorted(p["km_from_C"] for p in t7["points"] if p["seismic"])
     rows = list(csv.reader(open(R / "scorecard.csv")))[1:]
@@ -61,13 +67,13 @@ def text():
     spots = [(m["east"], m["north"], m["date"]) for m in L("kh9_blind.json")["marks"] if m["counts"]]
     spots += [(mss.C[0] + 1000 * m["east_km"], mss.C[1] + 1000 * m["north_km"], {"300532": "1976/09/11"}.get(m["operation"], m["operation"])) for m in L("kh9_marks.json")["marks"] if m["counts"]]
     assert len(spots) == 2 and all(s[2] == "1976/09/11" for s in spots), "the sentence on the drop target needs to be written anew"
-    drop = next(p for p in t7["points"] if "1968" in p["label"])
+    drop = next(p for p in t7["points"] if p["label"] == "Airburst centre G0")
     dx, dy = Transformer.from_crs(4326, 32645, always_xy=True).transform(drop["lon"], drop["lat"])
     apart = [((x - dx) ** 2 + (y - dy) ** 2) ** 0.5 for x, y, _ in spots]          # metres
     from_C = [((x - mss.C[0]) ** 2 + (y - mss.C[1]) ** 2) ** 0.5 / 1000 for x, y, _ in spots]
     assert max(apart) < 100 and f"{min(from_C):.1f}" == f"{max(from_C):.1f}"
-    target = (f" But two blind looks, which did not know of each other, found the same built target in the film picture of 11 September 1976: a ring of bright dots with a cross inside, where tracks meet. It lies less than 100 m from the published target of the hydrogen bomb drop of 27 December 1968 "
-              f"and {from_C[0]:.1f} km from the centre of the patch. So a target for bombs from aircraft lies inside the patch and was kept up two months before the test. We found no source that says that the bomb of 17 November 1976 was dropped there.")
+    target = (" Two blind looks, which did not know of each other, found the target itself in the film picture of 11 September 1976: a ring of bright dots with a cross inside, where tracks meet, less than 100 m from the point in the book. "
+              "So it was freshly marked two months before the test. The small public versions of the film show no burst mark that counts by our rules.")
     # what if the checks made afterwards had counted: Test 3 (when the ground changed) and Test 8 (three days after) passed
     import verdict
     res = verdict.results()
@@ -87,7 +93,7 @@ On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in
 - **The change is real.** It is in the original files in two versions ({t1['collection2']['as_they_are']['B5']['contrast_pct']:+.2f} and {t1['collection1']['as_they_are']['B5']['contrast_pct']:+.2f} %). On {pl['test2']['n']} other dates the same place changed by {pl['test2']['lowest']:+.1f} to {pl['test2']['highest']:+.1f} %.
 - **It is not snow.** The colours fit bright silt, not snow, on both December dates.
 - **It was very probably there three days after the test.** A declassified KH-9 film picture of 20 November 1976 shows it with {s8['strength']:.2f} of its strength of 2 December, with an error of {s8['error']:.2f}. The highest value at {s8['places']} other places is {s8['highest_at_a_place']:.2f}. The film was taken with the sun {sun['sun_height']:.0f} degrees high, nearly as high as in October ({oct_:.0f}) and much higher than in December (20 to 22), so this is not an old change that only shows at low sun. The ground changed between 27 October and 20 November. Landsat cannot say more, because its pictures of 14 and 15 November are clouded.
-- **Someone who did not know put it first.** A blind look at 22 pictures put this patch first of {len(t6['areas'])}, {dates['km_from_C']:.1f} km from the centre in the package, and named only pictures from after the test.
+- **Someone who did not know put it first.** A blind look at {look1['pictures']} pictures from {look1['days']} days put this patch first of {len(t6['areas'])}, {dates['km_from_C']:.1f} km from the centre in the package, and named only pictures from after the test.
 - **But nature does this too.** In the deserts around, {100 * worst['rate']:.1f} % of all places changed as much from one picture to the next at low sun. A window of the size that was searched holds at least one such place in {100 * worst['window_rate']:.0f} % of all cases. {windy}
 - **The burst point.** {test7_text(t7)}{target} The seismic positions lie {seis[0]:.0f} and {seis[-1]:.0f} km from the patch.
 
@@ -122,7 +128,7 @@ The rule fixed before the work (`PREDICTIONS.md`, section 5) allows it only for 
     out += f"""## What could settle it
 
 1. **The full scan of the KH-9 frame D3C1212-400951F009** (20 November 1976). We only had the small public version, where one point is about {mpp[0]:.0f} by {mpp[1]:.0f} m on the ground near the patch. The film itself shows details of about one metre. Streaks, burnt ground or things blown over would point to the burst. The US Geological Survey sells such scans on order through EarthExplorer, for about 30 dollars a frame. The centre of the patch lies about 170 m outside this frame. The next frames of the same pass are not in the catalogue. The National Archives of the United States hold the original film.
-2. **A record of the target.** Hui Zhang, "The Untold Story of China's Nuclear Weapon Development and Testing" (MIT Press, 2025), pages 236 to 240, and chapter 6 of the thesis of Vipin Gupta (Imperial College, 1995, https://spiral.imperial.ac.uk/handle/10044/1/61536). We could not open either of them.
+2. **The full text of two sources.** Hui Zhang, "The Untold Story of China's Nuclear Weapon Development and Testing" (MIT Press, 2025), which we read only in extracts, and chapter 6 of the thesis of Vipin Gupta (Imperial College, 1995, https://spiral.imperial.ac.uk/handle/10044/1/61536), which we could not open. Its table 6.4 lists the Landsat pictures before and after this test, so he may have seen the patch before us.
 3. **A sharper measure of how often nature does it,** fixed in advance and tried on new pictures.
 
 ## Files

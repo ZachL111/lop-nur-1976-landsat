@@ -1,0 +1,228 @@
+{
+ "pictures": {
+  "all": 106,
+  "hold_the_centre": 61,
+  "usable": 68,
+  "usable_dates": 44,
+  "control_dates": 27,
+  "deserts": 705,
+  "deserts_listed": 1491
+ },
+ "downloaded_gb": 8.527611086,
+ "dates": {
+  "1976-12-02": {
+   "contrast_pct": 9.112447738647461,
+   "strength": 0.9999999999999999,
+   "error": 0.15982933724851073,
+   "seen": 0.9996330443557635,
+   "sun": 21.7998924,
+   "days_after_the_test": 15
+  },
+  "1976-12-21": {
+   "contrast_pct": 7.864706039428711,
+   "strength": 0.8737949593512787,
+   "error": 0.13106454968539533,
+   "seen": 0.7485436447869364,
+   "sun": 19.49429254,
+   "days_after_the_test": 34
+  },
+  "1977-02-13": {
+   "contrast_pct": 3.9299824237823486,
+   "strength": 0.4765390341348038,
+   "error": 0.12425468470657106,
+   "seen": 0.4752534287418008,
+   "sun": 25.47405771,
+   "days_after_the_test": 88
+  },
+  "1977-03-02": {
+   "contrast_pct": -0.3261914551258087,
+   "strength": 0.17112754813169267,
+   "error": 0.16271850181789493,
+   "seen": 0.997477179945874,
+   "sun": 31.81476056,
+   "days_after_the_test": 105
+  },
+  "1977-03-20": {
+   "contrast_pct": 2.384239435195923,
+   "strength": 0.3268378171257683,
+   "error": 0.1462177803280265,
+   "seen": 0.9988073941562313,
+   "sun": 38.14793421,
+   "days_after_the_test": 123
+  },
+  "1977-04-07": {
+   "contrast_pct": 1.3914941549301147,
+   "strength": 0.33621210642562804,
+   "error": 0.13854335388154998,
+   "seen": 0.9976147883124628,
+   "sun": 44.47332389,
+   "days_after_the_test": 141
+  },
+  "1977-05-31": {
+   "contrast_pct": -0.37678226828575134,
+   "strength": 0.1747410268955069,
+   "error": 0.17204615975780832,
+   "seen": 0.9999082610889408,
+   "sun": 55.88153449,
+   "days_after_the_test": 195
+  },
+  "1973-06-12": {
+   "contrast_pct": -1.9442492723464966,
+   "strength": -0.019851269412418975,
+   "error": 0.172886558441962,
+   "seen": 0.999678913811293,
+   "sun": 61.67539483,
+   "days_after_the_test": -1254
+  },
+  "1973-06-30": {
+   "contrast_pct": 1.2949345111846924,
+   "strength": 0.3092177207544372,
+   "error": 0.14622341134768943,
+   "seen": 0.9998165221778818,
+   "sun": 61.01434861,
+   "days_after_the_test": -1236
+  }
+ },
+ "days": {
+  "october_picture_before": 21,
+  "film_after": 3,
+  "december_picture_after": 15,
+  "between": 36
+ },
+ "sun": {
+  "october": 30.90902266,
+  "december": 21.7998924,
+  "late_december": 19.49429254,
+  "film": 29.16977261224413
+ },
+ "late_1978": {
+  "1978-11-04": {
+   "strength": 0.35226248705881325,
+   "error": 0.31796032733563634,
+   "clear_share": 0.004109065426514621,
+   "sun": 27.24818144
+  },
+  "1978-11-13": {
+   "strength": 0.1367743549103483,
+   "error": 0.14581800126824482,
+   "clear_share": 0.29448302223354783,
+   "sun": 26.24817072
+  },
+  "1978-11-22": {
+   "strength": 0.7690449319948186,
+   "error": 0.21044503836273273,
+   "clear_share": 0.09715232209976428,
+   "sun": 22.69140849
+  },
+  "1978-12-01": {
+   "strength": 0.4819884506697553,
+   "error": 0.25224130504029746,
+   "clear_share": 0.04615531630247818,
+   "sun": 22.21459852
+  }
+ },
+ "km_from_centre": {
+  "G0": 3.324472728300906,
+  "GZ2": 4.244504135060707,
+  "first_test": 3.2854526915906286,
+  "test_1973": 4.6576799146468675,
+  "bulletin": 8.415127298191795,
+  "gupta": 16.4071953107111
+ },
+ "km_from_G0": {
+  "GZ2": 1.1360685806048345,
+  "first_test": 6.428854395987766,
+  "test_1973": 7.118148374965901,
+  "bulletin": 5.5317976744380735,
+  "gupta": 13.104117090664943
+ },
+ "gupta_ellipse": {
+  "edge_is_1": true,
+  "centre_of_the_patch": 5.357731878720038,
+  "G0": 4.255985540714514
+ },
+ "target_in_the_film": {
+  "marks": 2,
+  "metres_from_G0": [
+   83.2884096031344,
+   71.21755653590571
+  ],
+  "certainty": [
+   55,
+   50
+  ]
+ },
+ "share_of_window_within_8_km_of_G0": 0.033523333333333336,
+ "factor_from_the_area": 29.829969175698515,
+ "factor_in_the_rules": 30.0,
+ "without_the_book": {
+  "central": 0.8421561980862086,
+  "strict": 0.6375803690019551,
+  "least": 0.06374324924949722,
+  "verdict": "UNDETERMINED"
+ },
+ "if_tests_3_and_8_had_passed": {
+  "central": 0.9956457185278246,
+  "strict": 0.9869102538703195,
+  "least": 0.3475665858408573
+ },
+ "strict_one_number_changed": {
+  "m": 0.8755743755851367,
+  "P": 0.7456799967007135,
+  "tests": 0.7973149626872897
+ },
+ "odds": {
+  "central": 53.35377049180327,
+  "strict": 17.592324324324323
+ },
+ "passed": 3,
+ "unclear": 5,
+ "blind_look": {
+  "pictures": 68,
+  "areas": 8,
+  "km_from_centre": 1.0852543480677717,
+  "diameter_km": 22,
+  "dates": 7,
+  "dates_before_the_test": 0
+ },
+ "lookalikes": {
+  "pairs": 120,
+  "trials": 10460,
+  "hits": 304,
+  "darker_hits": 376,
+  "rate": 0.029063097514340344,
+  "rate_upper95": 0.035714477829862444,
+  "windows": 368,
+  "windows_with_hit": 92,
+  "windows_with_lasting_hit": 30,
+  "window_rate": 0.25,
+  "window_lasting_rate": 0.08265582655826559,
+  "window_rate_upper95": 0.30534660614813286,
+  "one_in": 4.0
+ },
+ "film": {
+  "metres_per_point": [
+   11.661916818322746,
+   12.65553961947277
+  ],
+  "rms_m": 24.895072772032595,
+  "inner_circle_seen": 0.48899486426999267,
+  "strength": 0.5287485047967717,
+  "error": 0.15071408776515985,
+  "in_errors": 3.5082885258918775,
+  "highest_elsewhere": 0.32954532641024337,
+  "places": 28
+ },
+ "windy_days": {
+  "count": 1,
+  "hours": [
+   7
+  ],
+  "gust_ms": [
+   17.6
+  ],
+  "days_before_the_test": [
+   5
+  ]
+ }
+}

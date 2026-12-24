@@ -23,6 +23,9 @@ def one(name):
 
 
 def main():
+    if not list((mss.EXT / "c2").glob("*_B7.TIF")):
+        print("the original pictures are not here; results/snow_points.json is left as it is")
+        return
     names = [s["id"] for s in mss.scenes() if place.path(s, "B7").exists() and place.path(s, "B4").exists()]
     out = {}
     with cf.ProcessPoolExecutor(4) as pool:

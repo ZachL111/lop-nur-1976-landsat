@@ -1,11 +1,10 @@
 {
  "source": "https://www.ncei.noaa.gov/data/snow-cover-extent/access/nhsce_v01r01_19661004_20261130.nc",
- "time_units": "days since 1966-10-03",
  "cells": [
   {
    "lat": 40.1749,
    "lon": 89.0772,
-   "km": 90.52783140376532,
+   "km": 90.528,
    "weeks": 30,
    "weeks_with_snow": [
     "1977-01-31"
@@ -15,7 +14,7 @@
   {
    "lat": 40.4368,
    "lon": 91.0274,
-   "km": 114.7359627853752,
+   "km": 114.736,
    "weeks": 30,
    "weeks_with_snow": [
     "1977-01-31"
@@ -25,7 +24,7 @@
   {
    "lat": 41.6694,
    "lon": 88.6901,
-   "km": 131.26464840396488,
+   "km": 131.265,
    "weeks": 30,
    "weeks_with_snow": [
     "1977-01-17",
@@ -37,7 +36,7 @@
   {
    "lat": 41.9436,
    "lon": 90.7067,
-   "km": 149.6362268349144,
+   "km": 149.636,
    "weeks": 30,
    "weeks_with_snow": [
     "1977-01-17",

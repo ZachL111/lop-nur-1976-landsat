@@ -6,14 +6,24 @@ import numpy as np
 
 import mss
 
-W = mss.ROOT / "data/external/weather"
 OUT = mss.ROOT / "results/weather.json"
 SPANS = {"27 Oct to 2 Dec 1976": ("1976-10-27", "1976-12-02"), "17 Nov to 2 Dec 1976": ("1976-11-17", "1976-12-02"), "2 to 21 Dec 1976": ("1976-12-02", "1976-12-21"), "21 Dec 1976 to 7 Apr 1977": ("1976-12-21", "1977-04-07"),
          "7 Apr to 31 May 1977": ("1977-04-07", "1977-05-31")}
 
 
+def stations():
+    """The daily reports, station by station: from the original files, or from the columns and months kept in the repository."""
+    first = sorted((mss.EXT / "weather").glob("gsod_1976_*.csv"))
+    if first:
+        return {p.stem[-5:]: [r for y in ("1976", "1977") for r in csv.DictReader(open(p.parent / p.name.replace("1976", y)))] for p in first}
+    out = {}
+    for r in csv.DictReader(open(mss.KEPT / "weather/stations.csv")):
+        out.setdefault(r["STATION"], []).append(r)
+    return out
+
+
 def main():
-    j = json.loads((W / "era5_1976.json").read_text())
+    j = json.loads(mss.weather("era5_1976.json").read_text())
     h = {k: np.array([np.nan if v is None else v for v in x], float) for k, x in j["hourly"].items() if k != "time"}
     t = np.array(j["hourly"]["time"], "datetime64[m]")
     res = dict(grid_point=[j["latitude"], j["longitude"], j["elevation"]], era5={}, stations={})
@@ -31,8 +41,7 @@ def main():
     c = np.array([732394.0, 4520991.0])
     from pyproj import Transformer
     tr = Transformer.from_crs("EPSG:4326", "EPSG:32645", always_xy=True)
-    for p in sorted(W.glob("gsod_1976_*.csv")):
-        rows = [r for y in ("1976", "1977") for r in csv.DictReader(open(p.parent / p.name.replace("1976", y)))]
+    for number, rows in stations().items():
         s = rows[0]
         x, y = tr.transform(float(s["LONGITUDE"]), float(s["LATITUDE"]))
         out = dict(name=s["NAME"], lat=float(s["LATITUDE"]), lon=float(s["LONGITUDE"]), km=float(np.hypot(x - c[0], y - c[1]) / 1000), spans={})
@@ -42,9 +51,9 @@ def main():
             pr = num("PRCP", 99)
             out["spans"][name] = dict(days=len(d), days_with_snow_or_hail_reported=sum(r["FRSHTT"].zfill(6)[2] == "1" for r in d), days_with_rain_reported=sum(r["FRSHTT"].zfill(6)[1] == "1" for r in d), water_mm=round(25.4 * sum(pr), 1), days_with_water_value=len(pr),
                                       snow_depth_days=len(num("SNDP", 999)), highest_mean_wind_ms=round(0.5144 * max(num("MXSPD", 999) or [float("nan")]), 1), mean_temperature_c=round((np.mean(num("TEMP", 9999) or [np.nan]) - 32) / 1.8, 1))
-        res["stations"][p.stem[-5:]] = out
+        res["stations"][number] = out
     # added after Test 8: the windy days between the last picture without the patch (27 October) and the film of 20 November
-    h = json.loads((mss.ROOT / "data/external/weather/era5_1976.json").read_text())["hourly"]
+    h = j["hourly"]
     days = {}
     for when, v, g in zip(h["time"], h["wind_speed_10m"], h["wind_gusts_10m"]):
         if "1976-10-27" <= when[:10] <= "1976-11-20" and v > 10:

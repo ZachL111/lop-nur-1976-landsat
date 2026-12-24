@@ -1,7 +1,8 @@
 """Test 8: was the patch there on 20 November 1976, three days after the test? (Addendum 2 of PREDICTIONS.md)
 
     python code/test8_kh9.py older     only the older frames against each other (used to try the program before the frame of 20 November was measured)
-    python code/test8_kh9.py run       the whole test (results/test8_kh9.json, data/derived/kh9_change.npz)
+    python code/test8_kh9.py run       the whole test (data/derived/kh9_change.npz and kh9_places.json, then finish)
+    python code/test8_kh9.py finish    only the numbers and the result, from these two files (results/test8_kh9.json)
 
 Every frame is turned into a change map against Landsat (27 October 1976, west of the place -45 km against 28 October, the next path):
 film = smooth curve of third degree of the Landsat brightness + trend of second degree along and first degree across the film, fitted on the
@@ -23,6 +24,7 @@ BOX = (mss.C[0] - 200160.0, mss.C[1] - 60000.0, mss.C[0] + 110160.0, mss.C[1] + 
 STEPS = list(range(-120, -25, 5)) + list(range(30, 75, 5))                    # places along the film, km from C
 ROUGH = 1.5                                                                   # "as even": roughness of the ground at most 1.5 times that at C
 BLOCK = 12                                                                    # 2.9 km
+MAPS, TABLE = mss.KEPT / "kh9_change.npz", mss.KEPT / "kh9_places.json"
 
 
 def ground_pictures():
@@ -188,10 +190,7 @@ def main(what):
     count = np.isfinite(old).sum(0)
     before = np.where(count > 0, np.where(np.isfinite(old), old, 0).sum(0) / np.maximum(count, 1), np.nan)
     D = c["maps"][NOV] - before
-    s, npts = strength(D, P, c["r"])
-    K = contrast(D, east, c["r"])
-    s3, n3 = strength3(c["direct"], P, mss.C, X, Y)
-    s1, K1 = strength(c["direct"], P, c["r"])[0], contrast(c["direct"], east, c["r"])
+    npts = strength(D, P, c["r"])[1]
     # the pattern moved along the film
     al = home[NOV].along
     col, row = home[NOV].pixel(X, Y)
@@ -243,10 +242,27 @@ def main(what):
                 rec["why_not"] = f"only {nq} points"
                 continue
             rec.update(strength=sq, points=nq, contrast_pct=contrast(dq, L, o["r"]))
+    np.savez_compressed(MAPS, nov=D.astype(np.float32), direct=c["direct"].astype(np.float32), before=before.astype(np.float32), pattern=P, landsat=east.astype(np.float32), box=np.array(BOX))
+    TABLE.write_text(json.dumps(dict(pairs=pairs, places=places, scatter_steps=c["scatter"], inner_circle_seen=c["seen"][NOV][0], clear_share=c["seen"][NOV][1], roughness_at_C_pct=r0), indent=1))
+    finish()
+
+
+def finish():
+    """The numbers at C from the change maps, the errors from the table of the other places, and the result by the rules."""
+    z, t = np.load(MAPS), json.loads(TABLE.read_text())
+    D, direct, P, east = (z[k].astype(float) for k in ("nov", "direct", "pattern", "landsat"))
+    X, Y = mss.axes(D.shape, BOX)
+    r = np.hypot(X - mss.C[0], Y - mss.C[1]) / 1000
+    pairs, places = t["pairs"], t["places"]
+    s, npts = strength(D, P, r)
+    K = contrast(D, east, r)
+    s3, n3 = strength3(direct, P, mss.C, X, Y)
+    s1, K1 = strength(direct, P, r)[0], contrast(direct, east, r)
+    spread_old = float(np.sqrt(np.nanmean([p["strength"] ** 2 for p in pairs])))
     used = [p for p in places if np.isfinite(p.get("strength", np.nan))]
     spread_places = float(np.sqrt(np.mean([p["strength"] ** 2 for p in used]))) if used else float("nan")
     err = float(np.nanmax([spread_old, spread_places]))
-    seen, share_clear = c["seen"][NOV]
+    seen, share_clear = t["inner_circle_seen"], t["clear_share"]
     line = json.loads(kh9.OUT.read_text())[NOV]
     if not line["lined_up"] or share_clear < 0.5:
         res = "NO DATA"
@@ -262,10 +278,9 @@ def main(what):
     res3 = "there" if s3 >= 0.5 and s3 >= 3 * err3 else ("not there" if s3 < 0.25 and s3 + 2 * err3 < 0.5 else "unclear")
     second = dict(strength=s3, error=err3, points=n3, places=len(direct), highest_at_a_place=float(max(abs(p["direct_strength"]) for p in direct)), result=res3,
                   with_a_constant=dict(strength=s1, error=err1, contrast_pct=K1, contrast_error_pct=float(np.sqrt(np.nanmean([p["direct_contrast_pct"] ** 2 for p in direct])))))
-    out = dict(measure_8b=second, result_for_verdict="FAIL" if res3 == "not there" else res, strength=s, points=npts, contrast_pct=K, error=err, spread_older_frames=spread_old, spread_places=spread_places, places_used=len(used), inner_circle_seen=seen, clear_share=share_clear, scatter_steps=c["scatter"],
-               pairs=pairs, places=places, roughness_at_C_pct=r0, result=res, key_number=f"s = {s:+.2f} ± {err:.2f} (2 December = 1), contrast {K:+.1f} %, {100 * seen:.0f} % of the inner circle seen")
+    out = dict(measure_8b=second, result_for_verdict="FAIL" if res3 == "not there" else res, strength=s, points=npts, contrast_pct=K, error=err, spread_older_frames=spread_old, spread_places=spread_places, places_used=len(used), inner_circle_seen=seen, clear_share=share_clear, scatter_steps=t["scatter_steps"],
+               pairs=pairs, places=places, roughness_at_C_pct=t["roughness_at_C_pct"], result=res, key_number=f"s = {s:+.2f} ± {err:.2f} (2 December = 1), contrast {K:+.1f} %, {100 * seen:.0f} % of the inner circle seen")
     (mss.ROOT / "results/test8_kh9.json").write_text(json.dumps(out, indent=1))
-    np.savez_compressed(mss.ROOT / "data/derived/kh9_change.npz", nov=D.astype(np.float32), direct=c["direct"].astype(np.float32), before=before.astype(np.float32), pattern=P, landsat=east.astype(np.float32), box=np.array(BOX))
     for p in places:
         print("  place %+4d km" % p["km"], "roughness", None if p["roughness_pct"] is None else round(p["roughness_pct"], 1), p.get("why_not") or "s = %+.2f, K = %+.1f %%, %d points" % (p["strength"], p["contrast_pct"], p["points"]), "8b %+.2f" % p.get("direct_strength", np.nan), {k[8:]: round(v) for k, v in p["rms_m"].items()})
     print("8b:", second)
@@ -273,4 +288,4 @@ def main(what):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    finish() if sys.argv[1] == "finish" else main(sys.argv[1])

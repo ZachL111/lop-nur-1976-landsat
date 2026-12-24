@@ -79,7 +79,7 @@ def fig_places():
     fig, ax = plt.subplots(figsize=(4.6, 3.5), layout="constrained")
     im = ax.imshow(change_map(place.DEC2, ref, r, level, 4), extent=EXTENT, cmap=CHANGE, vmin=-20, vmax=20, interpolation="none", alpha=0.75)
     ax.add_patch(Circle((0, 0), mss.INNER, fill=False, ec=INK, lw=0.8))
-    where = {"GZ-2, air drop marker, 1970": ((4, 10), "right"), "GZ-3, tower, 1966": ((7, -4), "left"), "Drop of 27 December 1968": ((2, -10), "left"), "First test, 1964": ((-2, 9), "left"), "Test of 27 June 1973": ((7, 4), "left"),
+    where = {"GZ-2, air drop marker, 1970": ((4, 10), "right"), "GZ-3, tower, 1966": ((7, -4), "left"), "Airburst centre G0": ((2, -10), "left"), "First test, 1964": ((-2, 9), "left"), "Test of 27 June 1973": ((7, 4), "left"),
              "Seismic, bulletin": ((-7, -3), "right"), "Seismic, Gupta 1995": ((9, 0), "left")}
     for p in load("test7_records.json")["points"]:
         x, y = km(p["lat"], p["lon"])
@@ -218,7 +218,27 @@ def fig_kh9():
     style.save(fig, OUT / "fig6_kh9.png")
 
 
-ALL = dict(map=fig_map, places=fig_places, dates=fig_dates, time=fig_time, colour=fig_colour, kh9=fig_kh9)
+def fig_target():
+    """The range's target circle in the film, 4 by 4 km."""
+    z = np.load(mss.ROOT / "data/derived/target.npz")
+    step, half = float(z["step"]), 2.0
+    days = [k for k in z.files if k not in ("centre", "step")]
+    fig, axs = plt.subplots(1, 3, figsize=(7.1, 2.55), layout="constrained")
+    for ax, day, letter in zip(axs, days, "abc"):
+        a = z[day].astype(float)
+        n, h = a.shape[0] // 2, int(1000 * half / step)
+        a = a[n - h:n + h, n - h:n + h]
+        a[a == 0] = np.nan
+        ax.imshow(a, cmap="gray", vmin=np.nanpercentile(a, 1), vmax=np.nanpercentile(a, 99.8), extent=[-half, half, -half, half], interpolation="none")
+        ax.set_xticks([-2, -1, 0, 1, 2])
+        ax.set_yticks([-2, -1, 0, 1, 2])
+        ax.set_title(f"{letter}  {day}")
+        ax.set_xlabel("km east")
+    axs[0].set_ylabel("km north")
+    style.save(fig, OUT / "fig7_target.png")
+
+
+ALL = dict(map=fig_map, places=fig_places, dates=fig_dates, time=fig_time, colour=fig_colour, kh9=fig_kh9, target=fig_target)
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

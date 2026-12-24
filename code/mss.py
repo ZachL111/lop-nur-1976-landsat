@@ -9,10 +9,17 @@ import numpy as np
 from scipy import ndimage as ndi
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+EXT, KEPT = ROOT / "data/external", ROOT / "data/derived"         # the originals (not in the repository) and the small parts of them that are
 C = (732394.0, 4520991.0)
 WINDOW = (683970.0, 4485990.0, 763950.0, 4560990.0)          # west, south, east, north
 INNER, RING, FAR = 10.0, (14.0, 22.0), 22.0                    # km
 TEST_DAY = dt.date(1976, 11, 17)
+
+
+def weather(name):
+    """A weather file: the original if it is there, else the part kept in the repository."""
+    p = EXT / "weather" / name
+    return p if p.exists() else KEPT / "weather" / name
 
 
 def scenes():
@@ -20,7 +27,15 @@ def scenes():
 
 
 def read(path, box=WINDOW, px=60.0):
-    """The part of a file inside the box, as float with nan where there is no picture. Pictures in another UTM zone are moved to zone 45."""
+    """The part of a file inside the box, as float with nan where there is no picture. Pictures in another UTM zone are moved to zone 45.
+    Without the original, the window kept by code/keep.py is read, which holds the same points."""
+    path = pathlib.Path(path)
+    kept = KEPT / "window" / f"{path.stem}.png"
+    if not path.exists() and kept.exists() and box == WINDOW and px == 60.0:
+        from PIL import Image
+        out = np.array(Image.open(kept), np.float32)
+        out[out == 0] = np.nan
+        return out
     import rasterio
     from rasterio.transform import from_origin
     from rasterio.warp import Resampling, reproject

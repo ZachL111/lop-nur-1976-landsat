@@ -28,7 +28,7 @@ def main():
     dec = profile(mss.change(place.load(place.DEC2), ref, r)[0] - base)
     ctrl = [profile(d - base) for d in maps.values()]
     sd = [float(np.std([c[i] for c in ctrl if c[i] is not None], ddof=1)) if sum(c[i] is not None for c in ctrl) > 5 else None for i in range(len(sectors))]
-    j = json.loads((mss.ROOT / "data/external/weather/era5_1976.json").read_text())
+    j = json.loads(mss.weather("era5_1976.json").read_text())
     t = np.array(j["hourly"]["time"], "datetime64[m]")
     to = (np.array(j["hourly"]["wind_direction_10m"], float) + 180) % 360
     sp = np.array(j["hourly"]["wind_speed_10m"], float)

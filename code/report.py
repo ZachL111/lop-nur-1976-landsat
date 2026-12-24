@@ -57,7 +57,6 @@ def text():
              f"with {w1['hours_above_10']} hours above 10 m/s and gusts of {w1['strongest_gust_ms']:.0f} m/s. That was five days before the test.")
     assert day == "1976-11-12"
     # the marks that the second and the third blind look are sure of: both in the picture of 11 September 1976, at the target of the drop of 1968
-    import mss
     from pyproj import Transformer
     spots = [(m["east"], m["north"], m["date"]) for m in L("kh9_blind.json")["marks"] if m["counts"]]
     spots += [(mss.C[0] + 1000 * m["east_km"], mss.C[1] + 1000 * m["north_km"], {"300532": "1976/09/11"}.get(m["operation"], m["operation"])) for m in L("kh9_marks.json")["marks"] if m["counts"]]

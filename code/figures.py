@@ -12,6 +12,7 @@ import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Circle, Ellipse
+from scipy import ndimage as ndi
 
 import mss
 import place
@@ -78,14 +79,17 @@ def fig_places():
     fig, ax = plt.subplots(figsize=(4.6, 4.1), layout="constrained")
     im = ax.imshow(change_map(place.DEC2, ref, r, level, 4), extent=EXTENT, cmap=CHANGE, vmin=-20, vmax=20, interpolation="none", alpha=0.75)
     ax.add_patch(Circle((0, 0), mss.INNER, fill=False, ec=INK, lw=0.8))
-    pts = load("test7_records.json")["points"]
-    for p in pts:
+    where = {"GZ-2, air drop marker, 1970": ((-6, -7), "right"), "GZ-3, tower, 1966": ((7, -4), "left"), "First test, 1964": ((-2, 9), "left"), "Test of 27 June 1973": ((7, 4), "left"),
+             "Seismic, bulletin": ((-7, 0), "right"), "Seismic, Gupta 1995": ((9, 0), "left")}
+    for p in load("test7_records.json")["points"]:
         x, y = km(p["lat"], p["lon"])
-        ax.plot(x, y, marker=p["marker"], ms=6, mew=1.4, color=p["color"], mec=p["color"], mfc="none" if p["marker"] in "os^" else p["color"], zorder=5)
-        ax.annotate(p["label"], (x, y), xytext=p["offset"], textcoords="offset points", fontsize=6.6, color=INK, ha=p.get("ha", "left"), va="center", path_effects=style.halo(), zorder=6)
-        if "ellipse" in p:
-            a, b, az = p["ellipse"]
-            ax.add_patch(Ellipse((x, y), 2 * b, 2 * a, angle=-az, fill=False, ec=p["color"], lw=0.9, ls=(0, (3, 2))))
+        c = BLUE if p["seismic"] else INK
+        ax.plot(x, y, marker="x" if p["seismic"] else "o", ms=6, mew=1.4, color=c, mfc="none", zorder=5)
+        off, ha = where.get(p["label"], ((6, 0), "left"))
+        ax.annotate(p["label"], (x, y), xytext=off, textcoords="offset points", fontsize=6.6, color=INK, ha=ha, va="center", path_effects=style.halo(), zorder=6)
+        if "ellipse_95" in p:
+            a, b, az = p["ellipse_95"]
+            ax.add_patch(Ellipse((x, y), 2 * b, 2 * a, angle=-az, fill=False, ec=c, lw=0.9, ls=(0, (3, 2))))
     ax.set_xlim(-33, 24)
     ax.set_ylim(-27, 18)
     ax.set_aspect("equal")
@@ -170,7 +174,51 @@ def fig_colour():
     style.save(fig, OUT / "fig5_colour.png")
 
 
-ALL = dict(map=fig_map, places=fig_places, dates=fig_dates, time=fig_time, colour=fig_colour)
+def fig_kh9():
+    """20 November 1976 (KH-9 film) and 2 December 1976 (Landsat), both against Landsat of 27 October, on the ground that the film holds."""
+    z = np.load(mss.ROOT / "data/derived/kh9_change.npz")
+    w, s, e, n = z["box"]
+    x, y = mss.axes(z["direct"].shape, z["box"])
+    x, y = (x - mss.C[0]) / 1000, (y - mss.C[1]) / 1000
+    r = np.hypot(x, y)
+    level = float(np.nanmean(z["landsat"][r < mss.INNER]))
+    film, land = 100 * z["direct"] / level, 100 * z["pattern"] / level
+    seen = np.isfinite(film)
+    ext = [(w - mss.C[0]) / 1000, (e - mss.C[0]) / 1000, (s - mss.C[1]) / 1000, (n - mss.C[1]) / 1000]
+    fig, axs = plt.subplots(1, 3, figsize=(7.1, 2.6), layout="constrained", width_ratios=[1, 1, 0.95])
+
+    def even(a):
+        """Means over about 1 km, only where the film shows ground."""
+        ok = np.isfinite(a)
+        k = ndi.uniform_filter(ok.astype(float), 5)
+        return np.where(seen & (k > 0.4), ndi.uniform_filter(np.where(ok, a, 0.0), 5) / np.maximum(k, 1e-3), np.nan)
+    for ax, a, t in zip(axs, (even(film), even(land)), ("a  20 Nov 1976, KH-9", "b  2 Dec 1976, Landsat")):
+        im = ax.imshow(a, extent=ext, cmap=CHANGE, vmin=-20, vmax=20, interpolation="none")
+        ax.set_facecolor("#e6e6e6")
+        ax.add_patch(Circle((0, 0), mss.INNER, fill=False, ec=INK, lw=0.7))
+        ax.plot(0, 0, "+", color=INK, ms=6)
+        ax.set_xlim(-25, 25)
+        ax.set_ylim(-10, 27)
+        ax.set_aspect("equal")
+        ax.set_title(t)
+        ax.set_xlabel("km east of C")
+    axs[0].set_ylabel("km north of C")
+    fig.colorbar(im, ax=axs[:2], shrink=0.8, pad=0.01, label="change against 27 October 1976 in %")
+    ax = axs[2]
+    edge = np.arange(0, 31, 2)
+    for a, c, lab in ((film, ORANGE, "20 November"), (land, BLUE, "2 December")):
+        m = [np.nanmean(a[seen & np.isfinite(land) & (r >= q) & (r < q + 2)]) for q in edge[:-1]]
+        ax.plot(edge[:-1] + 1, m, "o-", ms=3.5, color=c, label=lab)
+    ax.axhline(0, color=HAIR, lw=0.8, zorder=0)
+    ax.axvline(mss.INNER, color=HAIR, lw=0.8, zorder=0)
+    ax.set_xlabel("km from C")
+    ax.set_ylabel("mean change in %")
+    ax.set_title("c  By distance")
+    ax.legend(loc="upper right")
+    style.save(fig, OUT / "fig6_kh9.png")
+
+
+ALL = dict(map=fig_map, places=fig_places, dates=fig_dates, time=fig_time, colour=fig_colour, kh9=fig_kh9)
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

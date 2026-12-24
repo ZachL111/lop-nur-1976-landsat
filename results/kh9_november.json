@@ -1,0 +1,55 @@
+{
+ "rule": "Addendum 4, measure 8c: needs a frame with at least 15 % of the inner circle",
+ "frames": {
+  "D3C1212-400843F009": {
+   "lined_up": false,
+   "match_of_the_start": 11.622067007285082,
+   "eastern_end_km_from_C": -17.999999999999403,
+   "inner_circle_seen": 0.0
+  },
+  "D3C1212-400843F010": {
+   "lined_up": false,
+   "match_of_the_start": 6.951662728286354,
+   "eastern_end_km_from_C": -19.89999999999943,
+   "inner_circle_seen": 0.0
+  },
+  "D3C1212-400843F011": {
+   "lined_up": false,
+   "match_of_the_start": 8.726727761476294,
+   "eastern_end_km_from_C": -23.599999999999483,
+   "inner_circle_seen": 0.0
+  },
+  "D3C1212-400843F012": {
+   "lined_up": false,
+   "match_of_the_start": 6.160272940702644,
+   "eastern_end_km_from_C": -27.099999999999532,
+   "inner_circle_seen": 0.0
+  },
+  "D3C1212-400843A010": {
+   "lined_up": true,
+   "match_of_the_start": 11.321703084392077,
+   "eastern_end_km_from_C": -21.799999999999457,
+   "inner_circle_seen": 0.0
+  },
+  "D3C1212-400843A011": {
+   "lined_up": true,
+   "match_of_the_start": 10.680688455577576,
+   "eastern_end_km_from_C": -24.499999999999496,
+   "inner_circle_seen": 0.0
+  },
+  "D3C1212-400843A012": {
+   "lined_up": false,
+   "match_of_the_start": 12.735253269422707,
+   "eastern_end_km_from_C": -26.89999999999953,
+   "inner_circle_seen": 0.0
+  },
+  "D3C1212-400843A013": {
+   "lined_up": true,
+   "match_of_the_start": 10.036835710101156,
+   "eastern_end_km_from_C": -30.099999999999575,
+   "inner_circle_seen": 0.0
+  }
+ },
+ "largest_share": 0.0,
+ "result": "NO DATA"
+}

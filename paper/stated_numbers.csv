@@ -1,0 +1,126 @@
+text,source,number,phrase,meaning,place
+paper,rules,17,#set text(9.5pt) Abstract. On {} November 1976 China made its ,day of the test,"PREDICTIONS.md: took place in between, on 17 November 1976"
+paper,telegadas,4,"its largest nuclear test, about {} megatons, in the air above its ",yield in megatons,"page I-49, PDF page 58, section on the visual observation: about 4 megatons"
+paper,rules,90,stricter value falls below the {} % that the verdict needs. We ,limit for the stricter value in %,PREDICTIONS.md: The verdict is SUPPORTED only if the stricter probability is at least 90 % too
+paper,telegadas,06:00,it. = The test and the patch At {} UTC on 17 November 1976 a ,time of the test,"page I-49, PDF page 58: at 0600 GMT"
+paper,telegadas,17,and the patch At 06:00 UTC on {} November 1976 a nuclear weapon ,day of the test,"page I-49, PDF page 58: November 17, 1976"
+paper,telegadas,4,1976 a nuclear weapon of about {} megatons exploded over China's ,yield in megatons,"page I-49, PDF page 58, section on the visual observation: about 4 megatons"
+paper,unscear,4,"it is the only Chinese test of {} megatons or more , and a US ",yield in megatons of the only Chinese test in the list of tests of 4 Mt and more,"Table 3, PDF page 54: 17 November 1976, air, total 4 Mt"
+paper,zhang,"3,500","the bomb, that it burst at {} m, and that it had about 4.5 ",height of the burst in metres,"page 10, table of all tests, row of 17 November 1976; also page 129"
+paper,zhang,4.5,"3,500 m, and that it had about {} megatons . Air explosions can ",yield in megatons,page 129
+paper,zimmerman,50,"of 1958 and before, each below {} kilotons. After more than 30 ",largest yield in kilotons of the Nevada tests with scars,"section 4.1, PDF page 9"
+paper,zimmerman,30,50 kilotons. After more than {} years they had not healed . ,years after which the scars had not healed,"section 4.1, PDF page 9"
+paper,gupta,27,the place of the Chinese test of {} June 1973 by comparing Landsat ,day of the test in June 1973,"page 211 and Table 2, page 216"
+paper,log,88,"1976 we found no such report, in {} web searches, 27 of them in ",different web searches,"DECISIONS.md: 132 web searches with 88 different queries, 27 of them in Chinese"
+paper,log,27,"such report, in 88 web searches, {} of them in Chinese, and in ",searches in Chinese,"DECISIONS.md: 132 web searches with 88 different queries, 27 of them in Chinese"
+paper,rules,40.8070,"1976 (@fig-patch), centred at {} N, 89.7551 E. We call this point ",latitude of the centre,"PREDICTIONS.md: Centre of the patch: 40.8070 N, 89.7551 E"
+paper,rules,89.7551,"centred at 40.8070 N, {} E. We call this point C. It gave ",longitude of the centre,"PREDICTIONS.md: Centre of the patch: 40.8070 N, 89.7551 E"
+paper,review,95,E. We call this point C. It gave {} % for the change being real and ,chance of the first session for the change,REVIEW.md: It gives 95 % for the change and 70 % for the cause.
+paper,review,70,% for the change being real and {} % for the test being its cause. ,chance of the first session for the cause,REVIEW.md: It gives 95 % for the change and 70 % for the cause.
+paper,rules,10,"The solid circle has a radius of {} km around C, the broken circles ",radius of the inner circle in km,"PREDICTIONS.md: centre C, circles of 10 km and 14 to 22 km, straight-line match on ground more than 22 km away"
+paper,rules,14,"km around C, the broken circles {} and 22 km. ) <fig-patch> = Data ",inner edge of the ring in km,"PREDICTIONS.md: centre C, circles of 10 km and 14 to 22 km, straight-line match on ground more than 22 km away"
+paper,rules,22,"C, the broken circles 14 and {} km. ) <fig-patch> = Data ",outer edge of the ring in km,"PREDICTIONS.md: centre C, circles of 10 km and 14 to 22 km, straight-line match on ground more than 22 km away"
+paper,kh9,2,"The film itself shows details of {} to 4 feet . All data are free, ","finest detail in feet, lower value","text on the panoramic cameras: high resolution, 2-4 feet"
+paper,kh9,4,"itself shows details of 2 to {} feet . All data are free, and ","finest detail in feet, upper value","text on the panoramic cameras: high resolution, 2-4 feet"
+paper,rules,27,"Collection 1 , the pictures of {} October and 2 December 1976 , ",day of the October picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,2,", the pictures of 27 October and {} December 1976 , Test 1 , Landsat ",day of the December picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,85.5,"deserts around , 705 pictures, {} to 99.5 E and 38.5 to 44 N , ",western edge of the deserts,"PREDICTIONS.md: in the deserts around (85.5 to 99.5 E, 38.5 to 44 N)"
+paper,rules,99.5,"around , 705 pictures, 85.5 to {} E and 38.5 to 44 N , Test 5 , ",eastern edge,"PREDICTIONS.md: in the deserts around (85.5 to 99.5 E, 38.5 to 44 N)"
+paper,rules,38.5,"705 pictures, 85.5 to 99.5 E and {} to 44 N , Test 5 , KH-9 film, ",southern edge,"PREDICTIONS.md: in the deserts around (85.5 to 99.5 E, 38.5 to 44 N)"
+paper,rules,44,"85.5 to 99.5 E and 38.5 to {} N , Test 5 , KH-9 film, public ",northern edge,"PREDICTIONS.md: in the deserts around (85.5 to 99.5 E, 38.5 to 44 N)"
+paper,rules,27,by whole points onto that of {} October 1976. Bad scan lines are ,day of the October picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,22,picture on the ground more than {} km from C. This takes out most ,"where the brightness is matched, km from C","PREDICTIONS.md: centre C, circles of 10 km and 14 to 22 km, straight-line match on ground more than 22 km away"
+paper,rules,10,is the mean change within {} km of C minus the mean change ,radius of the inner circle in km,"PREDICTIONS.md: centre C, circles of 10 km and 14 to 22 km, straight-line match on ground more than 22 km away"
+paper,rules,14,"C minus the mean change between {} and 22 km, in percent of the ",inner edge of the ring in km,"PREDICTIONS.md: centre C, circles of 10 km and 14 to 22 km, straight-line match on ground more than 22 km away"
+paper,rules,22,"the mean change between 14 and {} km, in percent of the brightness ",outer edge of the ring in km,"PREDICTIONS.md: centre C, circles of 10 km and 14 to 22 km, straight-line match on ground more than 22 km away"
+paper,rules,27,in percent of the brightness on {} October. Many pictures show only ,day of the October picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,2,says how much of the pattern of {} December is in the change map of ,day of the December picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,1,"in the change map of a picture: {} on that day, 0 if there is ",strength on 2 December,"PREDICTIONS.md: s = 1 means the same pattern as on 2 December, s = 0 none."
+paper,rules,0,"map of a picture: 1 on that day, {} if there is nothing of it. Its ",strength without the pattern,"PREDICTIONS.md: s = 1 means the same pattern as on 2 December, s = 0 none."
+paper,rules,24,"Order of events, in UTC on {} December 2026. Only the times of ",day of this work,"PREDICTIONS.md: Addendum 1, 24 December 2026"
+paper,rules,3,the test when we began. C lies {} and 5 km from the places of the ,distance to the place of 1964 in km,"PREDICTIONS.md: The centre is 3 km from the site of the first test of 1964 and 5 km from the point Gupta gives for 1973, but 8, 16 and 27 km from the three seismic positions"
+paper,rules,5,test when we began. C lies 3 and {} km from the places of the tests ,distance to the place of 1973 in km,"PREDICTIONS.md: The centre is 3 km from the site of the first test of 1964 and 5 km from the point Gupta gives for 1973, but 8, 16 and 27 km from the three seismic positions"
+paper,rules,8,"the tests of 1964 and 1973, but {}, 16 and 27 km from the three ",distance of the bulletin position in km,"PREDICTIONS.md: The centre is 3 km from the site of the first test of 1964 and 5 km from the point Gupta gives for 1973, but 8, 16 and 27 km from the three seismic positions"
+paper,rules,16,"tests of 1964 and 1973, but 8, {} and 27 km from the three seismic ",distance of Gupta's position in km,"PREDICTIONS.md: The centre is 3 km from the site of the first test of 1964 and 5 km from the point Gupta gives for 1973, but 8, 16 and 27 km from the three seismic positions"
+paper,rules,27,"of 1964 and 1973, but 8, 16 and {} km from the three seismic ",distance of the farthest seismic position in km,"PREDICTIONS.md: The centre is 3 km from the site of the first test of 1964 and 5 km from the point Gupta gives for 1973, but 8, 16 and 27 km from the three seismic positions"
+paper,rules,80,"patch anywhere into a window of {} by 75 km, the size that the ",length of the window in km,PREDICTIONS.md: how often a window of 80 by 75 km holds at least one hit
+paper,rules,75,"anywhere into a window of 80 by {} km, the size that the first ",width of the window in km,PREDICTIONS.md: how often a window of 80 by 75 km holds at least one hit
+paper,rules,99,"too. CONFIRMED needs at least {} % by both counts, at least 90 % ",limit for CONFIRMED in %,"PREDICTIONS.md: - CONFIRMED: at least 99 % central and 90 % least favourable, and Tests 1, 2, 3, 4 and 5 passed."
+paper,rules,90,"99 % by both counts, at least {} % with the least favourable ",limit for CONFIRMED with the least favourable numbers in %,"PREDICTIONS.md: - CONFIRMED: at least 99 % central and 90 % least favourable, and Tests 1, 2, 3, 4 and 5 passed."
+paper,rules,90,1 to 5. SUPPORTED needs at least {} % by both counts and no failed ,limit for SUPPORTED in %,PREDICTIONS.md: - SUPPORTED: at least 90 % central and no test failed.
+paper,rules,10,test. REFUTED means at most {} %. Everything else is ,limit for REFUTED in %,PREDICTIONS.md: - REFUTED: at most 10 % central.
+paper,rules,2,Test 1 passed. The contrast on {} December is +9.27 % in the ,day of the December picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,2,"this ground (@fig-colour). On {} and 21 December snow fits worse, ",day of the December picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,21,"ground (@fig-colour). On 2 and {} December snow fits worse, by ",day of the second December picture,PREDICTIONS.md: 21 December 1976: +8.1 %
+paper,rules,6,"where the rule asked for {}. The two nearest rain gauges, ",how much worse the snow fit must be,PREDICTIONS.md: the snow fit is worse than the silt fit by at least 6 in chi-square
+paper,rules,27,rain nor snow on any day from {} October to 21 December . Weekly ,"day of the October picture, from which the gauges were looked at",PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,21,on any day from 27 October to {} December . Weekly snow charts ,"day of the second December picture, up to which the gauges were looked at",PREDICTIONS.md: 21 December 1976: +8.1 %
+paper,review,190,"December , but their squares are {} km wide. The weather model ERA5 ",size of the squares of the snow charts in km,REVIEW.md: but their squares are 190 km wide
+paper,review,8,ERA5 has 0.9 cm of new snow on {} November and a thin rest of it ,day of the snow in the weather model,REVIEW.md: The weather model ERA5 has 0.9 cm of new snow on 8 November
+paper,rules,2,and a thin rest of it on {} December. So a small doubt ,day of the December picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,2,is not the answer either. On {} December a white veil fits the ,day of the December picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,21,and no shadow belongs to it. On {} December there is thin cloud ,day of the second December picture,PREDICTIONS.md: 21 December 1976: +8.1 %
+paper,rules,+6.2,"+3.3 %, far from the limit of {} %, two thirds of the value of 2 ",limit of Test 2 in %,PREDICTIONS.md: PASS: no control date reaches K = +6.2 % (two thirds of 2 December).
+paper,rules,2,"%, two thirds of the value of {} December (@fig-dates). Pictures ",day of the December picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,12,only 10 % of the ground within {} km of C is clear in it. A ,radius in km in which the clear ground is counted,PREDICTIONS.md: If at least 15 % of the ground within 12 km of C is clear
+paper,rules,21,"Its strength was 0.87 ± 0.13 on {} December, 0.48 ± 0.12 on 13 ",day of the second December picture,PREDICTIONS.md: 21 December 1976: +8.1 %
+paper,rules,13,"on 21 December, 0.48 ± 0.12 on {} February and 0.34 ± 0.14 on 7 ",day of the February picture,PREDICTIONS.md: 13 February 1977: +2.3 %.
+paper,rules,7,13 February and 0.34 ± 0.14 on {} April. At the end of April it ,day of the April picture,PREDICTIONS.md: 7 April: +1.5 %.
+paper,rules,2,"April it was gone. The values of {} and 3 March, 0.17 and 0.55, come ",day of the first March picture,PREDICTIONS.md: The pictures of 2 and 3 March 1977 (sun 31 to 32 degrees) against those of 27 and 28 October 1976 (30 to 31 degrees).
+paper,rules,3,"it was gone. The values of 2 and {} March, 0.17 and 0.55, come from ",day of the second March picture,PREDICTIONS.md: The pictures of 2 and 3 March 1977 (sun 31 to 32 degrees) against those of 27 and 28 October 1976 (30 to 31 degrees).
+paper,rules,10,The circle has a radius of {} km around C. Grey is outside the ,radius of the inner circle in km,"PREDICTIONS.md: centre C, circles of 10 km and 14 to 22 km, straight-line match on ground more than 22 km away"
+paper,rules,21,band north of the circle on {} December is thin cloud. In ,day of the second December picture,PREDICTIONS.md: 21 December 1976: +8.1 %
+paper,rules,2,Strength of the pattern of {} December 1976 in all usable ,day of the December picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,14,"the test, but the pictures of {} and 15 November are clouded ",day of the clouded picture,"PREDICTIONS.md: a. Three days before the test, 14 November 1976."
+paper,rules,15,"test, but the pictures of 14 and {} November are clouded there. It ",day of the second clouded picture,PREDICTIONS.md: 15 November and 3 December 1976 are clouded over the patch.
+paper,rules,22,"come from pictures with a sun of {} degrees or less, and an older ",highest sun of the strong signals,PREDICTIONS.md: The strong signals all come from pictures with a very low sun (22 degrees or less).
+paper,rules,30,"October 1976, both with the sun {} to 32 degrees high, gives a ","height of the sun in degrees, lower value",PREDICTIONS.md: The pictures of 2 and 3 March 1977 (sun 31 to 32 degrees) against those of 27 and 28 October 1976 (30 to 31 degrees).
+paper,rules,32,"1976, both with the sun 30 to {} degrees high, gives a strength ","height of the sun in degrees, upper value",PREDICTIONS.md: The pictures of 2 and 3 March 1977 (sun 31 to 32 degrees) against those of 27 and 28 October 1976 (30 to 31 degrees).
+paper,rules,20,"of the spy satellite KH-9 from {} November 1976, 3 days after the ",day of the film,"PREDICTIONS.md: one frame of 20 November 1976, three days after the test"
+paper,rules,27,comparison with Landsat of {} October. We had tried it on 28 ,day of the October picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,27,That is nearly as high as on {} October (31) and much higher ,day of the October picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,2,(31) and much higher than on {} December (22). So the patch is ,day of the December picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,27,sun. The ground changed between {} October and 20 November. The ,day of the October picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,20,changed between 27 October and {} November. The film is also too ,day of the film,"PREDICTIONS.md: one frame of 20 November 1976, three days after the test"
+paper,review,3,"also too bright in a strip about {} km wide along its southern edge, ",width of the bright strip in km,REVIEW.md: too bright in a strip about 3 km wide along its southern edge
+paper,review,4,"through the patch. With up to {} km of this edge left out, the ","largest part of the edge that was left out, in km","REVIEW.md: With the strip left out step by step, up to 4 km"
+paper,rules,2,to 10.2 % on the same ground on {} December. Whether it grew or ,day of the December picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,20,"96%), caption: The film of {} November 1976 and Landsat of 2 ",day of the film,"PREDICTIONS.md: one frame of 20 November 1976, three days after the test"
+paper,rules,2,"20 November 1976 and Landsat of {} December, both against Landsat ",day of the December picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,27,"both against Landsat of {} October. a: the film, matched to ",day of the October picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,zhang,160,"target circle, with a radius of {} m around G0 at 40°47′12.03″ N, ",radius of the target circle in metres,"page 16, note to the table of tests"
+paper,zhang,40°47′12.03″,"a radius of 160 m around G0 at {} N, 89°43′34.43″ E. Another ",latitude of the target G0,"page 16, note to the table of tests"
+paper,zhang,89°43′34.43″,"m around G0 at 40°47′12.03″ N, {} E. Another passage says that all ",longitude of the target G0,"page 16, note to the table of tests"
+paper,rules,8,Our rule asked for {} km. ,limit for PASS of Test 7 in km,PREDICTIONS.md: PASS: a record puts it within 8 km of C.
+paper,rules,2,places on the change map of {} December 1976. Circles: targets ,day of the December picture,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,rules,95,of this test. Broken line: the {} % error area that Gupta gives ,95 % error ellipse of Gupta,PREDICTIONS.md: far outside his 95 % ellipse in that direction
+paper,rules,10,The solid circle has a radius of {} km around C. ) <fig-places> Four ,radius of the inner circle in km,"PREDICTIONS.md: centre C, circles of 10 km and 14 to 22 km, straight-line match on ground more than 22 km away"
+paper,zhang2024,65,"hydrogen bomb of June 1967 burst {} m from the target , but the book ","distance in metres between ground zero and the target, 64.8 in the source","section on the test of 17 June 1967, with note 81"
+paper,zhang,6,"and of one that failed and fell {} km away in 1979 . Second, we ",distance in km of the failed drop of 1979 from the target,"page 16, note to the table of tests"
+paper,log,15,"could as well have named a place {} km away. Fourth, the book gives ",a place that the book could have named,DECISIONS.md: it could just as well have named a place 15 km away
+paper,gupta,27,"the same target for the test of {} June 1973, but Gupta found that ",day of the test in June 1973,"page 211 and Table 2, page 216"
+paper,rules,11,"that point, in the picture of {} September 1976 (@fig-target). So ",day of the film before the test,"PREDICTIONS.md: 11 September (300532A001, 300532A002)"
+paper,code,4,"G0 in three film pictures, {} by 4 km, north up. It is freshly ",size of the pictures in km,"code/figures.py: """"""The range's target circle in the film, 4 by 4 km."""""""
+paper,code,4,"G0 in three film pictures, 4 by {} km, north up. It is freshly ",size of the pictures in km,"code/figures.py: """"""The range's target circle in the film, 4 by 4 km."""""""
+paper,rules,95,"km south-west of C, with a small {} % error area that holds neither ",95 % error ellipse of Gupta,PREDICTIONS.md: far outside his 95 % ellipse in that direction
+paper,rules,27,drawn in Gupta's study about {} km south-west. The bulletin has ,distance of the British position in km,PREDICTIONS.md: A British solution shown in his Figure C.2 lies about 27 km south-west of C.
+paper,isc,63,"of C, and its error area, {} by 20 km, holds both C and G0 . ",long half-axis of the error ellipse in km,"event 706045, prime origin: 63.23; the same event in data/derived/isc_event_706045.txt"
+paper,isc,20,"of C, and its error area, 63 by {} km, holds both C and G0 . In ",short half-axis of the error ellipse in km,"event 706045, prime origin: 19.94; the same event in data/derived/isc_event_706045.txt"
+paper,rules,30,"later one has the sun below {} degrees. In 304 cases, or 2.9 %, ",limit for a low sun in degrees,PREDICTIONS.md: pairs whose later picture has the sun below 30 degrees
+paper,rules,6.2,"or 2.9 %, the contrast rose by {} % or more, two thirds of the ","what counts as a hit in Test 5, in %",PREDICTIONS.md: Hit: K of +6.2 % or more.
+paper,rules,2.5,"is 3.6 %, and the rule allowed {} % for a pass. In 376 cases it ",limit for PASS of Test 5 in %,PREDICTIONS.md: 95 % upper limit of the hit rate per place at most 2.5 %.
+paper,gupta,65,of. Gupta writes of winds of {} to 77 km/h on about 80 days a ,"wind speed in km/h, lower value",note 25
+paper,gupta,77,Gupta writes of winds of 65 to {} km/h on about 80 days a year on ,"wind speed in km/h, upper value",note 25
+paper,gupta,80,winds of 65 to 77 km/h on about {} days a year on the range . In ,windy days a year,note 25
+paper,review,12,"the film that shows it. It is {} November, 5 days before the ",the windy day,"REVIEW.md: 12 November 1976, five days before the test"
+paper,code,10,"the test, with 7 hours above {} m/s and gusts of 18 m/s. == A ",wind speed in m/s that counts as windy,"code/weather.py: if ""1976-10-27"" <= when[:10] <= ""1976-11-20"" and v > 10:"
+paper,rules,0.5,"of windows with a rise plus {}, divided by the number of ",added to the number of windows with a hit,PREDICTIONS.md: w = (windows with a hit + 0.5) / (windows + 1)
+paper,rules,1,by the number of windows plus {}. The first column counts only ,added to the number of windows,PREDICTIONS.md: w = (windows with a hit + 0.5) / (windows + 1)
+paper,rules,90,"Both counts are above {} %, and no test failed. It is not ",limit for SUPPORTED in %,PREDICTIONS.md: - SUPPORTED: at least 90 % central and no test failed.
+paper,rules,8,"its centre would be within {} km of G0 in 3.4 % of all cases, ",the same distance as in the rule of Test 7,PREDICTIONS.md: PASS: a record puts it within 8 km of C.
+paper,inr,27,left no such patch. The test of {} June 1973 had about 2.4 megatons ,day of the test in June 1973,page 1
+paper,inr,2.4,"test of 27 June 1973 had about {} megatons and burst about 7,000 ",yield in megatons,page 1
+paper,inr,"7,000",2.4 megatons and burst about {} feet above the ground . The ,height of the burst in feet,page 1
+paper,rules,30,the ground . The picture of {} June has a contrast of +1.3 % ,day of the picture after the test of 1973,PREDICTIONS.md: in the picture of 30 June 1973
+paper,rules,20,What could settle it The film of {} November 1976 can be ordered as ,day of the film,"PREDICTIONS.md: one frame of 20 November 1976, three days after the test"
+paper,kh9,30,the US Geological Survey for {} dollars (frame ,price of a scan,heading Digital Products: $30.00 per scene

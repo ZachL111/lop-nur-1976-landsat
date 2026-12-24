@@ -16,12 +16,12 @@
   {
    "test": "1976-11-17",
    "source": "ISC Bulletin as it stood in 1995",
-   "lat": 40.78,
-   "lon": 89.66,
-   "km_from_patch": 8.570287335639335,
-   "direction_seen_from_patch_deg": 247.70765082555312,
-   "km_from_G0": 5.640821561898736,
-   "direction_seen_from_G0_deg": 260.68727092040905
+   "lat": 40.782,
+   "lon": 89.661,
+   "km_from_patch": 8.415127298191795,
+   "direction_seen_from_patch_deg": 248.92216228609846,
+   "km_from_G0": 5.531797674438073,
+   "direction_seen_from_G0_deg": 262.8533506118735
   },
   {
    "test": "1976-11-17",
@@ -107,7 +107,7 @@
   }
  ],
  "for_1976": {
-  "nearest_km": 8.570287335639335,
+  "nearest_km": 8.415127298191795,
   "farthest_km": 16.407195310711103
  },
  "other_air_bursts": {

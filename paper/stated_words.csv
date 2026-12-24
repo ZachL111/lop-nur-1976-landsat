@@ -1,0 +1,93 @@
+text,phrase,times,place
+paper,"the second all, and the third takes the upper limit",1,"code/verdict.py: w, chance that nature puts such a patch into the window"
+paper,November 1976 China made its largest nuclear test,1,"PREDICTIONS.md: took place in between, on 17 November 1976"
+paper,We checked that claim with eight tests,1,results/summary/tests
+paper,"none failed, and five gave no clear answer",1,results/summary/unclear
+paper,Three tests passed,1,results/summary/passed
+paper,at least two thirds as much between two pictures,1,PREDICTIONS.md: PASS: no control date reaches K = +6.2 % (two thirds of 2 December).
+paper,"The verdict is “supported”, not confirmed",1,"the tests: results/verdict.json, verdict SUPPORTED"
+paper,after a first verdict of “undetermined”,1,DECISIONS.md: the verdict UNDETERMINED was on GitHub (commit 33e46b3)
+paper,It also hangs on two numbers that are our judgement,1,PREDICTIONS.md: The numbers m and P were chosen by us with the known facts in view.
+paper,UTC on 17 November 1976 a nuclear weapon,1,"telegadas: page I-49, PDF page 58"
+paper,Chinese test of 27 June 1973 by comparing,1,gupta: page 211
+paper,For the test of November 1976 we found no such report,1,"PREDICTIONS.md: took place in between, on 17 November 1976"
+paper,In December 2026 an earlier session,1,"PREDICTIONS.md: Addendum 1, 24 December 2026"
+paper,from after the test of November 1976,1,"PREDICTIONS.md: took place in between, on 17 November 1976"
+paper,October 1972 to December 1978,1,PREDICTIONS.md: Nine control dates between October 1972 and September 1977
+paper,"Tests 1 to 4, 6",1,"the tests: the pictures of the place are used in Tests 1, 2, 3, 4 and 6"
+paper,"2 December 1976 , Test 1",1,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,"N , Test 5",1,the tests: Test 5
+paper,"frames of July 1976 to June 1979 , Tests 7 and 8",1,"PREDICTIONS.md: 18 March and 5 May 1979, 5 May and 6 June 1979"
+paper,"October 1976 to May 1977 , beside Tests 4 and 5",1,"code/keep.py: the columns of the station reports that code/weather.py uses, October 1976 to May 1977"
+paper,"see “Where the test was” , Test 7",1,the tests: Test 7
+paper,whole points onto that of 27 October 1976,1,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,all more than six months after it,1,PREDICTIONS.md: all usable pictures before 17 November 1976 or more than six months after it
+paper,"its limits for PASS, FAIL and UNCLEAR",1,"the tests: the rules of PREDICTIONS.md, section 3"
+paper,"Two rules turned out to be bad, one for Test 6 and one that turns Test 5 into odds",1,REVIEW.md: The rule of Test 6 was bad.
+paper,The point C and the three circles,1,"PREDICTIONS.md: centre C, circles of 10 km and 14 to 22 km, straight-line match on ground more than 22 km away"
+paper,in UTC on 24 December 2026,1,"PREDICTIONS.md: Addendum 1, 24 December 2026"
+paper,Landsat sees two weeks later,1,PREDICTIONS.md: chance that such a test leaves a mark that we see two weeks later
+paper,km from the three seismic positions,1,"PREDICTIONS.md: The centre is 3 km from the site of the first test of 1964 and 5 km from the point Gupta gives for 1973, but 8, 16 and 27 km from the three seismic positions"
+paper,"had searched, between two pictures. It is measured in Test 5",1,"PREDICTIONS.md: That is the chance that enters the verdict, because the first session searched such a window."
+paper,Before Test 5 ran,1,PREDICTIONS.md: after Tests 1 to 4 and before the run of Test 5
+paper,CONFIRMED needs at least 99 %,1,"PREDICTIONS.md: - CONFIRMED: at least 99 % central and 90 % least favourable, and Tests 1, 2, 3, 4 and 5 passed."
+paper,a pass in Tests 1 to 5,1,"PREDICTIONS.md: - CONFIRMED: at least 99 % central and 90 % least favourable, and Tests 1, 2, 3, 4 and 5 passed."
+paper,SUPPORTED needs at least 90 %,1,PREDICTIONS.md: - SUPPORTED: at least 90 % central and no test failed.
+paper,REFUTED means at most 10 %,1,PREDICTIONS.md: - REFUTED: at most 10 % central.
+paper,Everything else is UNDETERMINED,1,PREDICTIONS.md: - UNDETERMINED: anything else.
+paper,Test 1 passed,1,"the tests: results/scorecard.csv, Test 1 PASS"
+paper,Test 4 passed,1,"the tests: results/scorecard.csv, Test 4 PASS"
+paper,We fitted the change in four bands,1,PREDICTIONS.md: The change of the patch in four bands is fitted twice
+paper,The two nearest rain gauges,1,DECISIONS.md: the two stations of the Global Historical Climatology Network nearest to the patch
+paper,reach into its northern half,1,REVIEW.md: the cloud may reach into the northern half of the patch
+paper,Change of the patch in four bands,1,PREDICTIONS.md: The change of the patch in four bands is fitted twice
+paper,Test 2 is UNCLEAR,1,"the tests: results/scorecard.csv, Test 2 UNCLEAR"
+paper,at least a fifth of the inner circle,2,PREDICTIONS.md: Pictures that show less than a fifth of the inner circle are judged by s
+paper,"%, two thirds of the value of 2 December",1,PREDICTIONS.md: PASS: no control date reaches K = +6.2 % (two thirds of 2 December).
+paper,there one date reaches the limit. It is 22 November 1978,1,REVIEW.md: One cloudy picture of 22 November 1978
+paper,but the rule says UNCLEAR,1,PREDICTIONS.md: UNCLEAR: exactly one.
+paper,pictures of two neighbouring orbits,1,"other numbers: path 151 on 2 March, path 152 on 3 March 1977, results/place.json"
+paper,The same ground on ten dates,1,"code/figures.py: fig, axs = plt.subplots(2, 5, figsize=(7.1, 3.35), layout=""constrained"")"
+paper,In February to April 1977,1,PREDICTIONS.md: 7 April: +1.5 %.
+paper,pattern of 2 December 1976 in all usable,1,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,Test 3 is UNCLEAR,1,"the tests: results/scorecard.csv, Test 3 UNCLEAR"
+paper,missing three days before the test,1,"PREDICTIONS.md: a. Three days before the test, 14 November 1976."
+paper,March 1977 against October 1976,1,PREDICTIONS.md: The pictures of 2 and 3 March 1977 (sun 31 to 32 degrees) against those of 27 and 28 October 1976 (30 to 31 degrees).
+paper,Test 8 used a film picture,1,PREDICTIONS.md: Test 8. Was the patch there three days after the test?
+paper,satellite KH-9 from 20 November 1976,1,"PREDICTIONS.md: one frame of 20 November 1976, three days after the test"
+paper,"1.14, is UNCLEAR",1,"the tests: results/scorecard.csv, Test 8 UNCLEAR"
+paper,We made two more checks after this result,1,"this text: the height of the sun and the edge of the film, in this paragraph"
+paper,between these two days,1,this text: 20 November and 2 December
+paper,The film of 20 November 1976 and Landsat,1,"PREDICTIONS.md: one frame of 20 November 1976, three days after the test"
+paper,"Test 7 passed, and it decides",1,"the tests: results/scorecard.csv, Test 7 PASS"
+paper,and the verdict was UNDETERMINED,2,results/summary/without_the_book/verdict
+paper,change map of 2 December 1976,1,PREDICTIONS.md: the pictures of 27 October and 2 December 1976 as files from the US Geological Survey
+paper,Four things weaken this pass,1,this text: the four points that follow
+paper,"Fourth, the book",1,this text: the last of the four points
+paper,hydrogen bomb of June 1967,1,zhang2024: section on the test of 17 June 1967
+paper,"the test of 27 June 1973, but Gupta",1,"zhang: page 9, row of 27 June 1973"
+paper,president from May 1973,1,"pdb: 26 May 1973, page 6"
+paper,The target itself is well supported,1,this text: the three sources named in the paragraph
+paper,repaired in August 1970,1,cablesep: the picture is of 22 August 1970
+paper,Two of our blind sessions,1,results/summary/target_in_the_film/marks
+paper,picture of 11 September 1976,1,"PREDICTIONS.md: 11 September (300532A001, 300532A002)"
+paper,freshly marked two months before the test,1,other numbers: 11 September to 17 November 1976
+paper,The target G0 in three film pictures,1,code/keep.py: 10 by 10 km of film around the range's target circle on three dates
+paper,marked in September 1976 and in September 1977 and faint in July 1977,1,"code/keep.py: TARGET = {""11 September 1976"": ""300532"", ""24 July 1977"": ""100148"", ""16 September 1977"": ""300528""}"
+paper,Test 5 is UNCLEAR,1,"the tests: results/scorecard.csv, Test 5 UNCLEAR"
+paper,"or more, two thirds of the rise at the patch",1,PREDICTIONS.md: PASS: no control date reaches K = +6.2 % (two thirds of 2 December).
+paper,In ERA5 one windy day falls,1,results/summary/windy_days/count
+paper,Test 6 is UNCLEAR,1,"the tests: results/scorecard.csv, Test 6 UNCLEAR"
+paper,Our rule allowed only two dates besides those of December,1,PREDICTIONS.md: brighter in both pictures of 2 and 21 December 1976 and in at most two other dates
+paper,would have been PASS. It counts as UNCLEAR,1,"REVIEW.md: Judged by ""only dates after the test"", it would have passed."
+paper,Test 1 had to pass. w comes from Test 5,1,"PREDICTIONS.md: | Test 1 | must pass, otherwise no verdict | same |"
+paper,The verdict is SUPPORTED,1,results/verdict/verdict
+paper,"in only one case of ten, will not call the claim supported",1,other numbers: m = 0.1 in Table 4
+paper,P and the pass of Test 7 together,1,the tests: P = 3 and the number of Test 7 = 10 in Table 4
+paper,The test of 27 June 1973 had about,1,inr: page 1
+paper,Tests 5 and 6 were made for this reason,1,REVIEW.md: Tests 5 and 6 were made for this reason.
+paper,The film of 20 November 1976 can be ordered,1,"PREDICTIONS.md: one frame of 20 November 1976, three days after the test"
+paper,the sixth chapter of Gupta's thesis,1,REVIEW.md: We have not read chapter 6 of Gupta's thesis
+paper,could change two of our numbers,1,this text: P and the number of Test 7
+paper,made the three blind looks,1,code/report.py: The three blind looks were done by separate sessions of the same model.
+paper,The Git history covers one day,1,"PREDICTIONS.md: Addendum 1, 24 December 2026"

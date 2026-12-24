@@ -8,7 +8,7 @@
   "deserts": 705,
   "deserts_listed": 1491
  },
- "downloaded_gb": 8.527611086,
+ "downloaded_gb": 8.533890297,
  "dates": {
   "1976-12-02": {
    "contrast_pct": 9.112447738647461,
@@ -42,6 +42,14 @@
    "sun": 31.81476056,
    "days_after_the_test": 105
   },
+  "1977-03-03": {
+   "contrast_pct": 4.523874759674072,
+   "strength": 0.5535756076727162,
+   "error": 0.1421120207290073,
+   "seen": 0.31388468418879867,
+   "sun": 31.29834153,
+   "days_after_the_test": 106
+  },
   "1977-03-20": {
    "contrast_pct": 2.384239435195923,
    "strength": 0.3268378171257683,
@@ -57,6 +65,14 @@
    "seen": 0.9976147883124628,
    "sun": 44.47332389,
    "days_after_the_test": 141
+  },
+  "1977-04-26": {
+   "contrast_pct": 1.6034936904907227,
+   "strength": -0.02982987902832593,
+   "error": 0.14428397867118226,
+   "seen": 0.30292188431723316,
+   "sun": 50.17267257,
+   "days_after_the_test": 160
   },
   "1977-05-31": {
    "contrast_pct": -0.37678226828575134,
@@ -97,29 +113,39 @@
  },
  "late_1978": {
   "1978-11-04": {
+   "day": 4,
    "strength": 0.35226248705881325,
    "error": 0.31796032733563634,
    "clear_share": 0.004109065426514621,
    "sun": 27.24818144
   },
   "1978-11-13": {
+   "day": 13,
    "strength": 0.1367743549103483,
    "error": 0.14581800126824482,
    "clear_share": 0.29448302223354783,
    "sun": 26.24817072
   },
   "1978-11-22": {
+   "day": 22,
    "strength": 0.7690449319948186,
    "error": 0.21044503836273273,
    "clear_share": 0.09715232209976428,
    "sun": 22.69140849
   },
   "1978-12-01": {
+   "day": 1,
    "strength": 0.4819884506697553,
    "error": 0.25224130504029746,
    "clear_share": 0.04615531630247818,
    "sun": 22.21459852
   }
+ },
+ "size": {
+  "area_km2": 472.5072,
+  "diameter_km": 24.527838311031132,
+  "centre_km_from_C": 1.3232204432710692,
+  "middle_pct": 10.691373759988641
  },
  "km_from_centre": {
   "G0": 3.324472728300906,
@@ -175,6 +201,7 @@
   "central": 53.35377049180327,
   "strict": 17.592324324324323
  },
+ "tests": 8,
  "passed": 3,
  "unclear": 5,
  "blind_look": {
@@ -198,7 +225,11 @@
   "window_rate": 0.25,
   "window_lasting_rate": 0.08265582655826559,
   "window_rate_upper95": 0.30534660614813286,
-  "one_in": 4.0
+  "rise_at_the_patch_pct": 8.82,
+  "as_strong": 144,
+  "as_strong_rate": 0.013766730401529637,
+  "windows_with_one_as_strong": 49,
+  "window_rate_as_strong": 0.1331521739130435
  },
  "film": {
   "metres_per_point": [
@@ -211,7 +242,8 @@
   "error": 0.15071408776515985,
   "in_errors": 3.5082885258918775,
   "highest_elsewhere": 0.32954532641024337,
-  "places": 28
+  "places": 28,
+  "km_from_centre_to_the_frame": 0.19289027640817855
  },
  "windy_days": {
   "count": 1,
@@ -223,6 +255,13 @@
   ],
   "days_before_the_test": [
    5
+  ]
+ },
+ "strongest_later_wind": {
+  "ms": 12.96,
+  "days_of_december": [
+   23,
+   24
   ]
  }
 }

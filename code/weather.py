@@ -1,4 +1,4 @@
-"""The weather between the pictures: ERA5 at the patch (through the Open-Meteo archive; snow on the ground from the ARCO copy, code/fetch_snow.py) and the daily reports of stations around it (NOAA GSOD).   Writes results/weather.json"""
+"""The weather between the pictures: ERA5 at the patch (through the Open-Meteo archive; snow on the ground from the ARCO copy, code/fetch_snow.py) and the daily reports of stations around it (NOAA GSOD, and for rain and snow the two nearest gauges in NOAA GHCN-Daily).   Writes results/weather.json"""
 import csv
 import json
 
@@ -60,6 +60,15 @@ def main():
             d = days.setdefault(when[:10], dict(hours_above_10=0, strongest_wind_ms=0.0, strongest_gust_ms=0.0))
             d.update(hours_above_10=d["hours_above_10"] + 1, strongest_wind_ms=max(d["strongest_wind_ms"], v), strongest_gust_ms=max(d["strongest_gust_ms"], g))
     res["windy_days_27_october_to_20_november_1976"] = days
+    # added while the paper was written: the strongest wind after the pictures of December, and what the two nearest rain gauges had
+    later = [(v, g, w, when) for when, v, g, w in zip(h["time"], h["wind_speed_10m"], h["wind_gusts_10m"], h["wind_direction_10m"]) if "1976-12-02T04" <= when < "1977-02-13T04"]
+    top = max(later)
+    res["strongest_wind_2_december_to_13_february"] = dict(when=top[3], wind_ms=top[0], from_deg=top[2], days_above_10=sorted({x[3][:10] for x in later if x[0] > 10}))
+    res["rain_gauges_27_october_to_21_december_1976"] = {}
+    for number, name in (("CHM00051765", "Tikanlik"), ("CHM00051777", "Ruoqiang")):
+        d = [r for r in csv.DictReader(open(mss.KEPT / "weather/rain_gauges.csv")) if r["STATION"] == number and "1976-10-27" <= r["DATE"] <= "1976-12-21"]
+        x, y = tr.transform(float(d[0]["LONGITUDE"]), float(d[0]["LATITUDE"]))
+        res["rain_gauges_27_october_to_21_december_1976"][name] = dict(km=float(np.hypot(x - c[0], y - c[1]) / 1000), days=len(d), days_with_a_value=sum(r["PRCP_tenths_mm"] != "" for r in d), water_mm=sum(float(r["PRCP_tenths_mm"] or 0) for r in d) / 10)
     OUT.write_text(json.dumps(res, indent=1))
     for n, x in res["era5"].items():
         print(n, x)

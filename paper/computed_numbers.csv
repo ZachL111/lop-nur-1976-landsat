@@ -1,0 +1,130 @@
+text,result,rounding,phrase
+paper,summary/days/december_picture_after,,"In a Landsat 2 picture taken {} days later, a round "
+paper,summary/blind_look/diameter_km,,"of gravel plain on the range, {} to 25 km across, is 9 % "
+paper,summary/size/diameter_km,,"gravel plain on the range, 22 to {} km across, is 9 % "
+paper,summary/dates/1976-12-02/contrast_pct,,"range, 22 to 25 km across, is {} % brighter in red light "
+paper,summary/days/between,,9 % brighter in red light than {} days before. Did the 
+paper,summary/km_from_centre/G0,,"drops as the place of the test, {} km from the centre of "
+paper,summary/days/film_after,,probably shows the patch {} days after the test. But 
+paper,summary/lookalikes/window_rate,scale 100,"as the one that was searched, {} % hold a place that "
+paper,summary/windy_days/days_before_the_test/0,,"at low sun, and a windy day came {} days before the test. By "
+paper,verdict/central,scale 100,that the test made the patch is {} %. Counted more strictly 
+paper,verdict/central_strict,scale 100,"%. Counted more strictly it is {} %, and with the least "
+paper,verdict/least_favourable,scale 100,the least favourable numbers {} %. The verdict is 
+paper,summary/without_the_book/central,scale 100,first verdict of “undetermined” ({} and 64 %) and read only 
+paper,summary/without_the_book/strict,scale 100,of “undetermined” (84 and {} %) and read only in 
+paper,summary/days/october_picture_before,,"light (Landsat 2, band 5). a: {} days before the test. b: "
+paper,summary/days/december_picture_after,,"a: 21 days before the test. b: {} days after it, matched "
+paper,summary/film/metres_per_point/0,,in which one point is about {} by 13 m on the ground 
+paper,summary/film/metres_per_point/1,,which one point is about 12 by {} m on the ground near C. 
+paper,summary/downloaded_gb,,needed an account. We fetched {} GB. #figure( 
+paper,summary/pictures/all,,"scanner MSS, Collection 2 , all {} pictures that touch the "
+paper,summary/pictures/deserts,,"pictures of the deserts around , {} pictures, 85.5 to 99.5 E "
+paper,test1_files/collection2/as_they_are/B5/contrast_pct,,The contrast on 2 December is {} % in the present files 
+paper,test1_files/collection1/as_they_are/B5/contrast_pct,,"of the US Geological Survey and {} % in the older ones, "
+paper,summary/dates/1976-12-02/contrast_pct,,bad scan lines taken out it is {} %. One number of the 
+paper,test1_files/collection2/as_they_are/B6/contrast_pct,,"near infrared, the rise was only {} %. Bad scan lines had "
+paper,test1_files/collection2/bad_points_out/B4/contrast_pct,,"them the bands 4 to 7 rise by {}, 9.1, 10.0 and 10.5 %. "
+paper,test1_files/collection2/bad_points_out/B5/contrast_pct,,"the bands 4 to 7 rise by 5.9, {}, 10.0 and 10.5 %. Test 4 "
+paper,test1_files/collection2/bad_points_out/B6/contrast_pct,,"bands 4 to 7 rise by 5.9, 9.1, {} and 10.5 %. Test 4 "
+paper,test1_files/collection2/bad_points_out/B7/contrast_pct,,"to 7 rise by 5.9, 9.1, 10.0 and {} %. Test 4 passed. We "
+paper,test4_snow/dates/1976-12-02/as_it_is/snow_minus_silt,,"21 December snow fits worse, by {} and 14.2 in chi-square, "
+paper,test4_snow/dates/1976-12-21/as_it_is/snow_minus_silt,,"snow fits worse, by 14.0 and {} in chi-square, where the "
+paper,weather/rain_gauges_27_october_to_21_december_1976/Tikanlik/km,,"6. The two nearest rain gauges, {} and 239 km away, had "
+paper,weather/rain_gauges_27_october_to_21_december_1976/Ruoqiang/km,,"two nearest rain gauges, 175 and {} km away, had neither "
+paper,weather/era5/27 Oct to 2 Dec 1976/snowfall_cm,,wide. The weather model ERA5 has {} cm of new snow on 8 
+paper,veil/areas/inner circle/dates/1976-12-02/veil_minus_silt,,"the patch worse than silt by {} in chi-square, and no "
+paper,summary/pictures/control_dates,,it went Test 2 is UNCLEAR. On {} control dates that show 
+paper,place/test2/lowest,,"the contrast lies between {} and +3.3 %, far from the "
+paper,place/test2/highest,,"contrast lies between −4.6 and {} %, far from the limit of "
+paper,summary/late_1978/1978-11-22/day,,"date reaches the limit. It is {} November 1978, with 0.77 "
+paper,summary/late_1978/1978-11-22/strength,,"It is 22 November 1978, with {} ± 0.21. The picture is "
+paper,summary/late_1978/1978-11-22/error,,"is 22 November 1978, with 0.77 ± {}. The picture is cloudy, "
+paper,summary/late_1978/1978-11-22/clear_share,scale 100,"The picture is cloudy, and only {} % of the ground within "
+paper,summary/late_1978/1978-11-13/day,,in it. A clearer picture from {} November gives 0.14 ± 
+paper,summary/late_1978/1978-11-13/strength,,picture from 13 November gives {} ± 0.15. We think that 
+paper,summary/late_1978/1978-11-13/error,,from 13 November gives 0.14 ± {}. We think that clouds 
+paper,summary/dates/1976-12-21/strength,,"(@fig-time). Its strength was {} ± 0.13 on 21 December, "
+paper,summary/dates/1976-12-21/error,,"Its strength was 0.87 ± {} on 21 December, 0.48 ± "
+paper,summary/dates/1977-02-13/strength,,"was 0.87 ± 0.13 on 21 December, {} ± 0.12 on 13 February "
+paper,summary/dates/1977-02-13/error,,"± 0.13 on 21 December, 0.48 ± {} on 13 February and 0.34 "
+paper,summary/dates/1977-04-07/strength,,0.48 ± 0.12 on 13 February and {} ± 0.14 on 7 April. At 
+paper,summary/dates/1977-04-07/error,,± 0.12 on 13 February and 0.34 ± {} on 7 April. At the end 
+paper,summary/dates/1977-03-02/strength,,"The values of 2 and 3 March, {} and 0.55, come from "
+paper,summary/dates/1977-03-03/strength,,"of 2 and 3 March, 0.17 and {}, come from pictures of "
+paper,summary/strongest_later_wind/days_of_december/0,,"in ERA5 up to February came on {} and 24 December, with up "
+paper,summary/strongest_later_wind/days_of_december/1,,"up to February came on 23 and {} December, with up to 13 "
+paper,summary/strongest_later_wind/ms,,"23 and 24 December, with up to {} m/s, just after the last "
+paper,place/test3b/strength,,"high, gives a strength of {} ± 0.20. That is too weak "
+paper,place/test3b/error,,"high, gives a strength of 0.23 ± {}. That is too weak for a "
+paper,summary/days/film_after,,"KH-9 from 20 November 1976, {} days after the test. The "
+paper,summary/film/km_from_centre_to_the_frame,,after the test. The frame ends {} km north of C and holds 
+paper,summary/film/inner_circle_seen,scale 100,ends 0.2 km north of C and holds {} % of the inner circle 
+paper,test8_kh9/strength,,"or bright bands, so the result, {} ± 1.14, is UNCLEAR. "
+paper,test8_kh9/error,,"bands, so the result, 1.14 ± {}, is UNCLEAR. Before we "
+paper,summary/film/places,,27 October. We had tried it on {} other places of the 
+paper,summary/film/strength,,"only against the claim. It gives {} ± 0.15, and the highest "
+paper,summary/film/error,,"the claim. It gives 0.53 ± {}, and the highest value "
+paper,summary/film/highest_elsewhere,,value at the other places is {}. So the patch was 
+paper,summary/days/film_after,,So the patch was probably there {} days after the test. We 
+paper,summary/sun/film,,film shows that the sun stood {} degrees high. That is 
+paper,summary/sun/october,,nearly as high as on 27 October ({}) and much higher than on 
+paper,summary/sun/december,,much higher than on 2 December ({}). So the patch is not an 
+paper,kh9_edge/contrast_range_pct/0,,"the patch is still there, with {} to 14.4 % against 9.1 to "
+paper,kh9_edge/contrast_range_pct/1,,"is still there, with 9.5 to {} % against 9.1 to 10.2 % "
+paper,kh9_edge/landsat_range_pct/0,,with 9.5 to 14.4 % against {} to 10.2 % on the same 
+paper,kh9_edge/landsat_range_pct/1,,9.5 to 14.4 % against 9.1 to {} % on the same ground on 
+paper,summary/km_from_centre/G0,,"1966 was not . This point lies {} km from C, inside the "
+paper,summary/km_from_G0/test_1973,,that test in Landsat pictures {} km further east . One of 
+paper,summary/km_from_centre/test_1973,,"for that one, Gupta's place is {} km from C and also "
+paper,summary/km_from_G0/GZ2,,"being repaired in August 1970, {} km from the point in the "
+paper,summary/target_in_the_film/metres_from_G0/0,,"bright dots with a cross inside, {} and 71 m from that "
+paper,summary/target_in_the_film/metres_from_G0/1,,"dots with a cross inside, 83 and {} m from that point, in "
+paper,summary/km_from_centre/gupta,,"each other. Gupta puts the test {} km south-west of C, with "
+paper,seismic/rows/1/km_from_patch,,"as it stood in 1995 has it {} km west of C, and a "
+paper,seismic/rows/3/km_from_patch,,"anew. It now puts the test {} km north-east of C, and "
+paper,seismic/other_air_bursts/count,,C and G0 . In Gupta's study the {} other air bursts lie 6 
+paper,seismic/other_air_bursts/nearest_to_G0_km,,"study the 5 other air bursts lie {} to 31 km from G0, each "
+paper,seismic/other_air_bursts/farthest_from_G0_km,,"the 5 other air bursts lie 6 to {} km from G0, each further "
+paper,summary/lookalikes/trials,,We laid the same circles on {} places in the deserts 
+paper,summary/lookalikes/pairs,,"places in the deserts around, in {} pairs of successive "
+paper,summary/lookalikes/hits,,"has the sun below 30 degrees. In {} cases, or 2.9 %, the "
+paper,summary/lookalikes/rate,scale 100,"30 degrees. In 304 cases, or {} %, the contrast rose by "
+paper,summary/lookalikes/rate_upper95,scale 100,"at the patch. The upper limit is {} %, and the rule allowed "
+paper,summary/lookalikes/darker_hits,,allowed 2.5 % for a pass. In {} cases it fell as much. 
+paper,summary/lookalikes/windows,,In 376 cases it fell as much. Of {} windows of the size that 
+paper,summary/lookalikes/windows_with_hit,,"the first session had searched, {} hold at least one such "
+paper,summary/lookalikes/window_rate,scale 100,at least one such rise. That is {} %. In 30 of them the 
+paper,summary/lookalikes/windows_with_lasting_hit,,one such rise. That is 25 %. In {} of them the rise is 
+paper,summary/lookalikes/window_rate_as_strong,scale 100,of our patch. It does so in {} % of the windows. Wind 
+paper,summary/windy_days/days_before_the_test/0,,"shows it. It is 12 November, {} days before the test, "
+paper,summary/windy_days/hours/0,,"5 days before the test, with {} hours above 10 m/s and "
+paper,summary/windy_days/gust_ms/0,,hours above 10 m/s and gusts of {} m/s. == A look by 
+paper,summary/blind_look/pictures,,A new session of the AI got the {} usable pictures from 44 
+paper,summary/pictures/usable_dates,,"got the 68 usable pictures from {} days under random names, "
+paper,summary/blind_look/areas,,"It put this patch first of {}, 1.1 km from C, called "
+paper,summary/blind_look/km_from_centre,,"It put this patch first of 8, {} km from C, called it a "
+paper,summary/blind_look/dates,,"change of the ground, and named {} dates for it, all after "
+paper,summary/odds/central,,"times the numbers of the tests , {} , 18 , 0.22 , "
+paper,summary/odds/strict,,"the numbers of the tests , 53 , {} , 0.22 , Probability "
+paper,verdict/odds/1,,"numbers of the tests , 53 , 18 , {} , Probability that the "
+paper,verdict/central,scale 100,"that the test made the patch , {} % , 94.6 % , 17.7 % , "
+paper,verdict/central_strict,scale 100,"test made the patch , 98.2 % , {} % , 17.7 % , "
+paper,verdict/least_favourable,scale 100,"the patch , 98.2 % , 94.6 % , {} % , table.hline(stroke: "
+paper,summary/without_the_book/central,scale 100,"Without the book the values are {}, 64 and 6 %, and the "
+paper,summary/without_the_book/strict,scale 100,"the book the values are 84, {} and 6 %, and the verdict "
+paper,summary/without_the_book/least,scale 100,"book the values are 84, 64 and {} %, and the verdict was "
+paper,verdict/one_number_changed/P,scale 100,"it brings the first count to {} %, m to 95.5 %, w to "
+paper,verdict/one_number_changed/m,scale 100,"the first count to 89.9 %, m to {} %, w to 93.5 %, and less "
+paper,verdict/one_number_changed/w,scale 100,"to 89.9 %, m to 95.5 %, w to {} %, and less weight for "
+paper,verdict/one_number_changed/tests,scale 100,weight for the passed tests to {} %. The stricter count 
+paper,summary/strict_one_number_changed/P,scale 100,"%. The stricter count falls to {} % with P, to 87.6 % with "
+paper,summary/strict_one_number_changed/m,scale 100,"count falls to 74.6 % with P, to {} % with m and to 79.7 % "
+paper,summary/strict_one_number_changed/tests,scale 100,"with P, to 87.6 % with m and to {} % with less weight for "
+paper,summary/factor_in_the_rules,,Test 7 together give a factor of {}. We checked it 
+paper,summary/share_of_window_within_8_km_of_G0,scale 100,"would be within 8 km of G0 in {} % of all cases, and that "
+paper,summary/days/october_picture_before,,"is no clear picture from the {} days before the test, "
+paper,summary/dates/1973-06-30/contrast_pct,,of 30 June has a contrast of {} % and a strength of 0.31 
+paper,summary/dates/1973-06-30/strength,,of +1.3 % and a strength of {} ± 0.15. Gupta found the 
+paper,summary/dates/1973-06-30/error,,+1.3 % and a strength of 0.31 ± {}. Gupta found the place 
+paper,summary/dates/1973-06-30/sun,,"wide bright patch. The sun was {} degrees high, and this "

@@ -36,5 +36,61 @@
   "tests": 0.9226620691348135
  },
  "moves_most": "P",
- "verdict": "SUPPORTED"
+ "verdict": "SUPPORTED",
+ "factors": [
+  [
+   "m, chance that such a test leaves a mark that is seen",
+   "0.25",
+   "0.25",
+   "0.1"
+  ],
+  [
+   "P, how much the place spoke for the test before the book was opened",
+   "3",
+   "3",
+   "0.5"
+  ],
+  [
+   "w, chance that nature puts such a patch into the window",
+   "0.0827",
+   "0.251",
+   "0.305"
+  ],
+  [
+   "Test 2, UNCLEAR",
+   "0.6",
+   "0.6",
+   "0.6"
+  ],
+  [
+   "Test 3, UNCLEAR",
+   "0.7",
+   "0.7",
+   "0.7"
+  ],
+  [
+   "Test 4, PASS",
+   "2",
+   "2",
+   "1.41"
+  ],
+  [
+   "Test 6, UNCLEAR",
+   "0.7",
+   "0.7",
+   "0.7"
+  ],
+  [
+   "Test 7, PASS",
+   "10",
+   "10",
+   "3.16"
+  ],
+  [
+   "Test 8, UNCLEAR",
+   "1",
+   "1",
+   "1"
+  ]
+ ]
 }

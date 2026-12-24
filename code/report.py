@@ -99,7 +99,7 @@ def text():
 
 **Verdict: {v['verdict']}. {HEAD[v['verdict']]}**
 
-On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in the air over the Lop Nur range. In a Landsat 2 picture of 2 December 1976 a patch of gravel plain there, about 22 km across, is {K:.0f} % brighter than on 27 October. An earlier working package read this as the mark of the test. This repository is the audit of that claim. The rules of each test were on GitHub before its data were opened (`PREDICTIONS.md`).
+On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in the air over the Lop Nur range. In a Landsat 2 picture of 2 December 1976 a patch of gravel plain there, {L('summary.json')['blind_look']['diameter_km']} to {L('summary.json')['size']['diameter_km']:.0f} km across, is {K:.0f} % brighter than on 27 October. An earlier working package read this as the mark of the test. This repository is the audit of that claim. The rules of each test were on GitHub before its data were opened (`PREDICTIONS.md`).
 
 ## What we found
 
@@ -107,7 +107,7 @@ On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in
 - **It is not snow.** The colours fit bright silt, not snow, on both December dates.
 - **It was very probably there three days after the test.** A declassified KH-9 film picture of 20 November 1976 shows it with {s8['strength']:.2f} of its strength of 2 December, with an error of {s8['error']:.2f}. The highest value at {s8['places']} other places is {s8['highest_at_a_place']:.2f}. The film was taken with the sun {sun['sun_height']:.0f} degrees high, nearly as high as in October ({oct_:.0f}) and much higher than in December (20 to 22), so this is not an old change that only shows at low sun. The ground changed between 27 October and 20 November. Landsat cannot say more, because its pictures of 14 and 15 November are clouded.
 - **Someone who did not know put it first.** A blind look at {look1['pictures']} pictures from {look1['days']} days put this patch first of {len(t6['areas'])}, {dates['km_from_C']:.1f} km from the centre in the package, and named only pictures from after the test.
-- **But nature does this too.** In the deserts around, {100 * worst['rate']:.1f} % of all places changed as much from one picture to the next at low sun. A window of the size that was searched holds at least one such place in {100 * worst['window_rate']:.0f} % of all cases. {windy}
+- **But nature does this too.** In the deserts around, {100 * worst['rate']:.1f} % of all places became brighter by at least two thirds as much from one picture to the next at low sun. A window of the size that was searched holds at least one such place in {100 * worst['window_rate']:.0f} % of all cases, and in {100 * L('summary.json')['lookalikes']['window_rate_as_strong']:.0f} % one that changed as much as the patch. {windy}
 - **The burst point.** {test7_text(t7)}{target}
 - **The seismic positions do not settle the place.** {seismic}
 
@@ -141,19 +141,22 @@ The rule fixed before the work (`PREDICTIONS.md`, section 5) allows it only for 
 """
     out += f"""## What could settle it
 
-1. **The full scan of the KH-9 frame D3C1212-400951F009** (20 November 1976). We only had the small public version, where one point is about {mpp[0]:.0f} by {mpp[1]:.0f} m on the ground near the patch. The film itself shows details of about one metre. Streaks, burnt ground or things blown over would point to the burst. The US Geological Survey sells such scans on order through EarthExplorer, for about 30 dollars a frame. The centre of the patch lies about 170 m outside this frame. The next frames of the same pass are not in the catalogue. The National Archives of the United States hold the original film.
+1. **The full scan of the KH-9 frame D3C1212-400951F009** (20 November 1976). We only had the small public version, where one point is about {mpp[0]:.0f} by {mpp[1]:.0f} m on the ground near the patch. The film itself shows details of about one metre. Streaks, burnt ground or things blown over would point to the burst. The US Geological Survey sells such scans on order through EarthExplorer, for about 30 dollars a frame. The centre of the patch lies about {100 * round(10 * L('summary.json')['film']['km_from_centre_to_the_frame'])} m outside this frame. The next frames of the same pass are not in the catalogue. The National Archives of the United States hold the original film.
 2. **The full text of two sources.** Hui Zhang, "The Untold Story of China's Nuclear Weapon Development and Testing" (MIT Press, 2025), which we read only in extracts, and chapter 6 of the thesis of Vipin Gupta (Imperial College, 1995, https://spiral.imperial.ac.uk/handle/10044/1/61536), which we could not open. Its table 6.4 lists the Landsat pictures before and after this test, so he may have seen the patch before us.
 3. **A sharper measure of how often nature does it,** fixed in advance and tried on new pictures.
 
 ## Files
 
+- `paper/paper.pdf`: the paper. `paper/paper.typ` is its source.
 - `PREDICTIONS.md`: rules and four addenda, never changed afterwards. The Git history shows when each was pushed.
 - `DECISIONS.md`: choices made on the way, with reasons. `REVIEW.md`: what is wrong or weak in the package and in our own work.
 - `code/`: every program says at its top what it does and how to start it. `results/`: all results. `figures/`: the pictures.
 - `review/`: tasks, answers and keys of the three blind looks. The checksum of each key was pushed before the answer was read.
-- `data/manifest/`: address, time, size and checksum of every file we fetched. The files themselves (2.7 GB, all free and without login) are not in the repository.
+- `data/`: small exact cut-outs of the originals, and in `data/manifest/` the address, time, size and checksum of every file we fetched. The originals themselves ({L('summary.json')['downloaded_gb']:.1f} GB, all free and without login) are not in the repository. `data/README.md` says where everything comes from and under what terms.
 
-To repeat it: Python 3.12, `pip install -r requirements.txt`, then `code/fetch.py`, `code/test1_files.py`, `code/place.py`, `code/test4_snow.py`, `code/lookalikes.py`, `code/kh9.py`, `code/test8_kh9.py`, `code/kh9_marks.py`, `code/test7.py`, `code/verdict.py` and `code/report.py`.
+## To repeat it
+
+`./rebuild.sh` works out the results again from the cut-outs, compares them with the ones in `results/`, draws the figures, writes this page and the paper, and checks every number in the paper. It needs Python 3.12 or newer and, the first time, the internet for seven packages. A few results need the full originals. They are taken as they are kept, and the script names them. To make those as well, fetch the originals with `code/fetch.py`, `code/lookalikes.py` and `code/kh9.py`. Each program says at its top how to start it.
 
 ## Who did this
 

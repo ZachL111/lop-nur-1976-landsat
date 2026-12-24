@@ -821,5 +821,28 @@
    "strongest_wind_ms": 11.51,
    "strongest_gust_ms": 17.6
   }
+ },
+ "strongest_wind_2_december_to_13_february": {
+  "when": "1976-12-23T15:00",
+  "wind_ms": 12.96,
+  "from_deg": 42,
+  "days_above_10": [
+   "1976-12-23",
+   "1976-12-24"
+  ]
+ },
+ "rain_gauges_27_october_to_21_december_1976": {
+  "Tikanlik": {
+   "km": 174.68351098316933,
+   "days": 56,
+   "days_with_a_value": 56,
+   "water_mm": 0.0
+  },
+  "Ruoqiang": {
+   "km": 239.2160749751492,
+   "days": 56,
+   "days_with_a_value": 56,
+   "water_mm": 0.0
+  }
  }
 }

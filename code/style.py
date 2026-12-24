@@ -1,4 +1,4 @@
-"""Shared look of the figures, the same as in our work on the test of 1980: plain axes, three series colours, blue for darker and orange for brighter."""
+"""Shared look of the figures: plain axes, three series colours, blue for darker and orange for brighter."""
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap

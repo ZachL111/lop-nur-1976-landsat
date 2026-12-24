@@ -45,11 +45,27 @@ def main():
         if x["usable"] and x.get("contrast_pct") is not None and (d not in dates or x["seen"] > dates[d]["seen"]):
             dates[d] = dict(contrast_pct=x["contrast_pct"], strength=x.get("strength"), error=x.get("strength_error"), seen=x["seen"], sun=x["sun"], days_after_the_test=(dt.date.fromisoformat(d) - DAY).days)
     first, second = (next(s for s in scenes if s["id"][10:25] == k) for k in ("151032_19761027", "151032_19761202"))
-    out["dates"] = {k: dates[k] for k in ("1976-12-02", "1976-12-21", "1977-02-13", "1977-03-02", "1977-03-20", "1977-04-07", "1977-05-31", "1973-06-12", "1973-06-30")}
+    out["dates"] = {k: dates[k] for k in ("1976-12-02", "1976-12-21", "1977-02-13", "1977-03-02", "1977-03-03", "1977-03-20", "1977-04-07", "1977-04-26", "1977-05-31", "1973-06-12", "1973-06-30")}
     out["days"] = {"october_picture_before": (DAY - dt.date(1976, 10, 27)).days, "film_after": (dt.date(1976, 11, 20) - DAY).days, "december_picture_after": (dt.date(1976, 12, 2) - DAY).days, "between": (dt.date(1976, 12, 2) - dt.date(1976, 10, 27)).days}
     out["sun"] = dict(october=first["sun_elevation"], december=second["sun_elevation"], late_december=dates["1976-12-21"]["sun"], film=sun["sun_height"])
     late = {x["time"][:10]: x for x in place["scenes"] if x["time"] >= "1978-11" and x["usable"] and x.get("strength") is not None and np.isfinite(x["strength"])}
-    out["late_1978"] = {d: dict(strength=x["strength"], error=x["strength_error"], clear_share=x["clear_within_12km"], sun=x["sun"]) for d, x in late.items()}
+    out["late_1978"] = {d: dict(day=int(d[8:]), strength=x["strength"], error=x["strength_error"], clear_share=x["clear_within_12km"], sun=x["sun"]) for d, x in late.items()}
+
+    # how large the patch is on 2 December, from the change map smoothed over about 1 km
+    from scipy import ndimage as ndi
+    import place as place_code
+    ref, dec = place_code.load(place_code.REF), place_code.load(place_code.DEC2)
+    r = mss.distance(ref.shape)
+    d, k = mss.change(dec, ref, r)[0], 1000 / place_code.PX
+    ok = np.isfinite(d)
+    smooth = ndi.gaussian_filter(np.where(ok, d, 0), k) / np.maximum(ndi.gaussian_filter(ok.astype(float), k), 1e-3)
+    top, base = smooth[r < 6].mean(), smooth[(r > 18) & (r < 22)].mean()
+    label, _ = ndi.label(smooth > (top + base) / 2)
+    at = np.unravel_index(np.argmin(r), r.shape)
+    area = float((label == label[at]).sum() * (place_code.PX / 1000) ** 2)
+    x, y = mss.axes(ref.shape)
+    inside = label == label[at]
+    out["size"] = dict(area_km2=area, diameter_km=float(2 * np.sqrt(area / np.pi)), centre_km_from_C=float(np.hypot(x[inside].mean() - mss.C[0], y[inside].mean() - mss.C[1]) / 1000), middle_pct=float(100 * (top - base) / np.nanmean(ref[r < 10])))
 
     # places
     from pyproj import Transformer
@@ -91,6 +107,7 @@ def main():
     out["if_tests_3_and_8_had_passed"] = three({**res, "test3": "PASS", "test8": "PASS"})
     out["strict_one_number_changed"] = {"m": verdict.share(verdict.odds(res, verdict.M[1], verdict.P[0], w[2])), "P": verdict.share(verdict.odds(res, verdict.M[0], verdict.P[1], w[2])), "tests": verdict.share(verdict.odds(res, verdict.M[0], verdict.P[0], w[2], True))}
     out["odds"] = dict(central=verdict.odds(res, verdict.M[0], verdict.P[0], w[0]), strict=verdict.odds(res, verdict.M[0], verdict.P[0], w[2]))
+    out["tests"] = len(res)
     out["passed"] = sum(v == "PASS" for v in res.values())
     out["unclear"] = sum(v == "UNCLEAR" for v in res.values())
 
@@ -101,15 +118,31 @@ def main():
     # look-alikes: the group with the higher rate, as in the rule
     low = max(look["groups"].values(), key=lambda q: q["rate"])
     out["lookalikes"] = {k: low[k] for k in ("pairs", "trials", "hits", "darker_hits", "rate", "rate_upper95", "windows", "windows_with_hit", "windows_with_lasting_hit", "window_rate", "window_lasting_rate", "window_rate_upper95")}
-    out["lookalikes"]["one_in"] = float(1 / low["window_rate"])
+    # not part of the rule: rises as strong as the one at the patch itself, by the measure of Test 5
+    limit = float(look["real_case"][0]["k"])
+    trials = [r for r in csv.DictReader(open(R / "lookalikes_trials.csv")) if r["state"] == "trial" and r["real"] == "False" and float(r["sun_second"]) < 30]
+    by_window = {}
+    for r in trials:
+        by_window.setdefault((r["first"], r["second"], r["window"]), []).append(float(r["k"]))
+    full = [v for v in by_window.values() if len(v) >= 10]
+    assert (len(trials), len(full)) == (low["trials"], low["windows"])
+    out["lookalikes"].update(rise_at_the_patch_pct=limit, as_strong=sum(float(r["k"]) >= limit for r in trials), as_strong_rate=float(np.mean([float(r["k"]) >= limit for r in trials])),
+                             windows_with_one_as_strong=sum(max(v) >= limit for v in full), window_rate_as_strong=float(np.mean([max(v) >= limit for v in full])))
 
     # the film of 20 November
     nov = line["D3C1212-400951F009"]
     s8 = t8["measure_8b"]
     out["film"] = dict(metres_per_point=sorted(nov["metres_per_point"]), rms_m=nov["rms_m"], inner_circle_seen=t8["inner_circle_seen"], strength=s8["strength"], error=s8["error"], in_errors=s8["strength"] / s8["error"], highest_elsewhere=s8["highest_at_a_place"], places=s8["places"])
+    import kh9
+    n = "D3C1212-400951F009"
+    cam = kh9.Camera(kh9.frames()[n], kh9.size(n), nov["correction"])
+    out["film"]["km_from_centre_to_the_frame"] = min(km(kh9.ground(cam, c, nov["edges"][3]), mss.C) for c in np.arange(nov["centre_column_row"][0] - 30, nov["centre_column_row"][0] + 31, 5.0))
 
     days = wind["windy_days_27_october_to_20_november_1976"]
     out["windy_days"] = dict(count=len(days), hours=[d["hours_above_10"] for d in days.values()], gust_ms=[d["strongest_gust_ms"] for d in days.values()], days_before_the_test=[(DAY - dt.date.fromisoformat(d)).days for d in days])
+    w = wind["strongest_wind_2_december_to_13_february"]
+    assert all(d.startswith("1976-12-") for d in w["days_above_10"])
+    out["strongest_later_wind"] = dict(ms=w["wind_ms"], days_of_december=[int(d[8:]) for d in w["days_above_10"]])
     (R / "summary.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

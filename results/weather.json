@@ -1,0 +1,773 @@
+{
+ "grid_point": [
+  40.75,
+  89.75,
+  967.0
+ ],
+ "era5": {
+  "27 Oct to 2 Dec 1976": {
+   "water_mm": 1.4000000000000001,
+   "snowfall_cm": 0.91,
+   "deepest_snow_cm": NaN,
+   "hours_with_snow_on_ground": 0,
+   "hours": 864,
+   "temperature_c": [
+    -14.9,
+    -1.703125,
+    17.5
+   ],
+   "strongest_wind_ms": 11.51,
+   "strongest_gust_ms": 17.6,
+   "hours_wind_above_10": 7,
+   "mean_wind_from_deg": 41.088513388069174
+  },
+  "17 Nov to 2 Dec 1976": {
+   "water_mm": 0.0,
+   "snowfall_cm": 0.0,
+   "deepest_snow_cm": NaN,
+   "hours_with_snow_on_ground": 0,
+   "hours": 360,
+   "temperature_c": [
+    -14.9,
+    -6.338611111111112,
+    3.9
+   ],
+   "strongest_wind_ms": 7.78,
+   "strongest_gust_ms": 12.1,
+   "hours_wind_above_10": 0,
+   "mean_wind_from_deg": 26.144119906134087
+  },
+  "2 to 21 Dec 1976": {
+   "water_mm": 0.0,
+   "snowfall_cm": 0.0,
+   "deepest_snow_cm": NaN,
+   "hours_with_snow_on_ground": 0,
+   "hours": 456,
+   "temperature_c": [
+    -16.0,
+    -7.17280701754386,
+    5.6
+   ],
+   "strongest_wind_ms": 8.98,
+   "strongest_gust_ms": 14.4,
+   "hours_wind_above_10": 0,
+   "mean_wind_from_deg": 14.410942949345559
+  },
+  "21 Dec 1976 to 7 Apr 1977": {
+   "water_mm": 3.9000000000000004,
+   "snowfall_cm": 2.1,
+   "deepest_snow_cm": NaN,
+   "hours_with_snow_on_ground": 0,
+   "hours": 2568,
+   "temperature_c": [
+    -20.6,
+    -2.9301791277258578,
+    24.3
+   ],
+   "strongest_wind_ms": 14.1,
+   "strongest_gust_ms": 20.4,
+   "hours_wind_above_10": 45,
+   "mean_wind_from_deg": 39.22885682701113
+  },
+  "7 Apr to 31 May 1977": {
+   "water_mm": 8.3,
+   "snowfall_cm": 0.0,
+   "deepest_snow_cm": NaN,
+   "hours_with_snow_on_ground": 0,
+   "hours": 1296,
+   "temperature_c": [
+    0.5,
+    18.061651234567904,
+    33.4
+   ],
+   "strongest_wind_ms": 14.24,
+   "strongest_gust_ms": 22.6,
+   "hours_wind_above_10": 68,
+   "mean_wind_from_deg": 42.305657643530495
+  },
+  "at_the_pictures": {
+   "1976-10-27": {
+    "temperature_c": 4.5,
+    "snow_cm": NaN,
+    "wind_ms": 0.71,
+    "cloud_pct": 0.0
+   },
+   "1976-10-28": {
+    "temperature_c": 6.5,
+    "snow_cm": NaN,
+    "wind_ms": 1.21,
+    "cloud_pct": 0.0
+   },
+   "1976-12-02": {
+    "temperature_c": -2.5,
+    "snow_cm": NaN,
+    "wind_ms": 5.49,
+    "cloud_pct": 6.0
+   },
+   "1976-12-21": {
+    "temperature_c": -4.8,
+    "snow_cm": NaN,
+    "wind_ms": 6.82,
+    "cloud_pct": 43.0
+   },
+   "1977-02-13": {
+    "temperature_c": -1.2,
+    "snow_cm": NaN,
+    "wind_ms": 3.72,
+    "cloud_pct": 0.0
+   },
+   "1977-03-02": {
+    "temperature_c": -1.0,
+    "snow_cm": NaN,
+    "wind_ms": 2.86,
+    "cloud_pct": 52.0
+   },
+   "1977-04-07": {
+    "temperature_c": 12.6,
+    "snow_cm": NaN,
+    "wind_ms": 4.02,
+    "cloud_pct": 0.0
+   }
+  }
+ },
+ "stations": {
+  "51463": {
+   "name": "WU LU MU QI, CH",
+   "lat": 43.7833333,
+   "lon": 87.6166666,
+   "km": 374.6155066593317,
+   "spans": {
+    "27 Oct to 2 Dec 1976": {
+     "days": 36,
+     "days_with_snow_or_hail_reported": 14,
+     "days_with_rain_reported": 4,
+     "water_mm": 32.5,
+     "days_with_water_value": 34,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 20.0,
+     "mean_temperature_c": -7.1
+    },
+    "17 Nov to 2 Dec 1976": {
+     "days": 15,
+     "days_with_snow_or_hail_reported": 5,
+     "days_with_rain_reported": 0,
+     "water_mm": 8.6,
+     "days_with_water_value": 14,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 8.0,
+     "mean_temperature_c": -10.6
+    },
+    "2 to 21 Dec 1976": {
+     "days": 19,
+     "days_with_snow_or_hail_reported": 12,
+     "days_with_rain_reported": 0,
+     "water_mm": 17.0,
+     "days_with_water_value": 18,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 5.0,
+     "mean_temperature_c": -11.4
+    },
+    "21 Dec 1976 to 7 Apr 1977": {
+     "days": 100,
+     "days_with_snow_or_hail_reported": 43,
+     "days_with_rain_reported": 2,
+     "water_mm": 44.2,
+     "days_with_water_value": 95,
+     "snow_depth_days": 1,
+     "highest_mean_wind_ms": 27.0,
+     "mean_temperature_c": -11.6
+    },
+    "7 Apr to 31 May 1977": {
+     "days": 49,
+     "days_with_snow_or_hail_reported": 2,
+     "days_with_rain_reported": 8,
+     "water_mm": 17.5,
+     "days_with_water_value": 48,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 27.0,
+     "mean_temperature_c": 14.3
+    }
+   }
+  },
+  "51467": {
+   "name": "BALGUNTAY, CH",
+   "lat": 42.6666666,
+   "lon": 86.3333333,
+   "km": 351.5716696335996,
+   "spans": {
+    "27 Oct to 2 Dec 1976": {
+     "days": 36,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 2,
+     "water_mm": 7.9,
+     "days_with_water_value": 34,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 9.0,
+     "mean_temperature_c": -2.7
+    },
+    "17 Nov to 2 Dec 1976": {
+     "days": 15,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 0,
+     "water_mm": 7.9,
+     "days_with_water_value": 15,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 7.0,
+     "mean_temperature_c": -6.4
+    },
+    "2 to 21 Dec 1976": {
+     "days": 19,
+     "days_with_snow_or_hail_reported": 1,
+     "days_with_rain_reported": 0,
+     "water_mm": 1.3,
+     "days_with_water_value": 19,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 6.0,
+     "mean_temperature_c": -7.6
+    },
+    "21 Dec 1976 to 7 Apr 1977": {
+     "days": 107,
+     "days_with_snow_or_hail_reported": 7,
+     "days_with_rain_reported": 0,
+     "water_mm": 5.1,
+     "days_with_water_value": 106,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 13.0,
+     "mean_temperature_c": -6.2
+    },
+    "7 Apr to 31 May 1977": {
+     "days": 54,
+     "days_with_snow_or_hail_reported": 1,
+     "days_with_rain_reported": 12,
+     "water_mm": 5.8,
+     "days_with_water_value": 53,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 15.0,
+     "mean_temperature_c": 11.8
+    }
+   }
+  },
+  "51495": {
+   "name": "SHISANJIANFANG, CH",
+   "lat": 43.2166666,
+   "lon": 91.7333333,
+   "km": 314.05191595567715,
+   "spans": {
+    "27 Oct to 2 Dec 1976": {
+     "days": 36,
+     "days_with_snow_or_hail_reported": 5,
+     "days_with_rain_reported": 1,
+     "water_mm": 4.3,
+     "days_with_water_value": 33,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 20.0,
+     "mean_temperature_c": -3.4
+    },
+    "17 Nov to 2 Dec 1976": {
+     "days": 15,
+     "days_with_snow_or_hail_reported": 3,
+     "days_with_rain_reported": 0,
+     "water_mm": 2.5,
+     "days_with_water_value": 13,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 15.0,
+     "mean_temperature_c": -7.6
+    },
+    "2 to 21 Dec 1976": {
+     "days": 19,
+     "days_with_snow_or_hail_reported": 4,
+     "days_with_rain_reported": 1,
+     "water_mm": 4.1,
+     "days_with_water_value": 18,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 13.0,
+     "mean_temperature_c": -7.3
+    },
+    "21 Dec 1976 to 7 Apr 1977": {
+     "days": 107,
+     "days_with_snow_or_hail_reported": 12,
+     "days_with_rain_reported": 3,
+     "water_mm": 4.6,
+     "days_with_water_value": 103,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 21.0,
+     "mean_temperature_c": -6.3
+    },
+    "7 Apr to 31 May 1977": {
+     "days": 54,
+     "days_with_snow_or_hail_reported": 1,
+     "days_with_rain_reported": 11,
+     "water_mm": 3.0,
+     "days_with_water_value": 51,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 18.0,
+     "mean_temperature_c": 15.9
+    }
+   }
+  },
+  "51573": {
+   "name": "TURPAN, CH",
+   "lat": 42.95,
+   "lon": 89.2297222,
+   "km": 242.01154369322185,
+   "spans": {
+    "27 Oct to 2 Dec 1976": {
+     "days": 36,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 1,
+     "water_mm": 9.9,
+     "days_with_water_value": 35,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 14.0,
+     "mean_temperature_c": 0.0
+    },
+    "17 Nov to 2 Dec 1976": {
+     "days": 15,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 0,
+     "water_mm": 9.9,
+     "days_with_water_value": 15,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 4.0,
+     "mean_temperature_c": -5.7
+    },
+    "2 to 21 Dec 1976": {
+     "days": 19,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 0,
+     "water_mm": 0.0,
+     "days_with_water_value": 19,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 5.0,
+     "mean_temperature_c": -7.3
+    },
+    "21 Dec 1976 to 7 Apr 1977": {
+     "days": 107,
+     "days_with_snow_or_hail_reported": 13,
+     "days_with_rain_reported": 5,
+     "water_mm": 13.5,
+     "days_with_water_value": 103,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 8.0,
+     "mean_temperature_c": -4.0
+    },
+    "7 Apr to 31 May 1977": {
+     "days": 54,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 6,
+     "water_mm": 9.9,
+     "days_with_water_value": 53,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 16.0,
+     "mean_temperature_c": 22.5
+    }
+   }
+  },
+  "51656": {
+   "name": "KORLA, CH",
+   "lat": 41.7333333,
+   "lon": 85.8166666,
+   "km": 345.5460893433283,
+   "spans": {
+    "27 Oct to 2 Dec 1976": {
+     "days": 36,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 2,
+     "water_mm": 8.9,
+     "days_with_water_value": 34,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 10.0,
+     "mean_temperature_c": 0.4
+    },
+    "17 Nov to 2 Dec 1976": {
+     "days": 15,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 1,
+     "water_mm": 7.9,
+     "days_with_water_value": 14,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 9.0,
+     "mean_temperature_c": -4.2
+    },
+    "2 to 21 Dec 1976": {
+     "days": 19,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 2,
+     "water_mm": 0.0,
+     "days_with_water_value": 17,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 12.0,
+     "mean_temperature_c": -5.6
+    },
+    "21 Dec 1976 to 7 Apr 1977": {
+     "days": 107,
+     "days_with_snow_or_hail_reported": 14,
+     "days_with_rain_reported": 3,
+     "water_mm": 1.5,
+     "days_with_water_value": 105,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 14.0,
+     "mean_temperature_c": -2.7
+    },
+    "7 Apr to 31 May 1977": {
+     "days": 54,
+     "days_with_snow_or_hail_reported": 1,
+     "days_with_rain_reported": 10,
+     "water_mm": 0.0,
+     "days_with_water_value": 51,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 20.0,
+     "mean_temperature_c": 18.2
+    }
+   }
+  },
+  "51765": {
+   "name": "TIKANLIK, CH",
+   "lat": 40.6333333,
+   "lon": 87.7,
+   "km": 174.67899093629967,
+   "spans": {
+    "27 Oct to 2 Dec 1976": {
+     "days": 36,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 1,
+     "water_mm": 7.9,
+     "days_with_water_value": 35,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 8.0,
+     "mean_temperature_c": -0.3
+    },
+    "17 Nov to 2 Dec 1976": {
+     "days": 15,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 0,
+     "water_mm": 7.9,
+     "days_with_water_value": 15,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 6.0,
+     "mean_temperature_c": -4.8
+    },
+    "2 to 21 Dec 1976": {
+     "days": 19,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 0,
+     "water_mm": 0.0,
+     "days_with_water_value": 19,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 13.0,
+     "mean_temperature_c": -7.0
+    },
+    "21 Dec 1976 to 7 Apr 1977": {
+     "days": 107,
+     "days_with_snow_or_hail_reported": 4,
+     "days_with_rain_reported": 4,
+     "water_mm": 8.4,
+     "days_with_water_value": 101,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 18.0,
+     "mean_temperature_c": -3.3
+    },
+    "7 Apr to 31 May 1977": {
+     "days": 54,
+     "days_with_snow_or_hail_reported": 1,
+     "days_with_rain_reported": 5,
+     "water_mm": 50.0,
+     "days_with_water_value": 52,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 16.0,
+     "mean_temperature_c": 17.4
+    }
+   }
+  },
+  "51777": {
+   "name": "RUOQIANG, CH",
+   "lat": 39.0333333,
+   "lon": 88.1666666,
+   "km": 239.20158873896287,
+   "spans": {
+    "27 Oct to 2 Dec 1976": {
+     "days": 36,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 1,
+     "water_mm": 0.0,
+     "days_with_water_value": 35,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 13.0,
+     "mean_temperature_c": -0.1
+    },
+    "17 Nov to 2 Dec 1976": {
+     "days": 15,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 0,
+     "water_mm": 0.0,
+     "days_with_water_value": 15,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 11.0,
+     "mean_temperature_c": -4.5
+    },
+    "2 to 21 Dec 1976": {
+     "days": 19,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 0,
+     "water_mm": 0.0,
+     "days_with_water_value": 19,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 9.0,
+     "mean_temperature_c": -6.0
+    },
+    "21 Dec 1976 to 7 Apr 1977": {
+     "days": 107,
+     "days_with_snow_or_hail_reported": 10,
+     "days_with_rain_reported": 3,
+     "water_mm": 1.8,
+     "days_with_water_value": 103,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 20.0,
+     "mean_temperature_c": -2.4
+    },
+    "7 Apr to 31 May 1977": {
+     "days": 54,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 5,
+     "water_mm": 4.1,
+     "days_with_water_value": 53,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 18.0,
+     "mean_temperature_c": 18.0
+    }
+   }
+  },
+  "51828": {
+   "name": "HOTAN, CH",
+   "lat": 37.1333333,
+   "lon": 79.9333333,
+   "km": 943.8722499200942,
+   "spans": {
+    "27 Oct to 2 Dec 1976": {
+     "days": 35,
+     "days_with_snow_or_hail_reported": 1,
+     "days_with_rain_reported": 2,
+     "water_mm": 0.0,
+     "days_with_water_value": 32,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 7.0,
+     "mean_temperature_c": 3.0
+    },
+    "17 Nov to 2 Dec 1976": {
+     "days": 14,
+     "days_with_snow_or_hail_reported": 1,
+     "days_with_rain_reported": 0,
+     "water_mm": 0.0,
+     "days_with_water_value": 13,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 7.0,
+     "mean_temperature_c": -1.2
+    },
+    "2 to 21 Dec 1976": {
+     "days": 19,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 1,
+     "water_mm": 0.0,
+     "days_with_water_value": 18,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 6.0,
+     "mean_temperature_c": -2.0
+    },
+    "21 Dec 1976 to 7 Apr 1977": {
+     "days": 107,
+     "days_with_snow_or_hail_reported": 11,
+     "days_with_rain_reported": 4,
+     "water_mm": 28.2,
+     "days_with_water_value": 98,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 20.0,
+     "mean_temperature_c": 0.7
+    },
+    "7 Apr to 31 May 1977": {
+     "days": 54,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 7,
+     "water_mm": 1.3,
+     "days_with_water_value": 51,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 11.0,
+     "mean_temperature_c": 19.4
+    }
+   }
+  },
+  "51886": {
+   "name": "MANGNAI, CH",
+   "lat": 38.25,
+   "lon": 90.85,
+   "km": 299.2736546873575,
+   "spans": {
+    "27 Oct to 2 Dec 1976": {
+     "days": 36,
+     "days_with_snow_or_hail_reported": 1,
+     "days_with_rain_reported": 0,
+     "water_mm": 1.3,
+     "days_with_water_value": 36,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 22.0,
+     "mean_temperature_c": -6.0
+    },
+    "17 Nov to 2 Dec 1976": {
+     "days": 15,
+     "days_with_snow_or_hail_reported": 1,
+     "days_with_rain_reported": 0,
+     "water_mm": 1.3,
+     "days_with_water_value": 15,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 13.0,
+     "mean_temperature_c": -10.6
+    },
+    "2 to 21 Dec 1976": {
+     "days": 19,
+     "days_with_snow_or_hail_reported": 1,
+     "days_with_rain_reported": 1,
+     "water_mm": 6.6,
+     "days_with_water_value": 18,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 13.0,
+     "mean_temperature_c": -10.0
+    },
+    "21 Dec 1976 to 7 Apr 1977": {
+     "days": 107,
+     "days_with_snow_or_hail_reported": 15,
+     "days_with_rain_reported": 1,
+     "water_mm": 14.5,
+     "days_with_water_value": 106,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 19.0,
+     "mean_temperature_c": -8.1
+    },
+    "7 Apr to 31 May 1977": {
+     "days": 54,
+     "days_with_snow_or_hail_reported": 7,
+     "days_with_rain_reported": 11,
+     "water_mm": 14.2,
+     "days_with_water_value": 52,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 17.0,
+     "mean_temperature_c": 4.1
+    }
+   }
+  },
+  "52203": {
+   "name": "HAMI, CH",
+   "lat": 42.8166667,
+   "lon": 93.5166667,
+   "km": 384.5917309555508,
+   "spans": {
+    "27 Oct to 2 Dec 1976": {
+     "days": 36,
+     "days_with_snow_or_hail_reported": 3,
+     "days_with_rain_reported": 4,
+     "water_mm": 2.8,
+     "days_with_water_value": 34,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 12.0,
+     "mean_temperature_c": -2.1
+    },
+    "17 Nov to 2 Dec 1976": {
+     "days": 15,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 1,
+     "water_mm": 0.0,
+     "days_with_water_value": 14,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 8.0,
+     "mean_temperature_c": -6.1
+    },
+    "2 to 21 Dec 1976": {
+     "days": 19,
+     "days_with_snow_or_hail_reported": 1,
+     "days_with_rain_reported": 0,
+     "water_mm": 1.3,
+     "days_with_water_value": 19,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 10.0,
+     "mean_temperature_c": -8.0
+    },
+    "21 Dec 1976 to 7 Apr 1977": {
+     "days": 107,
+     "days_with_snow_or_hail_reported": 16,
+     "days_with_rain_reported": 3,
+     "water_mm": 13.2,
+     "days_with_water_value": 103,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 15.0,
+     "mean_temperature_c": -6.9
+    },
+    "7 Apr to 31 May 1977": {
+     "days": 54,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 8,
+     "water_mm": 1.0,
+     "days_with_water_value": 54,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 13.0,
+     "mean_temperature_c": 16.3
+    }
+   }
+  },
+  "52418": {
+   "name": "DUNHUANG, CH",
+   "lat": 40.15,
+   "lon": 94.6833333,
+   "km": 425.086060126737,
+   "spans": {
+    "27 Oct to 2 Dec 1976": {
+     "days": 36,
+     "days_with_snow_or_hail_reported": 1,
+     "days_with_rain_reported": 0,
+     "water_mm": 1.5,
+     "days_with_water_value": 36,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 13.0,
+     "mean_temperature_c": -1.3
+    },
+    "17 Nov to 2 Dec 1976": {
+     "days": 15,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 0,
+     "water_mm": 0.0,
+     "days_with_water_value": 15,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 10.0,
+     "mean_temperature_c": -5.1
+    },
+    "2 to 21 Dec 1976": {
+     "days": 19,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 0,
+     "water_mm": 0.0,
+     "days_with_water_value": 19,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 10.0,
+     "mean_temperature_c": -5.7
+    },
+    "21 Dec 1976 to 7 Apr 1977": {
+     "days": 107,
+     "days_with_snow_or_hail_reported": 9,
+     "days_with_rain_reported": 4,
+     "water_mm": 1.8,
+     "days_with_water_value": 104,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 13.0,
+     "mean_temperature_c": -3.9
+    },
+    "7 Apr to 31 May 1977": {
+     "days": 54,
+     "days_with_snow_or_hail_reported": 0,
+     "days_with_rain_reported": 10,
+     "water_mm": 1.5,
+     "days_with_water_value": 50,
+     "snow_depth_days": 0,
+     "highest_mean_wind_ms": 12.0,
+     "mean_temperature_c": 14.9
+    }
+   }
+  }
+ }
+}

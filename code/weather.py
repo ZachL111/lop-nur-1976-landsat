@@ -1,0 +1,52 @@
+"""The weather between the pictures: ERA5 at the patch (through the Open-Meteo archive) and the daily reports of stations around it (NOAA GSOD).   Writes results/weather.json"""
+import csv
+import json
+
+import numpy as np
+
+import mss
+
+W = mss.ROOT / "data/external/weather"
+OUT = mss.ROOT / "results/weather.json"
+SPANS = {"27 Oct to 2 Dec 1976": ("1976-10-27", "1976-12-02"), "17 Nov to 2 Dec 1976": ("1976-11-17", "1976-12-02"), "2 to 21 Dec 1976": ("1976-12-02", "1976-12-21"), "21 Dec 1976 to 7 Apr 1977": ("1976-12-21", "1977-04-07"),
+         "7 Apr to 31 May 1977": ("1977-04-07", "1977-05-31")}
+
+
+def main():
+    j = json.loads((W / "era5_1976.json").read_text())
+    h = {k: np.array([np.nan if v is None else v for v in x], float) for k, x in j["hourly"].items() if k != "time"}
+    t = np.array(j["hourly"]["time"], "datetime64[m]")
+    res = dict(grid_point=[j["latitude"], j["longitude"], j["elevation"]], era5={}, stations={})
+    for name, (a, b) in SPANS.items():
+        k = (t >= np.datetime64(a + "T04:00")) & (t < np.datetime64(b + "T04:00"))
+        res["era5"][name] = dict(water_mm=float(np.nansum(h["precipitation"][k])), snowfall_cm=float(np.nansum(h["snowfall"][k])), deepest_snow_cm=float(100 * np.nanmax(h["snow_depth"][k])), hours_with_snow_on_ground=int((h["snow_depth"][k] > 0.001).sum()), hours=int(k.sum()),
+                                 temperature_c=[float(np.nanmin(h["temperature_2m"][k])), float(np.nanmean(h["temperature_2m"][k])), float(np.nanmax(h["temperature_2m"][k]))],
+                                 strongest_wind_ms=float(np.nanmax(h["wind_speed_10m"][k])), strongest_gust_ms=float(np.nanmax(h["wind_gusts_10m"][k])), hours_wind_above_10=int((h["wind_speed_10m"][k] > 10).sum()),
+                                 mean_wind_from_deg=float(np.degrees(np.arctan2(np.nanmean(np.sin(np.radians(h["wind_direction_10m"][k])) * h["wind_speed_10m"][k]), np.nanmean(np.cos(np.radians(h["wind_direction_10m"][k])) * h["wind_speed_10m"][k]))) % 360))
+    for day in ("1976-10-27", "1976-10-28", "1976-12-02", "1976-12-21", "1977-02-13", "1977-03-02", "1977-04-07"):
+        k = t == np.datetime64(day + "T04:00")
+        res["era5"].setdefault("at_the_pictures", {})[day] = dict(temperature_c=float(h["temperature_2m"][k][0]), snow_cm=float(100 * h["snow_depth"][k][0]), wind_ms=float(h["wind_speed_10m"][k][0]), cloud_pct=float(h["cloud_cover"][k][0]))
+    c = np.array([732394.0, 4520991.0])
+    from pyproj import Transformer
+    tr = Transformer.from_crs("EPSG:4326", "EPSG:32645", always_xy=True)
+    for p in sorted(W.glob("gsod_1976_*.csv")):
+        rows = [r for y in ("1976", "1977") for r in csv.DictReader(open(p.parent / p.name.replace("1976", y)))]
+        s = rows[0]
+        x, y = tr.transform(float(s["LONGITUDE"]), float(s["LATITUDE"]))
+        out = dict(name=s["NAME"], lat=float(s["LATITUDE"]), lon=float(s["LONGITUDE"]), km=float(np.hypot(x - c[0], y - c[1]) / 1000), spans={})
+        for name, (a, b) in SPANS.items():
+            d = [r for r in rows if a <= r["DATE"] < b]
+            num = lambda k, bad: [float(r[k]) for r in d if float(r[k]) < bad]
+            pr = num("PRCP", 99)
+            out["spans"][name] = dict(days=len(d), days_with_snow_or_hail_reported=sum(r["FRSHTT"].zfill(6)[2] == "1" for r in d), days_with_rain_reported=sum(r["FRSHTT"].zfill(6)[1] == "1" for r in d), water_mm=round(25.4 * sum(pr), 1), days_with_water_value=len(pr),
+                                      snow_depth_days=len(num("SNDP", 999)), highest_mean_wind_ms=round(0.5144 * max(num("MXSPD", 999) or [float("nan")]), 1), mean_temperature_c=round((np.mean(num("TEMP", 9999) or [np.nan]) - 32) / 1.8, 1))
+        res["stations"][p.stem[-5:]] = out
+    OUT.write_text(json.dumps(res, indent=1))
+    for n, x in res["era5"].items():
+        print(n, x)
+    for s, x in sorted(res["stations"].items(), key=lambda q: q[1]["km"]):
+        print(s, x["name"], f"{x['km']:.0f} km"); [print("     ", n, y) for n, y in list(x["spans"].items())[:4]]
+
+
+if __name__ == "__main__":
+    main()

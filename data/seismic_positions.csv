@@ -1,0 +1,10 @@
+test,source,lat,lon,half_axis_long_km,half_axis_short_km,long_axis_from_north_deg,where
+1976-11-17,"Gupta 1995",40.696,89.627,12.35,3.00,141.44,"Table 2 (page 216) and Table D.1 (page 239)"
+1976-11-17,"ISC Bulletin as it stood in 1995",40.780,89.660,,,,"worked back from Gupta 1995, Table D.1: his position lies 9.71 km from it in the direction 196.46 degrees. The package gave 40.782 N, 89.661 E"
+1976-11-17,"NEIS",40.7590,89.6300,,,,"data/derived/isc_event_706045.txt"
+1976-11-17,"ISC Bulletin, computed anew",40.8919,89.9139,63.23,19.94,53,"data/derived/isc_event_706045.txt, asked for on 24 December 2026"
+1967-06-17,"Gupta 1995",40.744,89.775,5.11,3.56,151.98,"Tables 2 and D.1"
+1969-09-29,"Gupta 1995",40.722,89.515,159.39,5.57,169.06,"Tables 2 and D.1"
+1970-10-14,"Gupta 1995",40.520,89.779,11.11,8.25,155.88,"Tables 2 and D.1"
+1974-06-17,"Gupta 1995",40.518,89.619,28.77,12.93,5.56,"Tables 2 and D.1"
+1980-10-16,"Gupta 1995",40.719,89.651,9.57,3.90,144.53,"Tables 2 and D.1"

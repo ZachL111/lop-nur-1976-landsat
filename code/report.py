@@ -42,6 +42,19 @@ def test7_text(t7):
     return "We found no published position of the burst that does not come from earthquake stations. The small public versions of the declassified film show no burst mark that counts by our rules."
 
 
+def seismic_text(s):
+    r = {x["source"]: x for x in s["rows"] if x["test"] == "1976-11-17"}
+    old, gupta, new, others = r["ISC Bulletin as it stood in 1995"], r["Gupta 1995"], r["ISC Bulletin, computed anew"], s["other_air_bursts"]
+    ways = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"]
+    way = lambda x: ways[int(((x["direction_seen_from_patch_deg"] + 22.5) % 360) // 45)]
+    size = next(x for x in csv.DictReader(open(mss.ROOT / "data/seismic_positions.csv")) if x["source"] == "ISC Bulletin, computed anew")
+    assert gupta["patch_in_units_of_the_ellipse"] > 1 and new["patch_in_units_of_the_ellipse"] < 1 and new["G0_in_units_of_the_ellipse"] < 1, "the sentences on the seismic positions need to be written anew"
+    assert others["G0_outside_the_ellipse"] == others["count"] == 5
+    return (f"They do not agree with each other. The bulletin of 1995 puts the test {old['km_from_patch']:.0f} km {way(old)} of the patch, and Gupta's study of 1995 puts it {gupta['km_from_patch']:.0f} km {way(gupta)}, with a small error area that does not hold the patch. "
+            f"The bulletin computed anew puts it {new['km_from_patch']:.0f} km {way(new)}, with an error area of {float(size['half_axis_long_km']):.0f} by {float(size['half_axis_short_km']):.0f} km that holds both the patch and the target. "
+            f"The positions of the five other air tests in Gupta's study miss the target by {others['nearest_to_G0_km']:.0f} to {others['farthest_from_G0_km']:.0f} km, each by more than its error area allows.")
+
+
 def text():
     v, t1, pl, look = L("verdict.json"), L("test1_files.json"), L("place.json"), L("lookalikes.json")
     t7, t8, edge, t6 = L("test7_records.json"), L("test8_kh9.json"), L("kh9_edge.json"), L("test6_blind.json")
@@ -52,7 +65,7 @@ def text():
     key = json.loads((mss.ROOT / "review/blind_key.json").read_text())
     look1 = dict(pictures=len(key), days=len({v.split("_")[3] for v in key.values()}))
     pt = {p["label"]: p["km_from_C"] for p in t7["points"]}
-    seis = sorted(p["km_from_C"] for p in t7["points"] if p["seismic"])
+    seismic = seismic_text(L("seismic.json"))
     rows = list(csv.reader(open(R / "scorecard.csv")))[1:]
     sun = L("film_sun.json")
     oct_ = next(s["sun_elevation"] for s in mss.scenes() if s["id"][10:25] == "151032_19761027")
@@ -95,7 +108,8 @@ On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in
 - **It was very probably there three days after the test.** A declassified KH-9 film picture of 20 November 1976 shows it with {s8['strength']:.2f} of its strength of 2 December, with an error of {s8['error']:.2f}. The highest value at {s8['places']} other places is {s8['highest_at_a_place']:.2f}. The film was taken with the sun {sun['sun_height']:.0f} degrees high, nearly as high as in October ({oct_:.0f}) and much higher than in December (20 to 22), so this is not an old change that only shows at low sun. The ground changed between 27 October and 20 November. Landsat cannot say more, because its pictures of 14 and 15 November are clouded.
 - **Someone who did not know put it first.** A blind look at {look1['pictures']} pictures from {look1['days']} days put this patch first of {len(t6['areas'])}, {dates['km_from_C']:.1f} km from the centre in the package, and named only pictures from after the test.
 - **But nature does this too.** In the deserts around, {100 * worst['rate']:.1f} % of all places changed as much from one picture to the next at low sun. A window of the size that was searched holds at least one such place in {100 * worst['window_rate']:.0f} % of all cases. {windy}
-- **The burst point.** {test7_text(t7)}{target} The seismic positions lie {seis[0]:.0f} and {seis[-1]:.0f} km from the patch.
+- **The burst point.** {test7_text(t7)}{target}
+- **The seismic positions do not settle the place.** {seismic}
 
 ## Scorecard
 

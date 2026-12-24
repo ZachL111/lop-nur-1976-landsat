@@ -1,0 +1,21 @@
+DATA_TYPE EVENT IMS1.0
+ISC Bulletin
+Event      706045 Southern Xinjiang
+   Date       Time        Err   RMS Latitude Longitude  Smaj  Smin  Az Depth   Err Ndef Nsta Gap  mdist  Mdist Qual   Author      OrigID
+1976/11/17 06:00:12.70               40.6960   89.6270                   0.0f                                      kn IASPEI    09784301
+1976/11/17 06:00:17.60               40.7590   89.6300                  33.0              22                       uk NEIS       1557700
+1976/11/17 06:00:14.25   0.97 0.585  40.8919   89.9139 63.23 19.94  53   0.0f        25   25 144  23.33  91.62 m i kn ISC        1557701
+ (#PRIME)
+
+Magnitude  Err Nsta Author      OrigID
+mb     4.7          NEIS       1557700
+mb     4.8 0.2    8 ISC        1557701
+
+
+STOP
+
+Agencies whose data contributed towards the results of this search:
+
+ IASPEI    IASPEI Working Group on Reference Events                                         U.S.A.
+ ISC       International Seismological Centre                                               United Kingdom
+ NEIS      National Earthquake Information Service                                          U.S.A.

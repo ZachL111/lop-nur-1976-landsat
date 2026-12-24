@@ -1,0 +1,120 @@
+{
+ "note": "1 is the edge of the ellipse, more than 1 is outside",
+ "rows": [
+  {
+   "test": "1976-11-17",
+   "source": "Gupta 1995",
+   "lat": 40.696,
+   "lon": 89.627,
+   "km_from_patch": 16.407195310711103,
+   "direction_seen_from_patch_deg": 219.4965818543374,
+   "patch_in_units_of_the_ellipse": 5.357731878720038,
+   "km_from_G0": 13.104117090664943,
+   "direction_seen_from_G0_deg": 218.02514644617867,
+   "G0_in_units_of_the_ellipse": 4.255985540714514
+  },
+  {
+   "test": "1976-11-17",
+   "source": "ISC Bulletin as it stood in 1995",
+   "lat": 40.78,
+   "lon": 89.66,
+   "km_from_patch": 8.570287335639335,
+   "direction_seen_from_patch_deg": 247.70765082555312,
+   "km_from_G0": 5.640821561898736,
+   "direction_seen_from_G0_deg": 260.68727092040905
+  },
+  {
+   "test": "1976-11-17",
+   "source": "NEIS",
+   "lat": 40.759,
+   "lon": 89.63,
+   "km_from_patch": 11.832523253210844,
+   "direction_seen_from_patch_deg": 241.42909934731466,
+   "km_from_G0": 8.688004888083146,
+   "direction_seen_from_G0_deg": 247.52908082575814
+  },
+  {
+   "test": "1976-11-17",
+   "source": "ISC Bulletin, computed anew",
+   "lat": 40.8919,
+   "lon": 89.9139,
+   "km_from_patch": 16.380381745606936,
+   "direction_seen_from_patch_deg": 53.016070365515915,
+   "patch_in_units_of_the_ellipse": 0.2590603760891008,
+   "km_from_G0": 19.67985390392084,
+   "direction_seen_from_G0_deg": 51.71741984283576,
+   "G0_in_units_of_the_ellipse": 0.3119475840214832
+  },
+  {
+   "test": "1967-06-17",
+   "source": "Gupta 1995",
+   "lat": 40.744,
+   "lon": 89.775,
+   "km_from_patch": 7.202678190231685,
+   "direction_seen_from_patch_deg": 164.68733266806495,
+   "patch_in_units_of_the_ellipse": 1.4452334906498991,
+   "km_from_G0": 6.279705807821915,
+   "direction_seen_from_G0_deg": 137.21603842321755,
+   "G0_in_units_of_the_ellipse": 1.2705131275762482
+  },
+  {
+   "test": "1969-09-29",
+   "source": "Gupta 1995",
+   "lat": 40.722,
+   "lon": 89.515,
+   "km_from_patch": 22.367766613100027,
+   "direction_seen_from_patch_deg": 243.29676909565387,
+   "patch_in_units_of_the_ellipse": 3.8649225844714867,
+   "km_from_G0": 19.23327119060379,
+   "direction_seen_from_G0_deg": 246.35710293190988,
+   "G0_in_units_of_the_ellipse": 3.368597615475103
+  },
+  {
+   "test": "1970-10-14",
+   "source": "Gupta 1995",
+   "lat": 40.52,
+   "lon": 89.779,
+   "km_from_patch": 31.948933807133763,
+   "direction_seen_from_patch_deg": 174.56516592855826,
+   "patch_in_units_of_the_ellipse": 2.9933382062182767,
+   "km_from_G0": 29.95590562692256,
+   "direction_seen_from_G0_deg": 169.6356700912432,
+   "G0_in_units_of_the_ellipse": 2.757613764930842
+  },
+  {
+   "test": "1974-06-17",
+   "source": "Gupta 1995",
+   "lat": 40.518,
+   "lon": 89.619,
+   "km_from_patch": 34.10652898107935,
+   "direction_seen_from_patch_deg": 197.9711509543716,
+   "patch_in_units_of_the_ellipse": 1.2891360767294453,
+   "km_from_G0": 31.190649082905228,
+   "direction_seen_from_G0_deg": 195.16581432468695,
+   "G0_in_units_of_the_ellipse": 1.1422169669296705
+  },
+  {
+   "test": "1980-10-16",
+   "source": "Gupta 1995",
+   "lat": 40.719,
+   "lon": 89.651,
+   "km_from_patch": 13.149830563476835,
+   "direction_seen_from_patch_deg": 220.18259124270503,
+   "patch_in_units_of_the_ellipse": 3.2842878640314708,
+   "km_from_G0": 9.843117440697801,
+   "direction_seen_from_G0_deg": 218.45426810627237,
+   "G0_in_units_of_the_ellipse": 2.441850540401883
+  }
+ ],
+ "for_1976": {
+  "nearest_km": 8.570287335639335,
+  "farthest_km": 16.407195310711103
+ },
+ "other_air_bursts": {
+  "count": 5,
+  "nearest_to_G0_km": 6.279705807821915,
+  "farthest_from_G0_km": 31.190649082905228,
+  "G0_outside_the_ellipse": 5
+ },
+ "km_from_patch_if_the_1973_test_was_at_G0": 22.444901298659055
+}

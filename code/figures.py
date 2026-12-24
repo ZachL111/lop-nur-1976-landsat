@@ -80,16 +80,19 @@ def fig_places():
     im = ax.imshow(change_map(place.DEC2, ref, r, level, 4), extent=EXTENT, cmap=CHANGE, vmin=-20, vmax=20, interpolation="none", alpha=0.75)
     ax.add_patch(Circle((0, 0), mss.INNER, fill=False, ec=INK, lw=0.8))
     where = {"GZ-2, air drop marker, 1970": ((4, 10), "right"), "GZ-3, tower, 1966": ((7, -4), "left"), "Airburst centre G0": ((2, -10), "left"), "First test, 1964": ((-2, 9), "left"), "Test of 27 June 1973": ((7, 4), "left"),
-             "Seismic, bulletin": ((-7, -3), "right"), "Seismic, Gupta 1995": ((9, 0), "left")}
-    for p in load("test7_records.json")["points"]:
+             "Seismic, bulletin": ((-7, 5), "right"), "Seismic, Gupta 1995": ((9, 0), "left"), "Seismic, NEIS": ((-7, 0), "right"), "Seismic, bulletin today": ((0, 9), "center")}
+    more = [dict(label=n, lat=r["lat"], lon=r["lon"], seismic=True, **e) for r in load("seismic.json")["rows"] for n, s, e in (("Seismic, NEIS", "NEIS", {}), ("Seismic, bulletin today", "ISC Bulletin, computed anew", dict(ellipse_95=[63.23, 19.94, 53])))
+            if r["test"] == "1976-11-17" and r["source"] == s]
+    assert len(more) == 2
+    for p in load("test7_records.json")["points"] + more:
         x, y = km(p["lat"], p["lon"])
         c = BLUE if p["seismic"] else INK
         ax.plot(x, y, marker="x" if p["seismic"] else "o", ms=6, mew=1.4, color=c, mfc="none", zorder=5)
         off, ha = where.get(p["label"], ((6, 0), "left"))
-        ax.annotate(p["label"], (x, y), xytext=off, textcoords="offset points", fontsize=6.6, color=INK, ha=ha, va="center", path_effects=style.halo(), zorder=6)
+        ax.annotate({"Seismic, bulletin": "Seismic, bulletin 1995"}.get(p["label"], p["label"]), (x, y), xytext=off, textcoords="offset points", fontsize=6.6, color=INK, ha=ha, va="center", path_effects=style.halo(), zorder=6)
         if "ellipse_95" in p:
             a, b, az = p["ellipse_95"]
-            ax.add_patch(Ellipse((x, y), 2 * b, 2 * a, angle=-az, fill=False, ec=c, lw=0.9, ls=(0, (3, 2))))
+            ax.add_patch(Ellipse((x, y), 2 * b, 2 * a, angle=-az, fill=False, ec=c, lw=0.9, ls=(0, (3, 2)) if a < 20 else (0, (1, 1.5))))
     ax.set_xlim(-33, 24)
     ax.set_ylim(-27, 18)
     ax.set_aspect("equal")

@@ -76,6 +76,8 @@ def blocks(a, b):
             if k.sum() >= BLOCK * BLOCK / 2:
                 p, q = p[k], q[k]
                 g = (np.abs(p) < 4 * p.std()) & (np.abs(q) < 4 * q.std())
+                if g.sum() < 100:           # a block without any detail
+                    continue
                 cor[i, j], slo[i, j] = np.corrcoef(p[g], q[g])[0, 1], np.polyfit(p[g], q[g], 1)[0]
     far = r[BLOCK // 2::BLOCK, BLOCK // 2::BLOCK][:h, :w] > mss.FAR
     good = far & (cor >= 0.5)

@@ -143,4 +143,6 @@ def texture(a, b, where, px, km=0.96):
         return float("nan"), float("nan")
     x, y = x[k], y[k]
     q = (np.abs(x) < 4 * x.std()) & (np.abs(y) < 4 * y.std())
+    if q.sum() < 100:
+        return float("nan"), float("nan")
     return float(np.corrcoef(x[q], y[q])[0, 1]), float(np.polyfit(x[q], y[q], 1)[0])

@@ -8,8 +8,6 @@
   "27 Oct to 2 Dec 1976": {
    "water_mm": 1.4000000000000001,
    "snowfall_cm": 0.91,
-   "deepest_snow_cm": NaN,
-   "hours_with_snow_on_ground": 0,
    "hours": 864,
    "temperature_c": [
     -14.9,
@@ -24,8 +22,6 @@
   "17 Nov to 2 Dec 1976": {
    "water_mm": 0.0,
    "snowfall_cm": 0.0,
-   "deepest_snow_cm": NaN,
-   "hours_with_snow_on_ground": 0,
    "hours": 360,
    "temperature_c": [
     -14.9,
@@ -40,8 +36,6 @@
   "2 to 21 Dec 1976": {
    "water_mm": 0.0,
    "snowfall_cm": 0.0,
-   "deepest_snow_cm": NaN,
-   "hours_with_snow_on_ground": 0,
    "hours": 456,
    "temperature_c": [
     -16.0,
@@ -56,8 +50,6 @@
   "21 Dec 1976 to 7 Apr 1977": {
    "water_mm": 3.9000000000000004,
    "snowfall_cm": 2.1,
-   "deepest_snow_cm": NaN,
-   "hours_with_snow_on_ground": 0,
    "hours": 2568,
    "temperature_c": [
     -20.6,
@@ -72,8 +64,6 @@
   "7 Apr to 31 May 1977": {
    "water_mm": 8.3,
    "snowfall_cm": 0.0,
-   "deepest_snow_cm": NaN,
-   "hours_with_snow_on_ground": 0,
    "hours": 1296,
    "temperature_c": [
     0.5,
@@ -88,43 +78,36 @@
   "at_the_pictures": {
    "1976-10-27": {
     "temperature_c": 4.5,
-    "snow_cm": NaN,
     "wind_ms": 0.71,
     "cloud_pct": 0.0
    },
    "1976-10-28": {
     "temperature_c": 6.5,
-    "snow_cm": NaN,
     "wind_ms": 1.21,
     "cloud_pct": 0.0
    },
    "1976-12-02": {
     "temperature_c": -2.5,
-    "snow_cm": NaN,
     "wind_ms": 5.49,
     "cloud_pct": 6.0
    },
    "1976-12-21": {
     "temperature_c": -4.8,
-    "snow_cm": NaN,
     "wind_ms": 6.82,
     "cloud_pct": 43.0
    },
    "1977-02-13": {
     "temperature_c": -1.2,
-    "snow_cm": NaN,
     "wind_ms": 3.72,
     "cloud_pct": 0.0
    },
    "1977-03-02": {
     "temperature_c": -1.0,
-    "snow_cm": NaN,
     "wind_ms": 2.86,
     "cloud_pct": 52.0
    },
    "1977-04-07": {
     "temperature_c": 12.6,
-    "snow_cm": NaN,
     "wind_ms": 4.02,
     "cloud_pct": 0.0
    }
@@ -769,5 +752,67 @@
     }
    }
   }
+ },
+ "snow_on_the_ground_mm_water": {
+  "1976-10-27": [
+   0.458,
+   0.153,
+   1.221
+  ],
+  "1976-10-28": [
+   0.153,
+   0.0,
+   0.61
+  ],
+  "1976-11-07": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "1976-11-09": [
+   1.221,
+   0.458,
+   1.678
+  ],
+  "1976-11-14": [
+   0.763,
+   0.305,
+   1.373
+  ],
+  "1976-11-17": [
+   0.916,
+   0.458,
+   1.831
+  ],
+  "1976-12-02": [
+   0.61,
+   0.153,
+   1.373
+  ],
+  "1976-12-21": [
+   0.305,
+   0.0,
+   0.916
+  ],
+  "1977-02-13": [
+   0.458,
+   0.458,
+   0.763
+  ],
+  "1977-03-02": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "1977-03-20": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "1977-04-07": [
+   0.0,
+   0.0,
+   0.0
+  ]
  }
 }

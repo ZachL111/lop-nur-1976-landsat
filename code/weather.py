@@ -1,4 +1,4 @@
-"""The weather between the pictures: ERA5 at the patch (through the Open-Meteo archive) and the daily reports of stations around it (NOAA GSOD).   Writes results/weather.json"""
+"""The weather between the pictures: ERA5 at the patch (through the Open-Meteo archive; snow on the ground from the ARCO copy, code/fetch_snow.py) and the daily reports of stations around it (NOAA GSOD).   Writes results/weather.json"""
 import csv
 import json
 
@@ -17,15 +17,17 @@ def main():
     h = {k: np.array([np.nan if v is None else v for v in x], float) for k, x in j["hourly"].items() if k != "time"}
     t = np.array(j["hourly"]["time"], "datetime64[m]")
     res = dict(grid_point=[j["latitude"], j["longitude"], j["elevation"]], era5={}, stations={})
+    snow = {r["day_04utc"]: r for r in csv.DictReader(open(mss.ROOT / "data/derived/era5_snow_1976.csv"))}
+    res["snow_on_the_ground_mm_water"] = {d: [float(snow[d][k]) for k in ("snow_mm_water_at_40.75N_89.75E", "lowest_of_9_points", "highest_of_9_points")] for d in ("1976-10-27", "1976-10-28", "1976-11-07", "1976-11-09", "1976-11-14", "1976-11-17", "1976-12-02", "1976-12-21", "1977-02-13", "1977-03-02", "1977-03-20", "1977-04-07")}
     for name, (a, b) in SPANS.items():
         k = (t >= np.datetime64(a + "T04:00")) & (t < np.datetime64(b + "T04:00"))
-        res["era5"][name] = dict(water_mm=float(np.nansum(h["precipitation"][k])), snowfall_cm=float(np.nansum(h["snowfall"][k])), deepest_snow_cm=float(100 * np.nanmax(h["snow_depth"][k])), hours_with_snow_on_ground=int((h["snow_depth"][k] > 0.001).sum()), hours=int(k.sum()),
+        res["era5"][name] = dict(water_mm=float(np.nansum(h["precipitation"][k])), snowfall_cm=float(np.nansum(h["snowfall"][k])), hours=int(k.sum()),
                                  temperature_c=[float(np.nanmin(h["temperature_2m"][k])), float(np.nanmean(h["temperature_2m"][k])), float(np.nanmax(h["temperature_2m"][k]))],
                                  strongest_wind_ms=float(np.nanmax(h["wind_speed_10m"][k])), strongest_gust_ms=float(np.nanmax(h["wind_gusts_10m"][k])), hours_wind_above_10=int((h["wind_speed_10m"][k] > 10).sum()),
                                  mean_wind_from_deg=float(np.degrees(np.arctan2(np.nanmean(np.sin(np.radians(h["wind_direction_10m"][k])) * h["wind_speed_10m"][k]), np.nanmean(np.cos(np.radians(h["wind_direction_10m"][k])) * h["wind_speed_10m"][k]))) % 360))
     for day in ("1976-10-27", "1976-10-28", "1976-12-02", "1976-12-21", "1977-02-13", "1977-03-02", "1977-04-07"):
         k = t == np.datetime64(day + "T04:00")
-        res["era5"].setdefault("at_the_pictures", {})[day] = dict(temperature_c=float(h["temperature_2m"][k][0]), snow_cm=float(100 * h["snow_depth"][k][0]), wind_ms=float(h["wind_speed_10m"][k][0]), cloud_pct=float(h["cloud_cover"][k][0]))
+        res["era5"].setdefault("at_the_pictures", {})[day] = dict(temperature_c=float(h["temperature_2m"][k][0]), wind_ms=float(h["wind_speed_10m"][k][0]), cloud_pct=float(h["cloud_cover"][k][0]))
     c = np.array([732394.0, 4520991.0])
     from pyproj import Transformer
     tr = Transformer.from_crs("EPSG:4326", "EPSG:32645", always_xy=True)

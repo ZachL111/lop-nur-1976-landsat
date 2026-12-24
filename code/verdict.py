@@ -66,7 +66,7 @@ def main():
     (R / "verdict.json").write_text(json.dumps(out, indent=1))
     t1, pl, t4, t5, t6, t7 = load("test1_files.json"), load("place.json"), load("test4_snow.json"), load("lookalikes.json"), load("test6_blind.json"), load("test7_records.json")
     worst = max(t5["groups"].values(), key=lambda x: x["rate"])
-    rows = [("1", "The change is in the original files", res["test1"], "; ".join(f"{k}: {v['K']:+.2f} %" if isinstance(v, dict) and "K" in v else str(k) for k, v in t1.items() if isinstance(v, dict))[:120], "results/test1_files.json"),
+    rows = [("1", "The change is in the original files", res["test1"], "; ".join(f"{n}: {t1[k]['as_they_are']['B5']['contrast_pct']:+.2f} %" for k, n in (("collection2", "present processing"), ("collection1", "older processing"))), "results/test1_files.json"),
             ("2", "The same place on all other dates", res["test2"], f"{pl['test2']['n']} control dates {pl['test2']['lowest']:+.1f} to {pl['test2']['highest']:+.1f} %; at the limit: {', '.join(pl['test2']['hits']) or 'none'}", "results/place.json"),
             ("3", "When the ground changed", res["test3"], f"three days before: {pl['test3a_result']}; equal sun: s = {pl['test3b']['strength']:+.2f}, error {pl['test3b']['error']:.2f}", "results/place.json"),
             ("4", "Snow or frost", res["test4"], "; ".join(f"{d}: snow worse than silt by {x['as_it_is']['snow_minus_silt']:.1f} in chi-square" for d, x in t4["dates"].items()), "results/test4_snow.json"),

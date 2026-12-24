@@ -88,16 +88,17 @@ def blocks(a, b):
     return big, float(usual), int(good.sum())
 
 
-def smooth(d):
-    ok = np.isfinite(d)
-    n = ndi.uniform_filter(ok.astype(np.float32), 9)
-    return np.where(ok & (n > 0.3), ndi.uniform_filter(np.where(ok, d, 0), 9) / np.maximum(n, 1e-3), np.nan)
+KM = 8                                      # the maps are averaged over blocks of 8 points (0.96 km): the smoothing over 1 km of the rules
+
+
+def coarse(a):
+    return mss.average(a, KM)
 
 
 def strength(d, pattern, where):
     """Slope of a change map on the pattern of 2 December, with a free constant."""
     k = where & np.isfinite(d) & np.isfinite(pattern)
-    if k.sum() < 200:
+    if k.sum() < 40:
         return float("nan")
     return float(np.polyfit(pattern[k], d[k], 1)[0])
 
@@ -107,9 +108,11 @@ def measure():
     shifts = json.loads((GRID / "shifts.json").read_text())
     ref = load(REF)
     r = mss.distance(ref.shape)
-    inner, near, zone = r < mss.INNER, r < 12, r < 22
+    inner, near = r < mss.INNER, r < 12
+    rk = coarse(r)
+    nearby, zone = rk < 12, rk < 22
     level = float(np.nanmean(ref[inner]))
-    rows, maps, clear = [], {}, {}
+    rows, maps = [], {}
     for name, s in sc.items():
         a = load(name)
         day = dt.date.fromisoformat(s["time"][:10])
@@ -134,12 +137,12 @@ def measure():
         if (where & np.isfinite(a)).sum() >= 3000 and row["peak"] >= 6:
             g, b0, sca = mss.line(a, ref, where)
             if g > 0:
-                maps[name], clear[name] = (a - b0) / g, big
+                maps[name] = coarse(np.where(big, (a - b0) / g, np.nan))       # clear ground only
     use = {x["id"]: x for x in rows}
     controls = [n for n, x in use.items() if x["group"] == "control" and x["usable"] and n in maps]
 
     def composite(leave_out):
-        return np.nanmedian(np.stack([np.where(clear[n], maps[n], np.nan) for n in controls if use[n]["time"][:10] not in leave_out]), axis=0)
+        return np.nanmedian(np.stack([maps[n] for n in controls if use[n]["time"][:10] not in leave_out]), axis=0)
 
     import warnings
     warnings.simplefilter("ignore", RuntimeWarning)
@@ -147,16 +150,15 @@ def measure():
     for n in maps:
         day = use[n]["time"][:10]
         base = composite({day}) if n in controls else whole
-        pattern = smooth(maps[DEC2] - base)
-        here = zone & clear[n]
-        use[n]["strength"] = strength(smooth(maps[n] - base), pattern, here) if (here & near).sum() > 0 else float("nan")
+        here = zone & np.isfinite(maps[n])
+        use[n]["strength"] = strength(maps[n] - base, maps[DEC2] - base, here) if (here & nearby).sum() > 0 else float("nan")
         # error: the same measure for all control dates on the same ground
         other = []
         for m in controls:
             if use[m]["time"][:10] != day:
                 bm = composite({use[m]["time"][:10], day})
-                v = strength(smooth(maps[m] - bm), smooth(maps[DEC2] - bm), here & clear[m])
-                if np.isfinite(v) and (here & clear[m] & near & np.isfinite(maps[m])).sum() >= 0.5 * (here & near).sum():
+                v = strength(maps[m] - bm, maps[DEC2] - bm, here)
+                if np.isfinite(v) and (here & nearby & np.isfinite(maps[m])).sum() >= 0.5 * (here & nearby).sum():
                     other.append(v)
         use[n]["strength_error"] = float(np.std(other, ddof=1)) if len(other) > 3 else None
         use[n]["strength_controls"] = [float(np.mean(other)), len(other)] if other else None
@@ -188,10 +190,9 @@ def measure():
         a_ = "FAIL" if x["strength"] > 0.67 else ("PASS" if x["strength"] < 0.33 and x["strength_error"] is not None and x["strength"] + 2 * x["strength_error"] < 0.5 else "UNCLEAR")
     # Test 3b
     pick = lambda days: [n for n in maps if use[n]["time"][:10] in days and use[n]["usable"]]
-    mean = lambda names: np.nanmean(np.stack([np.where(clear[n], maps[n], np.nan) for n in names]), axis=0)
+    mean = lambda names: np.nanmean(np.stack([maps[n] for n in names]), axis=0)
     octo, march = {"1976-10-27", "1976-10-28"}, {"1977-03-02", "1977-03-03"}
-    pat = smooth(maps[DEC2] - composite(octo))
-    s3b = strength(smooth(mean(pick(march)) - mean(pick(octo))), pat, zone)
+    s3b = strength(mean(pick(march)) - mean(pick(octo)), maps[DEC2] - composite(octo), zone)
     pairs, days = [], sorted({use[n]["time"][:10] for n in controls})
     sun = {d: float(np.mean([use[n]["sun"] for n in controls if use[n]["time"][:10] == d])) for d in days}
     full = {d: [n for n in controls if use[n]["time"][:10] == d] for d in days}
@@ -200,8 +201,8 @@ def measure():
             if abs(sun[d1] - sun[d2]) <= 5 and (dt.date.fromisoformat(d2) - dt.date.fromisoformat(d1)).days > 1:
                 p1, p2 = mean(full[d1]), mean(full[d2])
                 both = np.isfinite(p1) & np.isfinite(p2)
-                if (both & near).sum() >= 0.4 * near.sum():
-                    pairs.append((d1, d2, strength(smooth(p2 - p1), smooth(maps[DEC2] - composite({d1, d2})), zone)))
+                if (both & nearby).sum() >= 0.4 * nearby.sum():
+                    pairs.append((d1, d2, strength(p2 - p1, maps[DEC2] - composite({d1, d2}), zone)))
     err = float(np.sqrt(np.mean([p[2] ** 2 for p in pairs]))) if pairs else float("nan")
     b_ = "PASS" if s3b >= 0.15 and s3b >= 2 * err else "UNCLEAR"
     res["test3b"] = dict(october=pick(octo), march=pick(march), strength=s3b, error=err, pairs=pairs, result=b_)

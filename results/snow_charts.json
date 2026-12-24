@@ -1,0 +1,64 @@
+{
+ "source": "https://www.ncei.noaa.gov/data/snow-cover-extent/access/nhsce_v01r01_19661004_20261130.nc",
+ "time_units": "days since 1966-10-03",
+ "cells": [
+  {
+   "lat": 40.1749,
+   "lon": 89.0772,
+   "km": 90.52783140376532,
+   "weeks": 30,
+   "weeks_with_snow": [
+    "1977-01-31"
+   ],
+   "first_with_snow": "1977-01-31"
+  },
+  {
+   "lat": 40.4368,
+   "lon": 91.0274,
+   "km": 114.7359627853752,
+   "weeks": 30,
+   "weeks_with_snow": [
+    "1977-01-31"
+   ],
+   "first_with_snow": "1977-01-31"
+  },
+  {
+   "lat": 41.6694,
+   "lon": 88.6901,
+   "km": 131.26464840396488,
+   "weeks": 30,
+   "weeks_with_snow": [
+    "1977-01-17",
+    "1977-01-24",
+    "1977-01-31"
+   ],
+   "first_with_snow": "1977-01-17"
+  },
+  {
+   "lat": 41.9436,
+   "lon": 90.7067,
+   "km": 149.6362268349144,
+   "weeks": 30,
+   "weeks_with_snow": [
+    "1977-01-17",
+    "1977-01-24",
+    "1977-01-31",
+    "1977-02-07"
+   ],
+   "first_with_snow": "1977-01-17"
+  }
+ ],
+ "share_of_november_and_december_weeks_with_snow_in_the_nearest_cell_1966_to_2026": 0.018975332068311195,
+ "weeks_from_1_november_to_27_december_1976": [
+  "1976-11-01",
+  "1976-11-08",
+  "1976-11-15",
+  "1976-11-22",
+  "1976-11-29",
+  "1976-12-06",
+  "1976-12-13",
+  "1976-12-20",
+  "1976-12-27"
+ ],
+ "snow_in_any_of_them_in_the_nearest_cell": false
+}

@@ -252,7 +252,9 @@ def judge():
     """A mark counts if rays, rings or an inner spot show its centre and the session is at least 50 % sure of it."""
     import hashlib
     raw = (mss.ROOT / "review/kh9_key.json").read_text()
-    assert hashlib.sha256(raw.encode()).hexdigest() == (mss.ROOT / "review/kh9_key.sha256").read_text().strip(), "the key is not the one that was fixed before"
+    # the first key was lost in a restart; the recovered one was published before the answer was read (DECISIONS.md, point 13; tools/check_strips.py)
+    known = [(mss.ROOT / "review" / f).read_text().strip() for f in ("kh9_key.sha256", "kh9_key_recovered.sha256")]
+    assert hashlib.sha256(raw.encode()).hexdigest() in known, "the key is not one of the two that were fixed before"
     key, answer = json.loads(raw)["strips"], json.loads((mss.ROOT / "review/kh9_answer.json").read_text())
     marks = []
     for m in answer["marks"]:

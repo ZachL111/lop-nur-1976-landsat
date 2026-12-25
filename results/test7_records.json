@@ -65,7 +65,7 @@
    "for_1976": true,
    "seismic": true,
    "accuracy_km": null,
-   "source": "Position of the ISC and NEIS bulletins as it stood in 1995. It came with the working package. Gupta (1995) does not print it, but it follows from his Table D.1 as 40.780 N, 89.660 E (his own position lies 9.71 km from it in the direction 196.46 degrees). The ISC has computed its bulletin anew since then. Its present position, and the one of the NEIS, are in data/seismic_positions.csv.",
+   "source": "Gupta 1995, Table 1 (page 208): 06:00:17.6 UTC, 40.782 N, 89.661 E, position of the ISC and NEIS bulletins as it stood in 1995. The working package had it too. The ISC has computed its bulletin anew since then. Its present position, the one of the NEIS and two more are in data/seismic_positions.csv.",
    "km_from_C": 8.415127298191795
   },
   {

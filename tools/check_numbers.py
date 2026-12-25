@@ -9,7 +9,8 @@ and a number that no program computed                #f("4", "telegadas")    fro
                                                      #f("88", "log")         from the log (DECISIONS.md)
                                                      #f("3", "review")       from the review (REVIEW.md)
                                                      #f("4", "code")         fixed in a program
-In REVIEW.md, which also quotes numbers of others, our own present results carry the same marks as comments: <!--v summary/film/strength-->.
+In REVIEW.md, which also quotes numbers of others, some of our own present results carry the same marks as comments: <!--v summary/film/strength-->.
+Numbers there without such a mark are not checked, and neither are those in DECISIONS.md.
 
 Four tables hold what the running text says. A row that the text does not use is an error too.
     paper/computed_numbers.csv    every use of a computed number: the result it stands for, how it is rounded, and the words on both sides

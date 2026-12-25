@@ -80,18 +80,21 @@ def fig_places():
     im = ax.imshow(change_map(place.DEC2, ref, r, level, 4), extent=EXTENT, cmap=CHANGE, vmin=-20, vmax=20, interpolation="none", alpha=0.75)
     ax.add_patch(Circle((0, 0), mss.INNER, fill=False, ec=INK, lw=0.8))
     where = {"GZ-2, air drop marker, 1970": ((4, 10), "right"), "GZ-3, tower, 1966": ((7, -4), "left"), "Airburst centre G0": ((2, -10), "left"), "First test, 1964": ((-2, 9), "left"), "Test of 27 June 1973": ((7, 4), "left"),
-             "Seismic, bulletin": ((-7, 5), "right"), "Seismic, Gupta 1995": ((9, 0), "left"), "Seismic, NEIS": ((-7, 0), "right"), "Seismic, bulletin today": ((0, 9), "center")}
-    more = [dict(label=n, lat=r["lat"], lon=r["lon"], seismic=True, **e) for r in load("seismic.json")["rows"] for n, s, e in (("Seismic, NEIS", "NEIS", {}), ("Seismic, bulletin today", "ISC Bulletin, computed anew", dict(ellipse_95=[63.23, 19.94, 53])))
-            if r["test"] == "1976-11-17" and r["source"] == s]
-    assert len(more) == 2
+             "Seismic, bulletin 1995": ((-7, 5), "right"), "Seismic, Gupta 1995": ((9, 0), "left"), "Seismic, NEIS": ((-7, 0), "right"), "Seismic, bulletin today": ((0, 9), "center"), "Seismic, British study": ((7, -5), "left")}
+    today = next(r for r in csv.DictReader(open(mss.ROOT / "data/seismic_positions.csv")) if r["source"] == "ISC Bulletin, computed anew")
+    area = [float(today[k]) for k in ("half_axis_long_km", "half_axis_short_km", "long_axis_from_north_deg")]
+    names = {"NEIS": "Seismic, NEIS", "ISC Bulletin, computed anew": "Seismic, bulletin today", "British study (AWE)": "Seismic, British study"}
+    more = [dict(label=names[r["source"]], lat=r["lat"], lon=r["lon"], seismic=True, ellipse=area if r["source"] == today["source"] else None) for r in load("seismic.json")["rows"] if r["test"] == "1976-11-17" and r["source"] in names]
+    assert len(more) == 3
     for p in load("test7_records.json")["points"] + more:
         x, y = km(p["lat"], p["lon"])
         c = BLUE if p["seismic"] else INK
+        label = {"Seismic, bulletin": "Seismic, bulletin 1995"}.get(p["label"], p["label"])
         ax.plot(x, y, marker="x" if p["seismic"] else "o", ms=6, mew=1.4, color=c, mfc="none", zorder=5)
-        off, ha = where.get(p["label"], ((6, 0), "left"))
-        ax.annotate({"Seismic, bulletin": "Seismic, bulletin 1995"}.get(p["label"], p["label"]), (x, y), xytext=off, textcoords="offset points", fontsize=6.6, color=INK, ha=ha, va="center", path_effects=style.halo(), zorder=6)
-        if "ellipse_95" in p:
-            a, b, az = p["ellipse_95"]
+        off, ha = where.get(label, ((6, 0), "left"))
+        ax.annotate(label, (x, y), xytext=off, textcoords="offset points", fontsize=6.6, color=INK, ha=ha, va="center", path_effects=style.halo(), zorder=6)
+        if p.get("ellipse_95") or p.get("ellipse"):
+            a, b, az = p.get("ellipse_95") or p["ellipse"]
             ax.add_patch(Ellipse((x, y), 2 * b, 2 * a, angle=-az, fill=False, ec=c, lw=0.9, ls=(0, (3, 2)) if a < 20 else (0, (1, 1.5))))
     ax.set_xlim(-33, 24)
     ax.set_ylim(-27, 18)
@@ -99,10 +102,11 @@ def fig_places():
     ax.set_xlabel("km east of C")
     ax.set_ylabel("km north of C")
     fig.colorbar(im, ax=ax, shrink=0.7, label="change on 2 December 1976 in %")
-    style.save(fig, OUT / "fig2_places.png")
+    style.save(fig, OUT / "fig6_places.png")
 
 
-DATES = ["LM01_L1TP_151032_19730101", "LM01_L1TP_151032_19730630", "LM02_L1TP_151032_19761027", "LM02_L1TP_151032_19761202", "LM02_L1TP_152032_19761221", "LM02_L1TP_152032_19770213", "LM02_L1TP_151032_19770320", "LM02_L1TP_151032_19770407", "LM02_L1TP_151032_19770811", "LM03_L1TP_151031_19781113"]
+DATES = ["LM01_L1TP_151032_19730101", "LM01_L1TP_151032_19730612", "LM01_L1TP_151032_19730630", "LM02_L1TP_152032_19761010", "LM02_L1TP_151032_19761027", "LM02_L1TP_151032_19761202",
+         "LM02_L1TP_152032_19761221", "LM02_L1TP_152032_19770213", "LM02_L1TP_151032_19770407", "LM02_L1TP_151032_19770531", "LM02_L1TP_151032_19770916", "LM02_L1TP_151031_19781122"]
 
 
 def fig_dates():
@@ -112,7 +116,7 @@ def fig_dates():
     r = mss.distance(ref.shape)
     level = float(np.nanmean(ref[r < mss.INNER]))
     maps = {n: change_map(n, ref, r, level) for n in controls}
-    fig, axs = plt.subplots(2, 5, figsize=(7.1, 3.35), layout="constrained")
+    fig, axs = plt.subplots(2, 6, figsize=(7.1, 2.95), layout="constrained")
     for ax, d in zip(axs.ravel(), DATES):
         n = next((x for x in use if x.startswith(d)), None)
         if n is None:
@@ -123,7 +127,7 @@ def fig_dates():
         ax.set_facecolor("#cfcfcf")
         ax.add_patch(Circle((0, 0), mss.INNER, fill=False, ec=INK, lw=0.6))
         frame(ax, 26, False)
-        ax.set_title(f"{dt.date.fromisoformat(day):%-d %b %Y}, sun {use[n]['sun']:.0f}°", fontsize=6.6)
+        ax.set_title(f"{'abcdefghijkl'[DATES.index(d)]}  {dt.date.fromisoformat(day):%-d %b %Y}, {use[n]['sun']:.0f}°", fontsize=6.2)
     fig.colorbar(im, ax=axs, shrink=0.7, pad=0.01, label="against the median of\nall control pictures, %")
     style.save(fig, OUT / "fig3_dates.png")
 
@@ -132,7 +136,7 @@ def fig_time():
     best = {}
     for x in load("place.json")["scenes"]:
         s = x.get("strength")
-        if x["usable"] and s is not None and np.isfinite(s) and x["clear_within_12km"] >= 0.1:
+        if x["usable"] and s is not None and np.isfinite(s):
             d = x["time"][:10]
             if d not in best or x["clear_within_12km"] > best[d]["clear_within_12km"]:
                 best[d] = x
@@ -140,11 +144,13 @@ def fig_time():
     for ax in axs:
         ax.axhline(0, color=HAIR, lw=0.8, zorder=0)
         ax.axvline(dt.datetime(1976, 11, 17), color=ORANGE, lw=1, zorder=0)
-        for low, c, lab in ((True, BLUE, "sun below 30°"), (False, AQUA, "sun 30° and higher")):
-            q = [x for x in best.values() if (x["sun"] < 30) == low]
+        for low, few, c, lab in ((True, False, BLUE, "sun below 30°"), (False, False, AQUA, "sun 30° and higher"), (True, True, BLUE, "the same, little ground seen"), (False, True, AQUA, None)):
+            q = [x for x in best.values() if (x["sun"] < 30) == low and (x["clear_within_12km"] < 0.1) == few and x["strength_error"]]
+            if not q:
+                continue
             t = [dt.datetime.fromisoformat(x["time"][:10]) for x in q]
-            ax.errorbar(t, [x["strength"] for x in q], yerr=[x["strength_error"] or np.nan for x in q], fmt="o" if low else "s", ms=4, color=c, ecolor=c, elinewidth=0.7, capsize=0, label=lab, zorder=3)
-        ax.set_ylim(-0.75, 1.35)
+            ax.errorbar(t, [x["strength"] for x in q], yerr=[x["strength_error"] or np.nan for x in q], fmt="o" if low else "s", ms=4, color=c, mfc="white" if few else c, ecolor=c, elinewidth=0.7, capsize=0, label=lab, zorder=2 if few else 3)
+        ax.set_ylim(-0.75, 1.45)
     axs[0].set_xlim(dt.datetime(1972, 8, 1), dt.datetime(1979, 2, 1))
     axs[1].set_xlim(dt.datetime(1976, 9, 20), dt.datetime(1977, 10, 1))
     axs[0].xaxis.set_major_locator(mdates.YearLocator())
@@ -174,7 +180,7 @@ def fig_colour():
         ax.set_ylim(0, 2.6)
     axs[0].set_ylabel("change in reflectance,\npercentage points")
     axs[0].legend(loc="lower right")
-    style.save(fig, OUT / "fig5_colour.png")
+    style.save(fig, OUT / "fig2_colour.png")
 
 
 def fig_kh9():
@@ -218,7 +224,7 @@ def fig_kh9():
     ax.set_ylabel("mean change in %")
     ax.set_title("c  By distance")
     ax.legend(loc="upper right")
-    style.save(fig, OUT / "fig6_kh9.png")
+    style.save(fig, OUT / "fig5_kh9.png")
 
 
 def fig_target():

@@ -53,7 +53,7 @@
    "for_1976": true,
    "seismic": true,
    "accuracy_km": null,
-   "source": "Position of the ISC and NEIS bulletins as it stood in 1995. It came with the working package. Gupta (1995) does not print it, but it follows from his Table D.1 as 40.780 N, 89.660 E (his own position lies 9.71 km from it in the direction 196.46 degrees). The ISC has computed its bulletin anew since then. Its present position, and the one of the NEIS, are in data/seismic_positions.csv."
+   "source": "Gupta 1995, Table 1 (page 208): 06:00:17.6 UTC, 40.782 N, 89.661 E, position of the ISC and NEIS bulletins as it stood in 1995. The working package had it too. The ISC has computed its bulletin anew since then. Its present position, the one of the NEIS and two more are in data/seismic_positions.csv."
   },
   {
    "label": "Seismic, Gupta 1995",
@@ -68,6 +68,19 @@
     141.44
    ],
    "source": "Gupta 1995, Table 2 and Table D.1"
+  }
+ ],
+ "other_tests_at_the_target": [
+  {
+   "date": "1976-09-26",
+   "kind": "bomb dropped from an aircraft, burst in the air",
+   "kilotons": 80,
+   "source": "Hui Zhang 2025, page 128 (kind, estimated strength of 80 kilotons), page 9 (row of the table, columns mixed up in the scan, place apparently G0) and page 52 (all air drops were aimed at G0). Read in the search extracts of Google Books on 25 December 2026 at 00:05 UTC. The list of the United Nations (UNSCEAR 2000, Annex C, Table 1) has an air test of 0.1 megatons on this day."
+  },
+  {
+   "date": "1977-09-17",
+   "kind": "burst in the air",
+   "source": "UNSCEAR 2000, Annex C, Table 1"
   }
  ]
 }

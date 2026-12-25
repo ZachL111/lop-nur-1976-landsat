@@ -149,6 +149,37 @@ def main():
     w = wind["strongest_wind_2_december_to_13_february"]
     assert all(d.startswith("1976-12-") for d in w["days_above_10"])
     out["strongest_later_wind"] = dict(ms=w["wind_ms"], days_of_december=[int(d[8:]) for d in w["days_above_10"]])
+    # added for the points of the two hostile reviews, after the verdict; nothing of it changes the verdict
+    def strict(m=verdict.M[0], p=verdict.P[0], rate=verdict.rates()[2], factor=1.0):
+        """The stricter count with one thing changed."""
+        return verdict.share(verdict.odds(res, m, p, rate) * factor)
+    targets, table = load("targets"), verdict.NUMBERS
+    free, near = targets["windows"]["net_of_2_km"]["rate"], out["even_ground"]["factor"]["12"] / out["factor_in_the_rules"]
+    measured, measured_low = ([q[k] for q in targets["probability"].values()] for k in ("m_central", "m_low"))
+    windows = {}
+    for r in trials:                       # of the windows with a rise: could it be seen again, and was it still there?
+        windows.setdefault((r["first"], r["second"], r["window"]), []).append((float(r["k"]) >= look["hit_pct"], r["lasting"]))
+    hit = [[last for h, last in v if h] for v in windows.values() if len(v) >= 10 and any(h for h, _ in v)]
+    judged = [v for v in hit if any(last != "no later picture" for last in v)]
+    lasting = sum("yes" in v for v in judged)
+    low_q = max(look["groups"].values(), key=lambda q: q["rate"])
+    assert (len(hit), lasting) == (low_q["windows_with_hit"], low_q["windows_with_lasting_hit"])
+    w_judged = out["lookalikes"]["window_rate"] * lasting / len(judged)
+    out["other_choices"] = dict(limit_of_the_odds=9.0, m_half=strict(m=verdict.M[0] / 2), test4_counted_1=strict(factor=1 / table["test4"]["PASS"]), test7_counted_5=strict(factor=5 / number), test7_counted_2=strict(factor=2 / number),
+                                free_centre=strict(rate=free), free_centre_and_smaller_factor=strict(rate=free, factor=near), measured_lowest=min(measured), measured_highest=max(measured), measured_low_m_lowest=min(measured_low), measured_low_m_highest=max(measured_low),
+                                hits_not_judged=low_q["hits_without_later_picture"], hits_judged=low_q["hits"] - low_q["hits_without_later_picture"], hits_lasting=low_q["lasting"], windows_judged=len(judged), windows_lasting=lasting, w_from_the_judged_windows=w_judged,
+                                by_the_rule_with_the_judged_windows=verdict.share(verdict.odds(res, verdict.M[0], verdict.P[0], w_judged)), the_same_without_the_book=verdict.share(verdict.odds(res, verdict.M[0], verdict.P[0], w_judged) / number))
+    # the control dates with a low sun, by the strength (one picture for each date, at least a tenth of the ground clear)
+    best = {}
+    for x in place["scenes"]:
+        d = x["time"][:10]
+        if x["group"] == "control" and x["usable"] and x.get("strength") is not None and np.isfinite(x["strength"]) and x["clear_within_12km"] >= 0.1 and (d not in best or x["clear_within_12km"] > best[d]["clear_within_12km"]):
+            best[d] = x
+    v = {k: [x["strength"] for x in best.values() if (x["sun"] < 30) == q] for k, q in (("low", True), ("high", False))}
+    out["control_strength"] = {k: dict(dates=len(q), mean=float(np.mean(q)), lowest=min(q), highest=max(q)) for k, q in v.items()}
+    # the other areas that the blind look named
+    answer = {a["rank"]: a for a in json.loads((mss.ROOT / "review/blind_answer.json").read_text())["areas"]}
+    out["blind_look"]["other_areas"] = {str(a["rank"]): dict(km_from_C=a["km_from_C"], diameter_km=a["diameter_km"], change_pct=answer[a["rank"]]["strength_percent"], sign=answer[a["rank"]]["sign"], kind=answer[a["rank"]]["kind"], dates=a["dates"]) for a in t6["areas"] if a["rank"] > 1}
     (R / "summary.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

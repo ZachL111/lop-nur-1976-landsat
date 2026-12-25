@@ -11,6 +11,38 @@
    "error": 0.3298421883544689,
    "contrast_pct": 12.996847214960725,
    "contrast_error_pct": 4.325650623811893
+  },
+  "on_blocks_of_1_km": {
+   "0": {
+    "strength": 1.135165042370447,
+    "error": 0.3682608657512264,
+    "places": 28,
+    "highest_elsewhere": 0.7264805374920295
+   },
+   "1": {
+    "strength": 0.88149910270749,
+    "error": 0.4459292102422483,
+    "places": 28,
+    "highest_elsewhere": 1.0647260426737004
+   },
+   "2": {
+    "strength": 0.5453823283998509,
+    "error": 0.451926296714583,
+    "places": 28,
+    "highest_elsewhere": 0.911465290852043
+   },
+   "3": {
+    "strength": 0.8521774854619961,
+    "error": 0.2908332138759632,
+    "places": 28,
+    "highest_elsewhere": 0.7227963917557175
+   },
+   "4": {
+    "strength": 0.6696637009913253,
+    "error": 0.2726890808033475,
+    "places": 28,
+    "highest_elsewhere": 0.534979100295065
+   }
   }
  },
  "result_for_verdict": "UNCLEAR",

@@ -1,13 +1,20 @@
-"""Work out every result again from the files in data/ and review/, then the figures, the README and the paper, and check them. Started by rebuild.sh.
+"""Work out the results again from the files kept in data/, review/ and results/, then the figures, the README and the paper, and check them. Started by rebuild.sh.
 
 The exit code is 0 only if
-  every data file has the checksum it had when the work was done,
+  every file that is taken as given (data/, review/ and the kept results) has the checksum it had when the work was done,
   every program ends without an error,
   every rebuilt result agrees with the one kept in the repository (numbers to one part in a million),
   the README is the one that the results give,
+  the rules in PREDICTIONS.md have only grown, and were on GitHub before the data were opened (this needs the Git history),
   and the number check finds no mismatch between the paper and the results.
-Five results need the originals (2.7 GB, and 6 GB for the deserts around) and are taken as they are kept; they are named at the end. Of Test 5 the trials are kept
-(results/lookalikes_trials.csv) and everything that follows from them is worked out again.
+What it starts from:
+  Tests 1 and 4                      unchanged points cut out of the original pictures (data/derived/window); the control dates of Test 4 are finished changes
+  Tests 2, 3 and 6                   pictures that are already cleaned, averaged to 120 m and shifted into place (data/derived/place)
+  Test 5 and the pretended targets   finished lists of trials (results/lookalikes_trials.csv, data/derived/targets.npz)
+  Test 8                             a finished change map of the film, and finished maps and values of 28 other places
+So a mistake in these first steps is not found here. The programs for them are in code/, but they need the originals: 2.7 GB, and 6 GB more for Test 5.
+Seven results need the originals too and are taken as they are kept; they are named at the end.
+What a rebuild does not see: a change in the words of REVIEW.md and DECISIONS.md, a wrong figure, and a file that was changed together with its checksum.
 """
 import concurrent.futures as cf
 import csv
@@ -26,15 +33,15 @@ import manifest  # noqa: E402
 
 RES = ROOT / "results"
 CLOSE = 1e-6
-KEPT = ["film_sun.json", "snow_points.json", "kh9_lineup.json", "kh9_lineup2.json", "kh9_november.json", "lookalikes_trials.csv"]
+KEPT = manifest.KEPT
 # steps of one stage do not depend on each other: name, program, what it needs besides the data
 STAGES = [
     [("Test 1, original files", ["code/test1_files.py"], None), ("Tests 2 and 3, all other dates", ["code/place.py", "measure"], None), ("Test 5, how often nature does it", ["code/lookalikes.py", "result"], None),
-     ("blind look at the film", ["code/kh9.py", "judge"], None), ("blind look at pairs of the film", ["code/kh9_marks.py", "judge"], None), ("weather", ["code/weather.py"], None), ("weekly snow charts", ["code/snow_charts.py"], None),
+     ("blind look at the film", ["code/kh9.py", "judge"], None), ("blind look at pairs of the film", ["code/kh9_marks.py", "judge"], None), ("weekly snow charts", ["code/snow_charts.py"], None),
      ("seismic positions", ["code/seismic.py"], None), ("edge of the film", ["code/kh9_edge.py"], None)],
     [("Test 4, snow or frost", ["code/test4_snow.py"], None), ("Test 6, blind look", ["code/blind_look.py", "judge"], None), ("shape of the patch later", ["code/tail.py"], None), ("Test 8, film of 20 November", ["code/test8_kh9.py", "finish"], None),
-     ("Test 7, records", ["code/test7.py"], None)],
-    [("odds and verdict", ["code/verdict.py"], None), ("thin cloud", ["code/veil.py"], None)],
+     ("Test 7, records", ["code/test7.py"], None), ("weather", ["code/weather.py"], None)],
+    [("odds and verdict", ["code/verdict.py"], None), ("thin cloud", ["code/veil.py"], None), ("checks after the reviews", ["code/after.py"], None), ("pretended targets", ["code/targets.py", "result"], None)],
     [("numbers for the text", ["code/summary.py"], None), ("order of rules and data", ["tools/timeline.py"], "git")],
     [("figures", ["code/figures.py"], None), ("README", ["code/report.py"], None)],
     [("paper", ["code/paper.py"], None)],
@@ -116,7 +123,7 @@ def compare(before):
 def main():
     t, code = time.time(), 0
     bad = manifest.check()
-    print("checksums of the data:", "all good" if not bad else "WRONG\n  " + "\n  ".join(bad), flush=True)
+    print("checksums of data/, review/ and the kept results:", "all good" if not bad else "WRONG\n  " + "\n  ".join(bad), flush=True)
     if bad:
         return 1
     names = sorted(str(p.relative_to(ROOT)) for p in RES.rglob("*") if p.suffix in (".json", ".csv") and p.name not in KEPT)

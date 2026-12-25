@@ -221,7 +221,93 @@
   "km_from_centre": 1.0852543480677717,
   "diameter_km": 22,
   "dates": 7,
-  "dates_before_the_test": 0
+  "dates_before_the_test": 0,
+  "other_areas": {
+   "2": {
+    "km_from_C": 24.758549573834085,
+    "diameter_km": 16,
+    "change_pct": 33,
+    "sign": "brighter",
+    "kind": "ground",
+    "dates": [
+     "19721126",
+     "19721214",
+     "19730101",
+     "19730314",
+     "19770302",
+     "19770320",
+     "19770407"
+    ]
+   },
+   "3": {
+    "km_from_C": 30.89005951758591,
+    "diameter_km": 14,
+    "change_pct": 11,
+    "sign": "brighter",
+    "kind": "ground",
+    "dates": [
+     "19730910",
+     "19730911",
+     "19730928",
+     "19730929"
+    ]
+   },
+   "4": {
+    "km_from_C": 13.527371400238852,
+    "diameter_km": 26,
+    "change_pct": 9,
+    "sign": "brighter",
+    "kind": "ground",
+    "dates": [
+     "19770531",
+     "19770601"
+    ]
+   },
+   "5": {
+    "km_from_C": 9.142635123420378,
+    "diameter_km": 22,
+    "change_pct": 9,
+    "sign": "darker",
+    "kind": "ground",
+    "dates": [
+     "19770916",
+     "19770917"
+    ]
+   },
+   "6": {
+    "km_from_C": 25.19027147531364,
+    "diameter_km": 15,
+    "change_pct": 9,
+    "sign": "darker",
+    "kind": "ground",
+    "dates": [
+     "19730612",
+     "19730630",
+     "19740520"
+    ]
+   },
+   "7": {
+    "km_from_C": 8.087507465220668,
+    "diameter_km": 8,
+    "change_pct": 5,
+    "sign": "darker",
+    "kind": "ground",
+    "dates": [
+     "19761010",
+     "19761028"
+    ]
+   },
+   "8": {
+    "km_from_C": 13.01175533892334,
+    "diameter_km": 12,
+    "change_pct": 10,
+    "sign": "brighter",
+    "kind": "cloud or haze",
+    "dates": [
+     "19761221"
+    ]
+   }
+  }
  },
  "lookalikes": {
   "pairs": 120,
@@ -274,5 +360,40 @@
    23,
    24
   ]
+ },
+ "other_choices": {
+  "limit_of_the_odds": 9.0,
+  "m_half": 0.8979192071909021,
+  "test4_counted_1": 0.8979192071909021,
+  "test7_counted_5": 0.8979192071909021,
+  "test7_counted_2": 0.7786858966690433,
+  "free_centre": 0.9237284276672283,
+  "free_centre_and_smaller_factor": 0.8880990209722105,
+  "measured_lowest": 0.8273191425751097,
+  "measured_highest": 0.9727312390924956,
+  "measured_low_m_lowest": 0.6571129111830321,
+  "measured_low_m_highest": 0.934506968458556,
+  "hits_not_judged": 131,
+  "hits_judged": 173,
+  "hits_lasting": 70,
+  "windows_judged": 60,
+  "windows_lasting": 30,
+  "w_from_the_judged_windows": 0.125,
+  "by_the_rule_with_the_judged_windows": 0.9724366041896362,
+  "the_same_without_the_book": 0.7791519434628975
+ },
+ "control_strength": {
+  "low": {
+   "dates": 5,
+   "mean": 0.230873289158159,
+   "lowest": 0.1367743549103483,
+   "highest": 0.33395978904768475
+  },
+  "high": {
+   "dates": 22,
+   "mean": 0.029736669734467428,
+   "lowest": -0.18982241929625898,
+   "highest": 0.3092177207544372
+  }
  }
 }

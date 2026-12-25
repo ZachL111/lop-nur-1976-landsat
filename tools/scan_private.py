@@ -1,5 +1,6 @@
 """Look for things that must not be published: names, email addresses, local paths, tokens, session ids.
-Checks every file Git knows about, the commit messages and the author lines. Exit code 1 if something is found.
+Checks the present version of every file Git knows about, the commit messages and the author lines. Old versions of the files are looked at with  --history .
+It finds patterns, not meanings: a sentence that tells something private in plain words goes through. Exit code 1 if something is found.
 Personal words to look for are given on the command line, so that they are not stored here:
     python tools/scan_private.py word1 word2 ..."""
 import pathlib
@@ -18,7 +19,7 @@ RULES = {
 
 def main():
     git = lambda *a: subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, check=True).stdout
-    words = {f"word: {w}": re.escape(w) for w in sys.argv[1:]}
+    words = {f"word: {w}": re.escape(w) for w in sys.argv[1:] if w != "--history"}
     hits = []
     for name in git("ls-files", "-z").decode().split("\0"):
         p = ROOT / name
@@ -39,6 +40,12 @@ def main():
             for t in texts:
                 for m in re.finditer(rule, t, re.I if what.startswith("word") else 0):
                     hits.append((name, what, t[max(0, m.start() - 25):m.end() + 25].replace("\n", " ")))
+    if "--history" in sys.argv:                            # every line that any commit ever added
+        old = git("log", "--all", "-p", "--no-color", "--format=commit %h", "--", ".", ":!tools/scan_private.py").decode("utf-8", "ignore")
+        old = "\n".join(line for line in old.splitlines() if line.startswith("+"))
+        for what, rule in {**RULES, **words}.items():
+            for m in re.finditer(rule, old, re.I if what.startswith("word") else 0):
+                hits.append(("an old version", what, old[max(0, m.start() - 25):m.end() + 25].replace("\n", " ")))
     log = git("log", "--all", "--format=%an <%ae> %cn <%ce>%n%B").decode()
     for what, rule in RULES.items():
         for m in re.finditer(rule, log):

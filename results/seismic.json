@@ -104,11 +104,31 @@
    "km_from_G0": 9.843117440697801,
    "direction_seen_from_G0_deg": 218.45426810627237,
    "G0_in_units_of_the_ellipse": 2.441850540401883
+  },
+  {
+   "test": "1976-11-17",
+   "source": "ISC list of reference events (IASPEI)",
+   "lat": 40.696,
+   "lon": 89.627,
+   "km_from_patch": 16.407195310711103,
+   "direction_seen_from_patch_deg": 219.4965818543374,
+   "km_from_G0": 13.104117090664943,
+   "direction_seen_from_G0_deg": 218.02514644617867
+  },
+  {
+   "test": "1976-11-17",
+   "source": "British study (AWE)",
+   "lat": 40.643,
+   "lon": 89.509,
+   "km_from_patch": 27.647884340303268,
+   "direction_seen_from_patch_deg": 227.05487490262408,
+   "km_from_G0": 24.32517203992746,
+   "direction_seen_from_G0_deg": 227.2938716791441
   }
  ],
  "for_1976": {
   "nearest_km": 8.415127298191795,
-  "farthest_km": 16.407195310711103
+  "farthest_km": 27.647884340303268
  },
  "other_air_bursts": {
   "count": 5,

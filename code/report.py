@@ -101,6 +101,8 @@ def text():
 
 On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in the air over the Lop Nur range. In a Landsat 2 picture of 2 December 1976 a patch of gravel plain there, {L('summary.json')['blind_look']['diameter_km']} to {L('summary.json')['size']['diameter_km']:.0f} km across, is {K:.0f} % brighter than on 27 October. An earlier working package read this as the mark of the test. This repository is the audit of that claim. The rules of each test were on GitHub before its data were opened (`PREDICTIONS.md`).
 
+![The patch in red light before the test, after it, and the change](figures/fig1_patch.png)
+
 ## What we found
 
 - **The change is real.** It is in the original files in two versions ({t1['collection2']['as_they_are']['B5']['contrast_pct']:+.2f} and {t1['collection1']['as_they_are']['B5']['contrast_pct']:+.2f} %). On {pl['test2']['n']} other dates the same place changed by {pl['test2']['lowest']:+.1f} to {pl['test2']['highest']:+.1f} %.

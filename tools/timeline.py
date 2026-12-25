@@ -1,4 +1,5 @@
-"""Were the rules on GitHub before the data were opened? Compares commit times, GitHub's own record of the pushes, and the opening times.
+"""Were the rules on GitHub before the data were opened, and were they left as they were? Compares commit times, GitHub's own record of the pushes, and the opening times.
+Two of these lists are our own copies: the opening times were written down by the programs and by hand as the work went on, and the record of the pushes was fetched from GitHub.
 
     python tools/timeline.py            -> results/timeline.json, exit code 1 if any order is wrong
     python tools/timeline.py --github   asks GitHub again for the push times -> data/manifest/github_pushes.csv
@@ -27,6 +28,13 @@ def commit_time(h):
     return git("log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%dT%H:%M:%S", h)
 
 
+def only_grown():
+    """Every version of PREDICTIONS.md must hold all lines of the one before, and the one on the disk all lines of the last."""
+    numbers = [line.split("\t") for line in git("log", "--numstat", "--format=", "--", "PREDICTIONS.md").splitlines() if line.strip()]
+    now = [line.split("\t") for line in git("diff", "--numstat", "HEAD", "--", "PREDICTIONS.md").splitlines() if line.strip()]
+    return len(numbers), sum(int(q[1]) for q in numbers + now)
+
+
 def main():
     os.environ["TZ"] = "UTC"
     if "--github" in sys.argv:
@@ -50,11 +58,14 @@ def main():
         if not o < z:
             bad.append(f"{name}: result {z} before the data were opened {o}")
         out.append(dict(key=key, name=name, rules=short(a), on_github=short(p), opened=short(o), result=short(z), rule_commit=rule, result_commit=result))
-    json.dump(dict(date="24 December 2026", rows=out, problems=bad), open(ROOT / "results" / "timeline.json", "w"), indent=1)
+    versions, gone = only_grown()
+    if gone:
+        bad.append(f"PREDICTIONS.md: {gone} line(s) were changed or taken out")
+    json.dump(dict(date="24 December 2026", rows=out, versions_of_the_rules=versions, lines_changed_or_taken_out=gone, problems=bad), open(ROOT / "results" / "timeline.json", "w"), indent=1)
     print(f"{'test':38}{'rules':>10}{'on GitHub':>11}{'opened':>10}{'result':>10}")
     for r in out:
         print(f"{r['name']:38}{r['rules']:>10}{r['on_github']:>11}{r['opened']:>10}{r['result']:>10}")
-    print("\n".join(bad) if bad else "every rule was on GitHub before its data were opened")
+    print("\n".join(bad) if bad else f"every rule was on GitHub before its data were opened; PREDICTIONS.md has {versions} versions, and none took anything out")
     return 1 if bad else 0
 
 

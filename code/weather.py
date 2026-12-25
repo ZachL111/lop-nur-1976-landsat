@@ -22,6 +22,28 @@ def stations():
     return out
 
 
+def wind_between():
+    """The main measure on successive dates of Test 2 and the dates after the test, and the wind of the model between them (October 1972 to July 1973 and October 1976 to May 1977)."""
+    best = {}
+    for x in json.loads((mss.ROOT / "results/place.json").read_text())["scenes"]:
+        if x["usable"] and x.get("contrast_pct") is not None and (x["time"][:10] not in best or x["seen"] > best[x["time"][:10]]["seen"]):
+            best[x["time"][:10]] = x
+    best["1976-10-27"] = dict(contrast_pct=0.0)                          # the reference picture itself
+    pairs = []
+    for name in ("era5_1972.json", "era5_1976.json"):
+        h = json.loads(mss.weather(name).read_text())["hourly"]
+        t, v = np.array(h["time"], "datetime64[m]"), np.array([np.nan if q is None else q for q in h["wind_speed_10m"]], float)
+        days = [d for d in sorted(best) if t[0] <= np.datetime64(d + "T04:00") <= t[-1]]
+        for a, b in zip(days[:-1], days[1:]):
+            if (np.datetime64(b) - np.datetime64(a)).astype(int) > 1:                # the same place is seen again on the next day from the next path
+                k = (t >= np.datetime64(a + "T04:00")) & (t < np.datetime64(b + "T04:00"))
+                pairs.append(dict(first=a, second=b, change_pct=best[b]["contrast_pct"] - best[a]["contrast_pct"], hours_above_10=int((v[k] > 10).sum()), strongest_ms=float(np.nanmax(v[k]))))
+    test = next(p for p in pairs if p["first"] < "1976-11-17" <= p["second"])
+    other = [p for p in pairs if p is not test]
+    return dict(pairs=pairs, with_the_test_between=test, others=len(other), highest_rise_pct=max(p["change_pct"] for p in other), others_with_more_wind=sum(p["hours_above_10"] > test["hours_above_10"] for p in other),
+                most_hours=max(p["hours_above_10"] for p in other), strongest_ms=max(p["strongest_ms"] for p in other))
+
+
 def main():
     j = json.loads(mss.weather("era5_1976.json").read_text())
     h = {k: np.array([np.nan if v is None else v for v in x], float) for k, x in j["hourly"].items() if k != "time"}
@@ -69,6 +91,24 @@ def main():
         d = [r for r in csv.DictReader(open(mss.KEPT / "weather/rain_gauges.csv")) if r["STATION"] == number and "1976-10-27" <= r["DATE"] <= "1976-12-21"]
         x, y = tr.transform(float(d[0]["LONGITUDE"]), float(d[0]["LATITUDE"]))
         res["rain_gauges_27_october_to_21_december_1976"][name] = dict(km=float(np.hypot(x - c[0], y - c[1]) / 1000), days=len(d), days_with_a_value=sum(r["PRCP_tenths_mm"] != "" for r in d), water_mm=sum(float(r["PRCP_tenths_mm"] or 0) for r in d) / 10)
+    # added for the hostile reviews: what the stations around say about the wind of 27 October to 20 November, on which days the model has snow on the ground,
+    # and whether the wind between other pictures of the same place ever made it brighter
+    windy = {}
+    for number, rows in stations().items():
+        for r in rows:
+            if "1976-10-27" <= r["DATE"] <= "1976-11-20" and float(r["MXSPD"]) < 900 and 0.5144 * float(r["MXSPD"]) > 10:
+                windy.setdefault(r["DATE"], []).append(number)
+    res["stations_above_10_ms_27_october_to_20_november_1976"] = dict(days_at_one_or_more=len(windy), days_at_two_or_more=sum(len(v) > 1 for v in windy.values()), stations=len(res["stations"]),
+                                                                       km=[min(res["stations"][n]["km"] for v in windy.values() for n in v), max(res["stations"][n]["km"] for v in windy.values() for n in v)], by_day=dict(sorted(windy.items())))
+    lying = [d for d in sorted(snow) if float(snow[d]["snow_mm_water_at_40.75N_89.75E"]) > 0.05]
+    runs = []
+    for d in lying:
+        if runs and (np.datetime64(d) - np.datetime64(runs[-1][1])).astype(int) == 1:
+            runs[-1][1] = d
+        else:
+            runs.append([d, d])
+    res["model_snow_on_the_ground"] = dict(first_day=min(snow), last_day=max(snow), spells=runs, longest=max(runs, key=lambda q: (np.datetime64(q[1]) - np.datetime64(q[0])).astype(int)))
+    res["wind_between_other_pictures"] = wind_between()
     OUT.write_text(json.dumps(res, indent=1))
     for n, x in res["era5"].items():
         print(n, x)

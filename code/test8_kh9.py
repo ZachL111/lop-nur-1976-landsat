@@ -7,7 +7,9 @@
 Every frame is turned into a change map against Landsat (27 October 1976, west of the place -45 km against 28 October, the next path):
 film = smooth curve of third degree of the Landsat brightness + trend of second degree along and first degree across the film, fitted on the
 ground more than 14 km from the place (and from C) inside 80 km from west to east; the rest divided by the slope of the curve is the change in Landsat steps.
-Measure 8b (Addendum 3) compares the frame of 20 November directly with Landsat and leaves a trend of third degree free."""
+Measure 8b (Addendum 3) compares the frame of 20 November directly with Landsat and leaves a trend of third degree free.
+Added for a point of the hostile review: 8b works on points of 240 m, all other strengths on blocks of 0.96 km, where the noise of the film counts less. The maps of C and of the other
+places are kept in such blocks too (data/derived/kh9_blocks.npz), and 8b is given on them with trends of degree 0 to 4. This is not part of the rule."""
 import json
 import sys
 
@@ -24,7 +26,7 @@ BOX = (mss.C[0] - 200160.0, mss.C[1] - 60000.0, mss.C[0] + 110160.0, mss.C[1] + 
 STEPS = list(range(-120, -25, 5)) + list(range(30, 75, 5))                    # places along the film, km from C
 ROUGH = 1.5                                                                   # "as even": roughness of the ground at most 1.5 times that at C
 BLOCK = 12                                                                    # 2.9 km
-MAPS, TABLE = mss.KEPT / "kh9_change.npz", mss.KEPT / "kh9_places.json"
+MAPS, TABLE, SMALL = mss.KEPT / "kh9_change.npz", mss.KEPT / "kh9_places.json", mss.KEPT / "kh9_blocks.npz"
 
 
 def ground_pictures():
@@ -141,6 +143,24 @@ def strength3(d, p, q, X, Y):
     return float(np.linalg.lstsq(A, d[k], rcond=None)[0][0]), int(k.sum())
 
 
+def small(d, p, i, j):
+    """A change map and the pattern in blocks of 0.96 km around the point (i, j), 24 km each way."""
+    return [mss.average(np.pad(m, 100, constant_values=np.nan)[i + 1:i + 201, j + 1:j + 201], 4) for m in (d, p)]
+
+
+def on_blocks(d, p, degree):
+    """As strength3, on blocks and with a free trend of the given degree."""
+    x = (np.arange(50) - 24.5) * 0.96 / 22
+    x, y = np.meshgrid(x, -x)
+    k = (np.hypot(x, y) < 1) & np.isfinite(d) & np.isfinite(p)
+    if k.sum() < 40:
+        return float("nan")
+    m = np.median(d[k])
+    k &= np.abs(d - m) < 4 * 1.4826 * np.median(np.abs(d[k] - m))
+    A = np.stack([p[k]] + [x[k] ** i * y[k] ** j for i in range(degree + 1) for j in range(degree + 1 - i)], 1)
+    return float(np.linalg.lstsq(A, d[k], rcond=None)[0][0])
+
+
 def strength(d, p, r):
     k = (r < 22) & np.isfinite(d) & np.isfinite(p)
     if k.sum() < 600:
@@ -173,6 +193,8 @@ def main(what):
     home = {n: kh9.camera(n, pics[n]) for n in names}
     # at C
     c = one_place(mss.C, east, pics, home, P, X, Y)
+    ic, jc = (int(q) for q in np.unravel_index(np.argmin(c["r"]), c["r"].shape))
+    kept = {"0": np.stack(small(c["direct"], P, ic, jc))}
     pairs = []
     for i, a in enumerate(OLDER):
         for b in OLDER[i + 1:]:
@@ -230,6 +252,7 @@ def main(what):
             pq[yy[k] + rows_, xx[k] + cols] = P[yy[k], xx[k]]
             rec["direct_strength"], rec["direct_contrast_pct"] = strength3(o["direct"], pq, q, X, Y)[0], contrast(o["direct"], L, o["r"])
             rec["direct_strength_constant"] = strength(o["direct"], pq, o["r"])[0]
+            kept[str(d)] = np.stack(small(o["direct"], pq, ic + rows_, jc + cols))
             olds = [o["maps"][n] for n in OLDER if n in o["maps"]]
             if NOV not in o["maps"] or not olds:
                 rec["why_not"] = "no older frame"
@@ -243,6 +266,7 @@ def main(what):
                 continue
             rec.update(strength=sq, points=nq, contrast_pct=contrast(dq, L, o["r"]))
     np.savez_compressed(MAPS, nov=D.astype(np.float32), direct=c["direct"].astype(np.float32), before=before.astype(np.float32), pattern=P, landsat=east.astype(np.float32), box=np.array(BOX))
+    np.savez_compressed(SMALL, **{f"km_{k}": v.astype(np.float32) for k, v in kept.items()})
     TABLE.write_text(json.dumps(dict(pairs=pairs, places=places, scatter_steps=c["scatter"], inner_circle_seen=c["seen"][NOV][0], clear_share=c["seen"][NOV][1], roughness_at_C_pct=r0), indent=1))
     finish()
 
@@ -278,6 +302,12 @@ def finish():
     res3 = "there" if s3 >= 0.5 and s3 >= 3 * err3 else ("not there" if s3 < 0.25 and s3 + 2 * err3 < 0.5 else "unclear")
     second = dict(strength=s3, error=err3, points=n3, places=len(direct), highest_at_a_place=float(max(abs(p["direct_strength"]) for p in direct)), result=res3,
                   with_a_constant=dict(strength=s1, error=err1, contrast_pct=K1, contrast_error_pct=float(np.sqrt(np.nanmean([p["direct_contrast_pct"] ** 2 for p in direct])))))
+    # not part of the rule: 8b on blocks of 0.96 km, as all other strengths, with free trends of degree 0 to 4
+    b = np.load(SMALL)
+    second["on_blocks_of_1_km"] = {}
+    for degree in range(5):
+        others = [on_blocks(*b[k], degree) for k in b.files if k != "km_0" and k[3:] in {str(p["km"]) for p in direct}]
+        second["on_blocks_of_1_km"][str(degree)] = dict(strength=on_blocks(*b["km_0"], degree), error=float(np.sqrt(np.mean(np.square(others)))), places=len(others), highest_elsewhere=float(np.max(np.abs(others))))
     out = dict(measure_8b=second, result_for_verdict="FAIL" if res3 == "not there" else res, strength=s, points=npts, contrast_pct=K, error=err, spread_older_frames=spread_old, spread_places=spread_places, places_used=len(used), inner_circle_seen=seen, clear_share=share_clear, scatter_steps=t["scatter_steps"],
                pairs=pairs, places=places, roughness_at_C_pct=t["roughness_at_C_pct"], result=res, key_number=f"s = {s:+.2f} ± {err:.2f} (2 December = 1), contrast {K:+.1f} %, {100 * seen:.0f} % of the inner circle seen")
     (mss.ROOT / "results/test8_kh9.json").write_text(json.dumps(out, indent=1))

@@ -24,7 +24,7 @@ import requests
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "paper" / "references_checked.csv"
-AGENT = {"User-Agent": "Mozilla/5.0"}
+AGENT = {"User-Agent": "research-script/1.0"}
 # words that must stand in the page or document behind a link that is not a DOI
 WORDS = {"telegadas": ["HASL-328", "0600 GMT", "4 megatons"], "unscear": ["Annex C", "man-made sources", "17 November 1976"], "epa": ["EPA-520/5-77-002", "four million tons", "largest device yet tested"],
          "peking": ["New Hydrogen Bomb Test"], "zhang": ["Untold Story", "Nuclear Weapon Development"], "zimmerman": ["Study of the Nevada Test Site", "have not healed"], "memo": ["Chinese Nuclear Test", "little surface contact"], "thesis": ["Remote sensing", "Chinese nuclear test site"],
@@ -36,6 +36,9 @@ BY_HAND = {"landsat": "the page describes the pictures that we used and gives th
 # where the work, its abstract or its record can be read when the page of the publisher does not open for us
 INSTEAD = {"gupta": "https://scienceandglobalsecurity.org/archive/sgs05gupta.pdf", "guptarich": "https://api.openalex.org/works/doi:10.1080/01431169608948752", "era5": "https://api.crossref.org/works/10.1002/qj.3803"}
 NOTE = {}
+# only a part of the work was opened: what this program opens, and what was read by eye
+PART = {"zhang": ", but only the main page of the book. The passages that we use were read by eye in the extracts of the public search on the same page, on 24 and 25 December 2026. The whole pages are not open to us",
+        "thesis": ", but only the record of the library. The beginning of the text, up to page 60, was read by eye on 24 December 2026. The rest needs a login"}
 # long documents: the pages (counted from 1) in which the words are looked for; otherwise the first twelve
 PAGES = {"hu2008": [1, 3], "afrl2015": [1, 101], "telegadas": [1, 5, 58], "unscear": [1, 2, 54], "epa": [1, 2, 15], "zimmerman": [3, 9], "memo": [3]}
 # scans without a text layer: number of pages, and what was read by eye
@@ -158,6 +161,8 @@ def check(key, text, url):
     if key in BY_HAND and "the title is there" not in row["page_opened"]:
         row["page_opened"] = f"yes, in a browser: {BY_HAND[key]}"
     row["page_opened"] = row["page_opened"] or "no"
+    if key in PART and row["page_opened"] != "no":
+        row["page_opened"] += PART[key]
     if key in INSTEAD and row["page_opened"] == "no":
         q = get(INSTEAD[key], tries=2)
         seen = 0 if isinstance(q, Exception) or q.status_code != 200 else title_in(q, row["registry_title"])

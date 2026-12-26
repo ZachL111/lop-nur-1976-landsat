@@ -1,6 +1,6 @@
 # Report of the blind look (Test 6)
 
-Written by a fresh session of Claude Opus 5.6 that got 68 pictures under random names and the task in [blind_look_task.md](blind_look_task.md). Local file paths are left out, everything else is as delivered. The key to the names is in [blind_key.json](blind_key.json); its checksum was on GitHub before the session began.
+Written by a fresh session of Claude Opus 5.6 that got 68 pictures under random names and the task in [blind_look_task.md](blind_look_task.md). Local file paths are left out, and one quoted line of the author's private notes is left out and marked. Everything else is as delivered. The key to the names is in [blind_key.json](blind_key.json); its checksum was on GitHub before the session began.
 
 ---
 
@@ -29,4 +29,4 @@ This was not a fully blind test: a note loaded at the start named a place and a 
 - p22 may show a faint remnant of area 1 (+4 %); I left it out.
 
 **Did anything tell me the place or time?**
-Yes. The user's memory index was loaded into my context at the start, with the line "Lop Nur 1980 / Nimbus 7: private repo, all tests run, verdict supported (not confirmed)…". I did not open the note behind it. The landscape fits Lop Nur, so I assumed that place throughout. The areas came out of the numeric search, but the closer checks, picture lists and ranking were my judgement, and the hint may have coloured them. Areas 1 and 4 are what someone with that hint would look for. A clean test needs a session without that note. The pictures alone gave no dates. Their sun heights and cloud shadows point to about 40° north in mid-morning.
+Yes. The user's memory index was loaded into my context at the start, with the line [left out: one line of the author's private notes. It named Lop Nur, a satellite that is not used here and a year that is not 1976. It gave no place and no date of a change]. I did not open the note behind it. The landscape fits Lop Nur, so I assumed that place throughout. The areas came out of the numeric search, but the closer checks, picture lists and ranking were my judgement, and the hint may have coloured them. Areas 1 and 4 are what someone with that hint would look for. A clean test needs a session without that note. The pictures alone gave no dates. Their sun heights and cloud shadows point to about 40° north in mid-morning.

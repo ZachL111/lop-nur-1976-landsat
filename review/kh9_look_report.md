@@ -1,6 +1,6 @@
 # Report of the second blind look (13 KH-9 strips)
 
-The session's own words, with folder paths taken out. Our notes are at the end. The task is in `kh9_look_task.md`, the answer in `kh9_answer.json`, the judgement in `results/kh9_blind.json`.
+The session's own words. Folder paths, a title from the author's private notes and details of the author's computer are left out, and each such place is marked. Our notes are at the end. The task is in `kh9_look_task.md`, the answer in `kh9_answer.json`, the judgement in `results/kh9_blind.json`.
 
 ---
 
@@ -41,22 +41,22 @@ I found two places that may be a mark with a centre, and I am not certain of eit
 **Limits:** cloud hides about 85 % of q03, 50 % of q01 and 45 % of q08, so a mark there could be missed. The cloud shares are counts by eye, good to about ±10.
 
 **Hints about place, time or purpose**
-- Place and year: my first starting text contained a line from saved notes, not part of the task, titled "Lop Nur 1980 / Nimbus 7". It names a place, a year and a satellite, and I know Lop Nur as a nuclear test area.
-- Another year: after the restart that line was gone, but my working folder's path contains "work_1976". I opened neither the notes nor that folder.
+- Place and year: my first starting text contained a line from saved notes, not part of the task, titled [left out: the title of a private note of the author. It named Lop Nur, a year that is not 1976, and a satellite that is not used here]. It names a place, a year and a satellite, and I know Lop Nur as a nuclear test area.
+- Another year: after the restart that line was gone, but my working folder's path contains [left out: the name of a folder on the author's computer. It held the year 1976]. I opened neither the notes nor that folder.
 - Purpose: your description (rays, rings, a spot inside a round area) itself suggests blast or impact marks.
 - Effect on me: I did think of a "test-site hub" when I saw q13, so these hints may have coloured my view. Please have someone without them check that spot.
-- Late hint: a list of running programs, called up to check on my own search, showed other work on this computer, among it the name of the folder of the third blind look. My marks were already chosen. Afterwards I only lowered the certainties, from 60 and 40, for the doubts given above.
+- Late hint: a list of running programs, called up to check on my own search, showed [left out: other work on the author's computer], among it the name of the folder of the third blind look. My marks were already chosen. Afterwards I only lowered the certainties, from 60 and 40, for the doubts given above.
 - The picture files: nothing in their names, their hidden data or the pictures gave a place or date.
 
 **Memory**
-- The overload before the restart was probably my fault. I had started a search with six processes of about 3 GB or more each.
-- Since then I ran one process at a time, with one slip: near the end, two of my programs overlapped for a few seconds. The highest use I measured after the restart was 2.07 GB.
+- [left out: two points about the memory of the author's computer. They say nothing about the pictures]
 
 ---
 
 ## Our notes
 
 - The session was interrupted by the restart of the computer at 20:54 UTC and went on afterwards (`DECISIONS.md`, point 13). It had saved a first answer at 21:03 and changed it at 21:42 UTC, before anybody had read it or opened the key.
-- It was not fully blind: it knew the place, and after the restart a year. It did not know which strip is from which date. The only mark that counts is in a picture of 11 September 1976, so by the rule it cannot be the burst of 17 November 1976, and this part of Test 7 gives NO DATA. The hints did not help the claim.
-- The spot in q13 is at 40.7866 N, 89.7252 E. The target of the hydrogen bomb drop of 27 December 1968 is given as 40°47′12″ N, 89°43′34″ E (Wikipedia, "Operation 21-75", after Hui Zhang's book of 2025). That is 70 m away. So the session very probably found the range's target for drops from aircraft.
+- It was not fully blind: it knew the place, and after the restart a year. It did not know which strip is from which date. The only mark that counts is in a picture of 11 September 1976, so by the rule it cannot be the burst of 17 November 1976, and this part of Test 7 gives NO DATA. An earlier version of these notes said here that the hints did not help the claim. That was wrong and is taken back: the hints may have drawn the session to this spot, as it says itself, and this spot is the target that our Test 7 uses.
+- The spot in q13 is at 40.7866 N, 89.7252 E. The target of the hydrogen bomb drop of 27 December 1968 is given as 40°47′12″ N, 89°43′34″ E (Wikipedia, "Operation 21-75", after Hui Zhang's book of 2025). That is 70 m away. So the session very probably found the range's target for drops from aircraft. The session itself was 55 % sure of the mark and thought that it could be a camp.
+- The picture of 11 September 1976 was taken 15 days before the air test of 26 September 1976. If the target was freshly marked, that was probably done for this test and not for the one of 17 November.
 - The dark spot in q10, q11 and q07 is 22 km from C, is there on 11 September and on 20 November 1976, and is not from the test of 17 November.

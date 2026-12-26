@@ -1,6 +1,6 @@
 # Report of the third blind look (eight pairs of KH-9 pictures)
 
-The session's own words, with folder paths taken out. Our notes are at the end. The task is in `marks_look_task.md`, the answer in `marks_answer.json`, the judgement in `results/kh9_marks.json`.
+The session's own words. Folder paths, a title from the author's private notes and details of the author's computer are left out, and each such place is marked. Our notes are at the end. The task is in `marks_look_task.md`, the answer in `marks_answer.json`, the judgement in `results/kh9_marks.json`.
 
 ---
 
@@ -62,8 +62,8 @@ The centres in p1 and p6 should be good to about 1 point, and p7 to about 3.
 
 - Files: nothing in them states the place, the time or the purpose.
 - Your wording: rays, rings and round spots inside a round area of up to 30 km, on old satellite photographs of desert, made me think of explosion marks on a test range, possibly nuclear. The name Lop Nur came to mind. This is a guess from general knowledge that I did not check. It may have made me pay more attention to the ring target.
-- Other starting text: it held the index line of a note about "Two research repositories", which I did not open. It also held a line of the author about the computer's memory. Neither told me anything about the pictures.
-- Seen by accident: when I listed running programs to check my own job, I saw names of other projects on this computer. I opened none of them, and they said nothing about these pictures.
+- Other starting text: it held the index line of a note about [left out: the title of a private note of the author. It named no place and no year], which I did not open. It also held [left out: a line of the author about his computer]. Neither told me anything about the pictures.
+- Seen by accident: when I listed running programs to check my own job, I saw [left out: names of other projects on the author's computer]. I opened none of them, and they said nothing about these pictures.
 
 ---
 
@@ -73,3 +73,5 @@ The centres in p1 and p6 should be good to about 1 point, and p7 to about 3.
 - The answer was saved at 21:49 UTC. It was read, and the key opened, after the report was in.
 - The marked place is the target that the second blind look had found too: 40.787 N, 89.726 E, 3.4 km from C and less than 0.1 km from the published target of the drop of 27 December 1968. The two sessions did not know of each other.
 - p1_B and p6_A are the picture of 11 September 1976. So the mark is fresher before the test of 17 November 1976 than in July and September 1977. It is no new mark of 1977, and by the rule of Addendum 4 this part of Test 7 gives NO DATA.
+- The picture of 11 September 1976 was taken 15 days before the air test of 26 September 1976, and the one of 16 September 1977 one day before the test of 17 September 1977. So the target was probably marked for those tests, and the fresh marking says nothing about the test of 17 November 1976.
+- The two film sessions are the same AI model. That both marked the same spot shows that there is something on the ground. It does not show that two independent people would have found it.

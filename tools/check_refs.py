@@ -29,7 +29,7 @@ AGENT = {"User-Agent": "Mozilla/5.0"}
 WORDS = {"telegadas": ["HASL-328", "0600 GMT", "4 megatons"], "unscear": ["Annex C", "man-made sources", "17 November 1976"], "epa": ["EPA-520/5-77-002", "four million tons", "largest device yet tested"],
          "peking": ["New Hydrogen Bomb Test"], "zhang": ["Untold Story", "Nuclear Weapon Development"], "zimmerman": ["Study of the Nevada Test Site", "have not healed"], "memo": ["Chinese Nuclear Test", "little surface contact"], "thesis": ["Remote sensing", "Chinese nuclear test site"],
          "planetary": ["Landsat"], "google": ["Landsat"], "arco": ["ARCO-ERA5"], "gsod": ["Global Surface Summary of the Day"], "zhang2024": ["short march", "64.8 meters", "3.3 megatons"],
-         "pdb": ["President"], "cableaug": ["CIA-RDP78B03824A000700020004-4"], "cablesep": ["CIA-RDP78B03824A000800030029-5"]}
+         "pdb": ["President"], "wiki": ["Operation 21-75", "40°47′12″N", "236–240"], "hu2008": ["nuclear test field in Lop Nur region", "41°43", "88°44"], "china1967": ["罗布泊", "315米"], "gt": ["GT5", "95% confidence level"], "afrl2015": ["Digitization of Nuclear Explosion", "11 17 1976 6:00:12.700 40.6960 89.6270"], "cableaug": ["CIA-RDP78B03824A000700020004-4"], "cablesep": ["CIA-RDP78B03824A000800030029-5"]}
 # pages that refuse programs or are built by a script: opened by hand in a browser on 24 December 2026, and what was seen there
 BY_HAND = {"landsat": "the page describes the pictures that we used and gives this citation", "kh9": "the page describes the film, its details of 2 to 4 feet and the price of a scan",
            "planetary": "the page describes the copy of the pictures that we read", "openmeteo": "the record of the weather service that we used"}
@@ -37,7 +37,7 @@ BY_HAND = {"landsat": "the page describes the pictures that we used and gives th
 INSTEAD = {"gupta": "https://scienceandglobalsecurity.org/archive/sgs05gupta.pdf", "guptarich": "https://api.openalex.org/works/doi:10.1080/01431169608948752", "era5": "https://api.crossref.org/works/10.1002/qj.3803"}
 NOTE = {}
 # long documents: the pages (counted from 1) in which the words are looked for; otherwise the first twelve
-PAGES = {"telegadas": [1, 5, 58], "unscear": [1, 2, 54], "epa": [1, 2, 15], "zimmerman": [3, 9], "memo": [3]}
+PAGES = {"hu2008": [1, 3], "afrl2015": [1, 101], "telegadas": [1, 5, 58], "unscear": [1, 2, 54], "epa": [1, 2, 15], "zimmerman": [3, 9], "memo": [3]}
 # scans without a text layer: number of pages, and what was read by eye
 SCANS = {"inr": (4, "a scan without text; read by eye on 24 December 2026")}
 SMALL = set("a an the of on in at to for from and with by or its as is no de".split())

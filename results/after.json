@@ -387,7 +387,8 @@
     0.15637270736796358
    ],
    "radius_error_km": 0.17889508336684287,
-   "km_from_the_target": 0.3558694099011055
+   "km_from_the_target": 0.3558694099011055,
+   "effect_on_the_main_contrast_pct": 0.32733643514008126
   }
  },
  "centre": {
@@ -445,7 +446,7 @@
    {
     "first": "1972-10-04",
     "second": "1972-12-14",
-    "at_C_pct": NaN,
+    "at_C_pct": null,
     "highest": {
      "pct": 1.7576883875800264,
      "km_from_C": 17.077016830444336,
@@ -462,7 +463,7 @@
    {
     "first": "1972-12-14",
     "second": "1973-01-01",
-    "at_C_pct": NaN,
+    "at_C_pct": null,
     "highest": {
      "pct": 1.942891617187063,
      "km_from_C": 19.71944236755371,
@@ -496,7 +497,7 @@
    {
     "first": "1973-03-14",
     "second": "1973-06-12",
-    "at_C_pct": NaN,
+    "at_C_pct": null,
     "highest": {
      "pct": 2.3393194104916955,
      "km_from_C": 9.011863708496094,
@@ -738,6 +739,12 @@
     "chi2": 2.7935579070389256
    }
   }
+ },
+ "dark_ground": {
+  "december": 0.8899197578430176,
+  "control_dates": 13,
+  "control_mean": 0.886908063521752,
+  "control_scatter": 0.1350876137117921
  },
  "late_1978": {
   "dates": {

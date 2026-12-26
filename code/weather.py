@@ -107,7 +107,11 @@ def main():
             runs[-1][1] = d
         else:
             runs.append([d, d])
-    res["model_snow_on_the_ground"] = dict(first_day=min(snow), last_day=max(snow), spells=runs, longest=max(runs, key=lambda q: (np.datetime64(q[1]) - np.datetime64(q[0])).astype(int)))
+    longest = max(runs, key=lambda q: (np.datetime64(q[1]) - np.datetime64(q[0])).astype(int))
+    warm = [v for when, v in zip(h["time"], h["temperature_2m"]) if "1976-10-28" <= when[:10] <= "1976-12-21"]
+    res["model_snow_on_the_ground"] = dict(first_day=min(snow), last_day=max(snow), spells=runs, longest=longest, days_of_the_longest=int((np.datetime64(longest[1]) - np.datetime64(longest[0])).astype(int)) + 1,
+                                           water_mm={d: float(snow[d]["snow_mm_water_at_40.75N_89.75E"]) for d in ("1976-10-27", "1976-11-20", "1976-12-02", "1976-12-21", "1977-02-13", "1977-03-02", "1977-04-07")},
+                                           temperature_28_october_to_21_december_c=[min(warm), float(np.mean(warm)), max(warm)])
     res["wind_between_other_pictures"] = wind_between()
     OUT.write_text(json.dumps(res, indent=1))
     for n, x in res["era5"].items():

@@ -2,19 +2,31 @@
 
 **Verdict: SUPPORTED. The test of 17 November 1976 probably made the patch, but this is not confirmed.**
 
-On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in the air over the Lop Nur range. In a Landsat 2 picture of 2 December 1976 a patch of gravel plain there, 22 to 25 km across, is 9 % brighter than on 27 October. An earlier working package read this as the mark of the test. This repository is the audit of that claim. The rules of each test were on GitHub before its data were opened (`PREDICTIONS.md`).
+Our probability is about 95 %, by the stricter of two counts. Another count, made after the verdict, gives 83 to 97 %. With the least favourable numbers it is 18 %.
+
+On 17 November 1976 China made its largest nuclear test, about 4 megatons, in the air over its range near Lop Nur. In a Landsat 2 picture of 2 December 1976 a round patch of gravel plain there, 22 to 25 km across, is 9 % brighter than on 27 October. An earlier session of the AI system Claude took this for the mark of the test. This repository is the check of that claim, with eight tests.
+
+The verdict hangs on one line of a book that we could read only in search extracts. Without the book it is UNDETERMINED (64 %).
 
 ![The patch in red light before the test, after it, and the change](figures/fig1_patch.png)
 
 ## What we found
 
 - **The change is real.** It is in the original files in two versions (+9.27 and +9.26 %). On 27 other dates the same place changed by -4.6 to +3.3 %.
-- **It is not snow.** The colours fit bright silt, not snow, on both December dates.
-- **It was probably there three days after the test.** A declassified KH-9 film picture of 20 November 1976 shows it with 0.53 of its strength of 2 December, with an error of 0.15. The highest value at 28 other places is 0.33. The film was taken with the sun 29 degrees high, nearly as high as in October (31) and much higher than in December (20 to 22), so this is not an old change that only shows at low sun. The ground changed between 27 October and 20 November. Landsat cannot say more, because its pictures of 14 and 15 November are clouded.
-- **Someone who did not know put it first.** A blind look at 68 pictures from 44 days put this patch first of 8, 1.1 km from the centre in the package, and named only pictures from after the test.
-- **But nature does this too.** In the deserts around, 2.9 % of all places became brighter by at least two thirds as much from one picture to the next at low sun. A window of the size that was searched holds at least one such place in 25 % of all cases, and in 13 % one that changed as much as the patch. And there was a chance for it: between 27 October and 20 November the weather model ERA5 has one windy day, 12 November, with 7 hours above 10 m/s and gusts of 18 m/s. That was five days before the test.
-- **The burst point.** Hui Zhang's book of 2025 gives the target circle of the range for air drops, called G0, as the place of this test. It lies 3.3 km from the centre of the patch, inside it. This is the point the bomb was aimed at, not a measured burst point. We opened the book, and only in the extracts of a book search, after a first verdict that did not allow a publication. The rule for such records had been on GitHub before (`DECISIONS.md`, point 17). Two blind looks, which did not know of each other, found the target itself in the film picture of 11 September 1976: a ring of bright dots with a cross inside, where tracks meet, less than 100 m from the point in the book. So it was freshly marked two months before the test. The small public versions of the film show no burst mark that counts by our rules.
-- **The seismic positions do not settle the place.** They do not agree with each other. The bulletin of 1995 puts the test 8 km west of the patch, and Gupta's study of 1995 puts it 16 km south-west, with a small error area that does not hold the patch. The bulletin computed anew puts it 16 km north-east, with an error area of 63 by 20 km that holds both the patch and the target. The positions of the five other air tests in Gupta's study miss the target by 6 to 31 km, each by more than its error area allows.
+- **Its colours fit bright silt, not snow.** But a weather model has a thin snow cover on the plain from 8 November to 16 February, so a small doubt remains.
+- **It was probably there three days after the test.** An American spy satellite photographed half of the place on 20 November 1976. By our rules this test is UNCLEAR. A second measure, which may count only against the claim, gives 0.85 ± 0.29 of the strength of 2 December (0.53 ± 0.15 before a reviewer found that it had not been measured like the other dates). The sun stood 29 degrees high, nearly as high as in October (31), so the patch is not an old mark that shows only at low sun. The ground probably changed between 27 October and 20 November.
+- **A blind look put it first, but it was not fully blind.** A fresh session of the same AI model got 68 pictures from 44 days without dates. It put this patch first of 8, and named only dates after the test. It had seen the name of the place by accident. By our rule the result is UNCLEAR.
+- **Nature does this too.** In the deserts around, 2.9 % of all places became brighter by at least two thirds as much from one picture to the next at low sun. A window of the size that was searched holds such a place in 25 % of all cases, and one that changed as much as the patch in 13 %. On the same plain, 17 km away, the ground brightened by 8.1 % in the spring of 1977, without a test. And there was a chance for it: in the weather model a windy day falls on 12 November, five days before the test. But stronger wind left no such patch at other times.
+- **The place fits, and this decides the verdict.** Hui Zhang's book of 2025 gives the range's target for air drops as the place of this test. The target lies inside the patch, about 3 km from its centre. This was hardly a risk for the claim: we knew already that the target lies inside the patch. What we did not know was whether this bomb was aimed there. The target is not a measured burst point. We opened the book after a first verdict of UNDETERMINED ([DECISIONS.md](DECISIONS.md), point 17).
+- **Earthquake stations do not settle the place.** Gupta's study of 1995 puts the test 16 km south-west of the patch, with a small error area that holds neither the patch nor the target. The International Seismological Centre lists this position as a reference, good to 5 km. If that is right, the bomb did not burst at the target. But the other solutions disagree with it: 8 km west (bulletin of 1995), 28 km south-west (a British study) and 16 km north-east (the bulletin computed anew). The 90 % error area of the last one, about 126 by 40 km, holds both the patch and the target. In Gupta's study five other air tests miss the target by 6 to 31 km, each by more than its error area allows.
+
+## What else speaks against it
+
+- The first session had predicted a mark of another test at another place, and nothing was there. Nobody had predicted this patch.
+- The large air test of June 1973 left no such patch in Landsat pictures.
+- Film of 6 November 1976, before the test, could have refuted the claim, but it ends 18 to 30 km west of the centre of the patch.
+- Four pictures of late 1978 were to show whether the patch was gone by then. They do not agree (0.35, 0.14, 0.77, 0.48 of the strength of 2 December 1976).
+- We do not know what made the ground brighter. Dust would be our guess, but drying ground has nearly the same colours.
 
 ## Scorecard
 
@@ -31,39 +43,49 @@ On 17 November 1976 China set off its largest nuclear test, about 4 megatons, in
 
 ## Probability that the test made the patch
 
-| | |
-|---|---|
-| Central, by the rule | 98.2 % |
-| Stricter, with every hit of nature counted (Addendum 1) | 94.6 % |
-| Least favourable numbers everywhere | 18 % |
+| | Stricter count | By the rule |
+|---|---|---|
+| **Our numbers** | **94.6 %** | **98.2 %** |
+| Without the book | 63.8 % | 84.2 % |
+| The place counts less (P at its less favourable end) | 74.6 % | 89.9 % |
+| Such a test rarely leaves a mark (m at its less favourable end) | 87.6 % | 95.5 % |
+| All numbers at their least favourable end | 17.7 % | |
+| Least favourable, and without the book | 6.4 % | |
 
-The verdict needs 90 % in the first two lines. The number that moves the result most is how much the place speaks for the test: at its less favourable end the central value is 89.9 %. Two of the numbers behind this, the chance that such a test leaves a mark and the weight of the place, are judgements and not measurements.
+The verdict needs 90 % in both counts. We lead with the stricter one, because the rule behind the other is too kind to the claim: it counts only natural patches that last, and 131 of the 304 natural cases have no later picture to see that.
 
-The film of 20 November was read more closely after its test had been judged (sun height, edge of the film). If this counted as a pass of Tests 3 and 8, the first two lines would be 99.6 % and 98.7 %. We give this only for information, because it was not in the rules.
+The verdict is not firm. One factor of two against the claim is enough to lose it. A count of natural patches near a given point, made after the verdict, gives 83 to 97 %. Two of the numbers, m and P, are judgements and not measurements.
 
-## Publication
+## Rules first, data second
 
-The rule for publishing (`PREDICTIONS.md`, section 5) also asks for a hostile review without an open fatal point and for a check that nobody has published the same finding before. See `REVIEW.md`.
+The rules of each test were on GitHub before its data were opened. The repository was private at the time. The times of the rules are GitHub's own, those of the data are our own list ([data/manifest/opened.csv](data/manifest/opened.csv)). `tools/timeline.py` compares them, and it checks that no line of [PREDICTIONS.md](PREDICTIONS.md) was ever changed or taken out.
+
+## Reviews
+
+Two more sessions were given the finished repository and told to find what is wrong with it. They found no fatal error, but 22 serious and 27 smaller points. Each is fixed or answered in [REVIEW.md](REVIEW.md). They are the same AI model as the author of the programs. No outside expert has checked this work. We found no earlier report of the patch, but there is one source that we could not read (number 2 below).
 
 ## What could settle it
 
-1. **The full scan of the KH-9 frame D3C1212-400951F009** (20 November 1976). We only had the small public version, where one point is about 12 by 13 m on the ground near the patch. The film itself shows details of about one metre. Streaks, burnt ground or things blown over would point to the burst. The US Geological Survey sells such scans on order through EarthExplorer, for about 30 dollars a frame. The centre of the patch lies about 200 m outside this frame. The next frames of the same pass are not in the catalogue. The National Archives of the United States hold the original film.
-2. **The full text of two sources.** Hui Zhang, "The Untold Story of China's Nuclear Weapon Development and Testing" (MIT Press, 2025), which we read only in extracts, and chapter 6 of the thesis of Vipin Gupta (Imperial College, 1995, https://spiral.imperial.ac.uk/handle/10044/1/61536), which we could not open. Its table 6.4 lists the Landsat pictures before and after this test, so he may have seen the patch before us.
-3. **A sharper measure of how often nature does it,** fixed in advance and tried on new pictures.
+1. **The full scan of the KH-9 frame D3C1212-400951F009** (20 November 1976). We had only the small public version, where one point is about 12 by 13 m on the ground near the patch. The film itself shows details of about one metre. Streaks, burnt ground or things blown over would point to the burst. The US Geological Survey sells such scans through EarthExplorer for about 30 dollars a frame. The centre of the patch lies about 200 m outside this frame, and the next frames of the same pass are not in the catalogue. The National Archives of the United States hold the original film.
+2. **The full text of two sources.** Hui Zhang, "The Untold Story of China's Nuclear Weapon Development and Testing" (MIT Press, 2025), and chapter 6 of the thesis of Vipin Gupta (Imperial College, 1995, https://spiral.imperial.ac.uk/handle/10044/1/61536). The table of contents of the thesis lists the Landsat pictures before and after this test, so he may have seen the patch before us.
+3. **Records of earthquake stations.** Those of ten stations in Central Asia have been digitised for this test. They could place it better.
+4. **A sharper measure of how often nature does it,** fixed in advance and tried on new pictures.
 
 ## Files
 
-- `paper/paper.pdf`: the paper. `paper/paper.typ` is its source.
-- `PREDICTIONS.md`: rules and four addenda, never changed afterwards. The Git history shows when each was pushed.
-- `DECISIONS.md`: choices made on the way, with reasons. `REVIEW.md`: what is wrong or weak in the package and in our own work.
+- [paper/paper.pdf](paper/paper.pdf): the paper. `paper/paper.typ` is its source.
+- [PREDICTIONS.md](PREDICTIONS.md): the rules and four addenda.
+- [DECISIONS.md](DECISIONS.md): choices made on the way, with reasons. [REVIEW.md](REVIEW.md): what was wrong or weak in the first work and in our own.
 - `code/`: every program says at its top what it does and how to start it. `results/`: all results. `figures/`: the pictures.
 - `review/`: tasks, answers and keys of the three blind looks. The checksum of each key was pushed before the answer was read.
-- `data/`: small exact cut-outs of the originals, and in `data/manifest/` the address, time, size and checksum of every file we fetched. The originals themselves (8.5 GB, all free and without login) are not in the repository. `data/README.md` says where everything comes from and under what terms.
+- `data/`: small cut-outs and prepared maps, and in `data/manifest/` the address, time, size and checksum of every file we fetched. The originals (8.5 GB, all free and without login) are not in the repository. [data/README.md](data/README.md) says where everything comes from and under what terms.
 
 ## To repeat it
 
-`./rebuild.sh` works out the results again from the cut-outs, compares them with the ones in `results/`, draws the figures, writes this page and the paper, and checks every number in the paper. It needs Python 3.12 or newer and, the first time, the internet for seven packages. A few results need the full originals. They are taken as they are kept, and the script names them. To make those as well, fetch the originals with `code/fetch.py`, `code/lookalikes.py` and `code/kh9.py`. Each program says at its top how to start it.
+`./rebuild.sh` works out the results again, compares them with the ones in `results/`, draws the figures, writes this page and the paper, and checks every number in the paper. It needs Python 3.12 or newer and, the first time, the internet for seven packages. It takes about two minutes.
+
+For Tests 1 and 4 it starts from exact cut-outs of the original pictures. For Tests 2, 3, 5 and 8 it starts from prepared maps and lists, so it cannot find an error in the steps before that. To check those as well, fetch the originals with `code/fetch.py`, `code/lookalikes.py` (about 6 GB) and `code/kh9.py`. Each program says at its top how to start it.
 
 ## Who did this
 
-Zachary J. Lewis, with Claude, an AI model that wrote the programs, ran the tests and wrote the texts. The three blind looks were done by separate sessions of the same model. No other person has checked this work.
+Zachary J. Lewis, with Claude, an AI model that wrote the programs, ran the tests and wrote the texts. The code is under the MIT licence, the text under CC BY 4.0. The data belong to their archives.

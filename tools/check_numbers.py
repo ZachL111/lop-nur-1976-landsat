@@ -45,7 +45,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 V = re.compile(r'#v\(\s*"([^"]*)"\s*,\s*"([^"]*)"((?:\s*,\s*[a-z]+:\s*[-\d.]+)*)\s*\)')
 F = re.compile(r'#f\(\s*"([^"]*)"\s*,\s*"([^"]*)"\s*\)')
-R = re.compile(r'([+\-\u2212]?\d[\d,.:]*\d|\d)(?:\s?(?:%|K|km|km²))?<!--v (\S+?)((?: [a-z]+=[-\d.]+)*)-->')
+R = re.compile(r'([+\-\u2212]?\d[\d,.:]*\d|\d)(?:\s?(?:%|K|km|km²))?<!--v ([^>\n]+?)((?: [a-z]+=[-\d.]+)*)-->')
 # names that contain digits but are not numbers. Dates and test numbers are in the third table
 NAMES = [r"Landsat[ ~]\d(?: to \d)?", r"KH-\d", r"ERA5", r"GZ-\d", r"G0", r"\b(?:19|20)\d\ds?\b", r"Tests? \d\b(?:,? (?:and |to )?\d\b(?!\.\d))*", r"[Bb]ands? \d(?: to \d)?", r"Collection \d",
          r"CC BY \d\.\d", r"D3C\d+-\w+", r"information, \d{4}", r"Opus \d(?:\.\d)?", r"Python \d\.\d+(?:\.\d+)?", r"exit code is \d", r"Addendum \d"]
@@ -260,7 +260,10 @@ def main():
             wrong.append(f"paper: {kind}_numbers.csv has no row for {shown} from {source} {rounding(opt, ':')} in: ...{a}{shown}{b}...")
     e, free, spoken = check_words("paper", flat(body), word_rows, used_w)
     wrong, loose = wrong + e + check_names("paper", flat(body), name_rows, used_n) + check_the_rest(), loose + free
-    for t, path, opt in R.findall(review.read_text()) if review.exists() else []:      # our own present results in REVIEW.md
+    marked = review.read_text() if review.exists() else ""
+    if len(R.findall(marked)) != marked.count("<!--"):
+        wrong.append("REVIEW: a mark is not written as it should be")
+    for t, path, opt in R.findall(marked):                                              # our own present results in REVIEW.md
         computed.append(("REVIEW", t))
         e = compare(t, path, **options(opt, "="))
         if e:

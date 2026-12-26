@@ -7,6 +7,7 @@
   plain        how much other places of the same plain changed between two successive clear pictures, by the main measure with a free centre
   centre       where the middle of the patch is and how large it is, with an error, against three different "before" pictures
   colours      a brightening by the same share in all bands (ground that dries) beside silt and snow, with the numbers of Test 4
+  dark_ground  did dark ground gain more than bright ground, as dust would make it, and not ground that dries? The same on the control dates
   late_1978    all four dates of Test 3c, how much of the ground they show, and the same ground on the other dates"""
 import datetime as dt
 import json
@@ -82,6 +83,7 @@ def small_disc(use, ref, maps, control):
     x, y = mss.axes(ref.shape)
     fit = disc_fit(100 * (maps[n] - base) / np.nanmean(ref[g < 5]), (x - G0[0]) / 1000, (y - G0[1]) / 1000, reach=6.0, radii=(1.2, 1.6, 2.0, 2.4, 2.8, 3.4), shifts=np.arange(-2.4, 2.5, 0.8), edge=0.12, block=1.0)
     fit["km_from_the_target"] = float(np.hypot(*fit["centre_km"]))
+    fit["effect_on_the_main_contrast_pct"] = fit["height_pct"] * (fit["radius_km"] / mss.INNER) ** 2       # its share of the inner circle, times its height
     return dict(test_before="1976-09-26", days_after_that_test=(dt.date(1976, 10, 10) - dt.date(1976, 9, 26)).days, dates=rows, disc_of_10_october=fit)
 
 
@@ -161,12 +163,13 @@ def plain(use, ref, r, maps):
         c[rc > 20] = np.nan
         if not np.isfinite(c).any():
             continue
-        row = dict(first=a, second=b, at_C_pct=float(c.flat[np.argmin(rc)]))
+        here = float(c.flat[np.argmin(rc)])
+        row = dict(first=a, second=b, at_C_pct=here if np.isfinite(here) else None)
         for word, i in (("highest", np.nanargmax(c)), ("lowest", np.nanargmin(c))):
             row[word] = dict(pct=float(c.flat[i]), km_from_C=float(rc.flat[i]), east_km=float((X.flat[i] - mss.C[0]) / 1000), north_km=float((Y.flat[i] - mss.C[1]) / 1000))
         rows.append(row)
     # the pairs in which the patch itself comes or goes are left out: there the main measure at C changes by the 6.2 % of the rules or more
-    other = [q for q in rows if not abs(q["at_C_pct"]) >= 6.2]
+    other = [q for q in rows if abs(q["at_C_pct"] or 0) < 6.2]
     top, low = max(other, key=lambda q: q["highest"]["pct"]), min(other, key=lambda q: q["lowest"]["pct"])
     return dict(pairs=rows, natural_pairs=len(other), at_the_limit=sum(max(q["highest"]["pct"], -q["lowest"]["pct"]) >= 6.2 for q in other),
                 highest=dict(first=top["first"], second=top["second"], **top["highest"]), lowest=dict(first=low["first"], second=low["second"], **low["lowest"]))
@@ -184,6 +187,27 @@ def colours():
         d = np.array(x["change"])
         out[day] = {k: dict(share=f[0], chi2=f[1]) for k, f in (("the same share in all bands", t4.fit(d, ground, inv)), ("silt", t4.fit(d, silt - ground, inv)))}
     return out
+
+
+def dark_ground(use, ref, r):
+    """How the later brightness follows the earlier one, block by block (0.48 km): the slope within 10 km of C over the slope on equally bright ground more than 22 km away.
+    A share of dust over everything pulls all ground towards one brightness and gives less than 1, drying gives more than 1."""
+    X, rb = mss.average(ref, 4), mss.average(r.astype(np.float32), 4)
+
+    def slope(k, Y):
+        x, y = X[k] - X[k].mean(), Y[k] - Y[k].mean()
+        return (x @ y) / (x @ x)
+    out = {}
+    for n, x in use.items():
+        if n == place.REF or not x["usable"] or not (x["seen"] or 0) > 0.6 or x["clear_within_12km"] <= 0.5 or not (x["group"] == "control" or n == place.DEC2):
+            continue
+        Y = mss.average(place.load(n), 4)
+        ok = np.isfinite(X) & np.isfinite(Y)
+        i = ok & (rb < mss.INNER)
+        lo, hi = np.percentile(X[i], [1, 99])
+        out[x["time"][:10]] = float(slope(i, Y) / slope(ok & (rb > mss.FAR) & (X > lo) & (X < hi), Y))
+    c = [v for d, v in out.items() if d != "1976-12-02"]
+    return dict(december=out["1976-12-02"], control_dates=len(c), control_mean=float(np.mean(c)), control_scatter=float(np.std(c, ddof=1)))
 
 
 def late_1978(use, ref, r):
@@ -287,6 +311,7 @@ def main():
     out["centre"] = centre(use, ref, r, maps, control)
     out["plain"] = plain(use, ref, r, maps)
     out["colours"] = colours()
+    out["dark_ground"] = dark_ground(use, ref, r)
     out["late_1978"] = late_1978(use, ref, r)
     (R / "after.json").write_text(json.dumps(out, indent=1))
     for x in out["small_disc"]["dates"]:
@@ -295,9 +320,10 @@ def main():
     for k, x in out["centre"].items():
         print(k, x)
     for x in out["plain"]["pairs"]:
-        print("plain", x["first"], x["second"], f"C {x['at_C_pct']:+.1f}", *(f"{w} {x[w]['pct']:+.1f} at {x[w]['km_from_C']:.1f} km ({x[w]['east_km']:+.0f}, {x[w]['north_km']:+.0f})" for w in ("highest", "lowest")))
+        print("plain", x["first"], x["second"], "C not seen" if x["at_C_pct"] is None else f"C {x['at_C_pct']:+.1f}", *(f"{w} {x[w]['pct']:+.1f} at {x[w]['km_from_C']:.1f} km ({x[w]['east_km']:+.0f}, {x[w]['north_km']:+.0f})" for w in ("highest", "lowest")))
     print({k: v for k, v in out["plain"].items() if k != "pairs"})
     print(json.dumps(out["colours"], indent=0))
+    print("dark ground", out["dark_ground"])
     print(json.dumps(out["late_1978"]["dates"], indent=0))
     for d, x in out["late_1978"]["on_the_ground_of_22_november_1978"].items():
         print("north", d, f"sun {x['sun']:.1f} s {x['strength']:+.2f} blocks {x['blocks']}")

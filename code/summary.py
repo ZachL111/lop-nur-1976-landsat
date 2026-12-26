@@ -109,7 +109,7 @@ def main():
             without[k] = float(verdict.share(v))
     without["verdict"] = verdict.scale({**res, "test7": "NO DATA"}, without["central"], without["least"], without["strict"])
     out["without_the_book"] = without
-    out["if_tests_3_and_8_had_passed"] = three({**res, "test3": "PASS", "test8": "PASS"})
+    out["if_test_8_had_passed"] = three({**res, "test8": "PASS"})        # Addendum 3 allows to say this for information
     out["strict_one_number_changed"] = {"m": verdict.share(verdict.odds(res, verdict.M[1], verdict.P[0], w[2])), "P": verdict.share(verdict.odds(res, verdict.M[0], verdict.P[1], w[2])), "tests": verdict.share(verdict.odds(res, verdict.M[0], verdict.P[0], w[2], True))}
     out["odds"] = dict(central=verdict.odds(res, verdict.M[0], verdict.P[0], w[0]), strict=verdict.odds(res, verdict.M[0], verdict.P[0], w[2]))
     out["even_ground"]["probability_with_the_smaller_factor"] = {k: verdict.share(v * out["even_ground"]["factor"]["12"] / out["factor_in_the_rules"]) for k, v in out["odds"].items()}
@@ -177,9 +177,26 @@ def main():
             best[d] = x
     v = {k: [x["strength"] for x in best.values() if (x["sun"] < 30) == q] for k, q in (("low", True), ("high", False))}
     out["control_strength"] = {k: dict(dates=len(q), mean=float(np.mean(q)), lowest=min(q), highest=max(q)) for k, q in v.items()}
+    q = [x["contrast_pct"] for x in best.values() if x["sun"] < 30]
+    out["control_strength"]["low"]["contrast_pct"] = dict(lowest=min(q), mean=float(np.mean(q)), highest=max(q))
     # the other areas that the blind look named
     answer = {a["rank"]: a for a in json.loads((mss.ROOT / "review/blind_answer.json").read_text())["areas"]}
     out["blind_look"]["other_areas"] = {str(a["rank"]): dict(km_from_C=a["km_from_C"], diameter_km=a["diameter_km"], change_pct=answer[a["rank"]]["strength_percent"], sign=answer[a["rank"]]["sign"], kind=answer[a["rank"]]["kind"], dates=a["dates"]) for a in t6["areas"] if a["rank"] > 1}
+    # the checks after the reviews, in the form in which the text gives them
+    after, blocks = load("after"), s8["on_blocks_of_1_km"]
+    c = list(after["centre"].values())
+    ends = lambda v: [min(v), max(v)]
+    out["centre"] = dict(km_from_the_target=ends([q["km_from_the_target"] for q in c]), km_from_C=ends([q["km_from_C"] for q in c]), error_km=ends([e for q in c for e in q["centre_error_km"]]), radius_km=ends([q["radius_km"] for q in c]), explains=ends([q["explains"] for q in c]))
+    steps = {}
+    for x in after["small_disc"]["dates"]:
+        steps.setdefault(x["date"], []).append(x["step_pct"])
+    out["small_disc"] = dict(steps_pct={k: ends(v) for k, v in steps.items()}, other_places=ends([x["places"] for x in after["small_disc"]["dates"] if x["date"] == "1976-10-10"]), as_high_on_10_october=sum(x["higher"] for x in after["small_disc"]["dates"] if x["date"] == "1976-10-10"))
+    out["film"].update(on_blocks=dict(strength=blocks["3"]["strength"], error=blocks["3"]["error"], in_errors=blocks["3"]["strength"] / blocks["3"]["error"]), on_blocks_range=ends([q["strength"] for q in blocks.values()]))
+    held = {k: q for k, q in after["late_1978"]["dates"].items()}
+    out["late_1978_of_test_3c"] = {k: dict(strength=q["strength"], error=q["error"], in_the_picture=q["ground_in_the_picture"], clear=q["clear_share"]) for k, q in held.items()}
+    on = after["late_1978"]["on_the_ground_of_22_november_1978"]
+    out["on_the_ground_of_22_november_1978"] = dict(late_1978=ends([q["strength"] for k, q in on.items() if k[:4] == "1978"]), january_1973=ends([q["strength"] for k, q in on.items() if k[:7] == "1973-01"]),
+                                                   before_the_test_at_higher_sun=ends([q["strength"] for k, q in on.items() if k < "1976-11-17" and q["sun"] > 30]))
     (R / "summary.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

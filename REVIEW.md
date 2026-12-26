@@ -124,3 +124,9 @@ The other areas of the first blind look, with their distance from C: 2, a light 
 ## D. Has anybody shown this before?
 
 A separate session searched for records of the burst point and for anybody who has shown a mark of this test in satellite pictures: 132 web searches with 88 different phrases, 27 of them in Chinese, and searches in the copies of the CIA reading room at the Internet Archive. The second hostile review made about 25 searches of its own. Neither found an earlier report of this patch or of any ground mark of this test. One source stays open: chapter 6 of Gupta's thesis (point B13). The paper therefore says "we found no earlier report" and names the thesis in the abstract.
+
+**Repeated on 25 December 2026,** as section 5 of `PREDICTIONS.md` asks before anything is published: 13 web searches (four of them with Chinese phrases); code, repositories and issues on GitHub; Zenodo, arXiv, Crossref and OpenAlex; the about 2,600 files of SkyDex (github.com/macrogrants/skydex) and two smaller collections of findings that AI systems made in public data. No earlier report of this patch or of any other ground mark of this test turned up. A search can miss things, and posts on social networks were not searched. Three things came up beside it:
+
+- Since 22 December 2026 several pages show a flash in a picture of Apollo 8 and take it for the Chinese test of 27 December 1968 (for example github.com/vbklgd/apollo8-chinese-nuclear-test and rh.deese.org/posts/apollo-8-flash). That is another test. The two pages that we opened mention neither Landsat nor the test of 1976.
+- Hu and others published a second paper on the place 130 km north-west of our patch, in Chinese (Engineering Sciences 10 (9), 31 to 38, 2008). We searched its text. It does not name the test of 1976.
+- Wikipedia's list of Chinese tests gives a position for the test of 17 November 1976. It is the seismic one of Gupta (1995) and no new source.

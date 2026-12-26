@@ -1,0 +1,11 @@
+test,question,rules_on_github_utc,data_opened_utc,result_committed_utc,commit_of_the_rules,commit_of_the_result
+1,The change in the original files,19:29:47,19:30:43,19:33:46,14bbd72,a8484b2
+2 and 3,All other dates,19:29:47,19:31:44,19:41:00,14bbd72,8137789
+4,Snow or silt,19:29:47,19:42:09,19:44:48,14bbd72,65c73b0
+5,Natural changes,19:46:20,19:46:29,19:58:44,e0bb6b9,642998a
+6,A look without dates,19:29:47,19:47:42,20:11:34,14bbd72,ba5d665
+7,Burst mark in the film of 20 November 1976,20:04:10,20:04:29,21:44:18,1248f64,a68ffdd
+7,Burst mark in films of 1976 and 1977,20:50:03,20:50:53,21:51:18,c8bfdb0,623acaf
+7,Written records: the book,19:29:47,21:54:03,21:58:42,14bbd72,fb7522c
+8,The film of 20 November 1976,20:04:10,20:04:29,20:44:38,1248f64,67fcafd
+8,"The same, second measure",20:30:07,20:30:10,20:44:38,25ef280,67fcafd

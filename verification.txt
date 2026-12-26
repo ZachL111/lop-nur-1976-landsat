@@ -1,0 +1,151 @@
+Section 2: images and rules
+  [PASS] The archives hold 106 images of Landsat 1 to 3 that touch the patch  [106]
+  [PASS] they are from October 1972 to December 1978
+  [PASS] Of these 68, from 44 days, can be matched to that of 27 October 1976.  [68, 44]
+  [PASS] 705 further images of the deserts from 85.5 to 99.5 E and 38.5 to 44 N.  [705, 85.5, 99.5, 38.5, 44]
+  [PASS] with points about 12 m apart  [12.16]
+  [PASS] more than 22 km from C. The factor of an image is 1 plus the mean change within 10 km of C, minus the mean change between 14 and 22 km  [22, 1, 10, 14, 22]
+  [PASS] We call its centre, 40.8070 N, 89.7551 E,  [40.807, 89.7551]
+  [PASS] this is the point C of the program
+  [PASS] for all eight tests the rules were on GitHub before the data were opened, and the result came last
+  [PASS] Figure 3: strength_by_date.csv agrees with the images: 41 dates
+  [PASS] Figure 2: the heights of the sun: 12 maps
+Section 3: the change and its colours
+  [PASS] The factor of 2 December is 1.093 in the present files of the US Geological Survey  [1.09266]
+  [PASS] The factor of 2 December is 1.093  [1.09263]
+  [PASS] factor 1.093 in two processings from two hosts  [1.09266]
+  [PASS] Test 1 is passed by its rule: a factor between 1.073 and 1.113 in both processings
+  [PASS] Without bad scan lines it is 1.091.  [1.09112]
+  [PASS] The bands 4 to 7 give 1.059, 1.091, 1.100 and 1.105.  [1.05861, 1.09112, 1.10022, 1.10458]
+  [PASS] the bright area covers 473 square kilometres, as much as a disc 24.5 km across.  [472.507, 24.5278]
+  [PASS] On 2 and 21 December snow fits worse by 14.0 and 14.2 in chi-square, where the rule asked for 6.  [13.9763, 14.2116, 6]
+  [PASS] snow fits worse, by 14.0 and 14.2 in chi-square  [13.9763, 14.2116]
+  [PASS] Test 4 is passed by its rule
+  [PASS] fits nearly as well as silt, with 3.9 and 5.3 against 1.4 and 2.8.  [3.86011, 5.31237, 1.3957, 2.79356]
+  [PASS] a white veil of haze also fits worse than silt, by 9.  [8.83431]
+  [PASS] snow on the ground at the patch on each of the 101 days from 8 November to 16 February.  [101]
+  [PASS] the first and the last of these days
+  [PASS] It is thin, 0.3 to 0.9 mm of water on the days of our images, and the model has 0.5 mm on 27 October too.  [0.305, 0.916, 0.458]
+  [PASS] the model has no snow on the days of the images of March and April
+  [PASS] From then to 21 December its mean temperature is 4 degrees below zero.  [3.56778]
+  [PASS] The two nearest rain gauges, 175 and 239 km away, had neither rain nor snow  [174.684, 239.216]
+  [PASS] their values are zero on every day from 27 October to 21 December
+Section 4: before and after
+  [PASS] a factor of 1.062, two thirds of the rise, on another date  [1.062]
+  [PASS] this is two thirds
+  [PASS] On 27 control dates that show at least a fifth of the circle the factor lies between 0.954 and 1.033.  [27, 0.954361, 1.03276]
+  [PASS] 0.954 to 1.033 on 27 dates; one more at the limit  [0.954361, 1.03276, 27]
+  [PASS] on none of the 27 control dates was the place nearly as bright  [27]
+  [PASS] On 27 other dates that show enough of the place it was never nearly as bright.  [27]
+  [PASS] Test 2 is unclear by its rule: exactly one control date reaches the limit, 22 November 1978
+  [PASS] one of them reaches the limit, 22 November 1978 with 0.77 +- 0.21.  [0.769044, 0.210445]
+  [PASS] Their strengths are 0.35 +- 0.32, 0.14 +- 0.15, 0.77 +- 0.21 and 0.48 +- 0.25 on 4, 13 and 22 November and 1 December.  [0.352262, 0.31796, 0.136774, 0.145818, 0.769044, 0.210445, 0.481989, 0.252241]
+  [PASS] the days of these images
+  [PASS] only that of 13 November has as much clear ground as the rule asks for, and its strength is below a third
+  [PASS] all four have more of the pattern, 0.39 to 0.79, than any image from before the test. The most there is 0.33,  [0.386562, 0.790397, 0.331958]
+  [PASS] the most is in January 1973
+  [PASS] Test 3: no image of 14 and 15 November 1976 can be used
+  [PASS] images with a sun of 22 degrees or less  [21.8]
+  [PASS] both with the sun 30 to 32 degrees high, gives a strength of 0.23 +- 0.20,  [29.56, 32.11, 0.229223, 0.1958]
+  [PASS] at equal sun, strength 0.23 +- 0.20  [0.229223, 0.1958]
+  [PASS] Test 3 is unclear by its rule, which asks for two errors
+  [PASS] have a mean strength of 0.23, the 22 others one of 0.03.  [0.230873, 22, 0.0297366]
+  [PASS] Its mean on the five dates is 0.994.  [0.993632]
+  [PASS] there are five control dates with the sun below 30 degrees
+  [PASS] Its strength was 0.87 +- 0.13 on 21 December, 0.48 +- 0.12 on 13 February and 0.34 +- 0.14 on 7 April 1977.  [0.873795, 0.131065, 0.476539, 0.124255, 0.336212, 0.138543]
+  [PASS] at the end of April it was gone: on 26 April the strength is within its error
+  [PASS] Values of 0.17 and 0.55 on 2 and 3 March  [0.171128, 0.553576]
+  [PASS] In the southern half of the circle the factor was 1.046 on that day and 1.081 on 2 December.  [1.04608, 1.0815]
+  [PASS] Figure 2: in June 1973 and September 1977 a part of the plain is darker by about two thirds of the rise: 0.59 and 0.71
+  [PASS] It ends 0.2 km north of C and holds 0.49 of the circle, and the next frames are missing  [0.193, 0.488995]
+  [PASS] The result, 1.14 +- 1.14, is unclear.  [1.14208, 1.14322]
+  [PASS] Test 8 is unclear by its rule, which asks for three errors
+  [PASS] The trend was chosen on 28 other places of the frame  [28]
+  [PASS] The result is 0.53 +- 0.15, with at most 0.33 at the other places.  [0.528749, 0.150714, 0.329545]
+  [PASS] strength 1.14 +- 1.14; by a second measure 0.53 +- 0.15  [1.14208, 1.14322, 0.528749, 0.150714]
+  [PASS] by the limits for the second measure the patch was there
+  [PASS] In blocks of 1 km the same measure gives 0.85 +- 0.29, and with other trends 0.55 to 1.14.  [0.852177, 0.290833, 0.545382, 1.13517]
+  [PASS] the sun stood 29 degrees high in the film, nearly as high as on 27 October (31) and much higher than on 2 December (22).  [29.17, 30.91, 21.8]
+  [PASS] the factor is 1.095 to 1.144, against 1.091 to 1.102 on the same ground on 2 December.  [1.09471, 1.14392, 1.09098, 1.10191]
+  [PASS] but it ends 18 to 30 km west of C.  [18, 30.1]
+  [PASS] Figure 4: film_by_distance.csv agrees with the maps: 24 values
+Section 5: the place of the test
+  [PASS] the kilometres of places.csv agree with its degrees
+  [PASS] Figure 5: the places stand where the table has them
+  [PASS] in radius around G0 at 40.78668 N, 89.72623 E,  [40.7867, 89.7262]
+  [PASS] the target of the table is this point
+  [PASS] , 3.3 km from C and 2.6 to 2.8 km from the middle of the flat disc that fits the change best  [3.32447, 2.58263, 2.78639]
+  [PASS] this middle is known to about a kilometre
+  [PASS] The rule of Test 7 asked for 8 km.  [8]
+  [PASS] target 3.3 km from C  [3.32447]
+  [PASS] Test 7 is passed by its rule
+  [PASS] All five places of tests and targets that we knew lie 3 to 6 km from C.  [3.28545, 5.617]
+  [PASS] there are five of them
+  [PASS] Gupta found that test in Landsat images 7 km further east.  [7.11815]
+  [PASS] Gupta's place, 4.7 km from C, is also in the patch.  [4.65768]
+  [PASS] moves to 22 km from C.  [22.4449]
+  [PASS] Both marked the same spot in the image of 11 September 1976, 83 and 71 m from G0  [83.251, 71.2076]
+  [PASS] both were about half sure of it
+  [PASS] On 10 October, 14 days after that test, a small disc around G0 with a radius of 2.2 km is brighter by a factor of 1.069 in Landsat.  [14, 2.1875, 1.06851]
+  [PASS] in both images of that day none of more than 500 other places has such a step
+  [PASS] at the end of October most of it was gone: 0.32 and 0.11 are left
+  [PASS] It changes our factor by only 0.003,  [0.00327852]
+  [PASS] Gupta puts the test 16 km southwest of C, with a small error area that should hold the true place in 95 of 100 cases  [16.4072, 95]
+  [PASS] this area holds neither C nor G0
+  [PASS] the bomb did not burst at G0, which is 13 km away.  [13.1041]
+  [PASS] the seismic position that is listed as a reference lies 16 km from C.  [16.4072]
+  [PASS] the one that is listed as a reference lies 16 km away  [16.4072]
+  [PASS] the one that is listed as a reference lies 16 km away  [16.4072]
+  [PASS] have it 8 and 12 km west-southwest of C, and a British study about 28 km southwest.  [8.41513, 11.8325, 27.6479]
+  [PASS] The bulletin of today has it 16 km northeast. Its error area, about 126 by 40 km, should hold the true place in 90 of 100 cases  [16.3804, 126.46, 39.88, 90]
+  [PASS] this area holds both C and G0
+  [PASS] the directions from C are southwest, west-southwest and northeast
+  [PASS] In Gupta's study five other air bursts lie 6 to 31 km from G0  [6.27971, 31.1906]
+  [PASS] G0 is outside the error areas of all five
+Section 6: natural causes
+  [PASS] We laid the same circles on 10,460 places in the deserts, in 120 pairs of successive images  [10460, 120]
+  [PASS] At 304 places the factor is 1.062 or more, and at 376 it fell by as much.  [304, 1.062, 376]
+  [PASS] The upper limit of the rate is 36 in 1,000 places, and the rule allowed 25 for a pass.  [35.7145, 25]
+  [PASS] 304 of 10,460 places; limit 36 in 1,000, allowed 25  [304, 10460, 35.7145, 25]
+  [PASS] at 304 of 10,460 places between two images  [304, 10460]
+  [PASS] Test 5 is unclear by its rule: the limit is above 25 and the rate below 50 in 1,000
+  [PASS] Of 368 windows of 80 by 75 km, the size that the first session had searched, 92 hold such a rise, 49 one as strong as ours.  [368, 92, 49]
+  [PASS] the next clear image from the same orbit, which leaves 30 windows.  [30]
+  [PASS] Of the 304 rises, 131 have no later image and were counted as gone. Of the other 173, 70 lasted.  [304, 131, 173, 70]
+  [PASS] With free centres 134 of the 368 windows hold such a rise.  [134, 368]
+  [PASS] With points of the net as targets it is 201 among 6,551.  [201, 6551]
+  [PASS] Where at least 0.45, 0.60 and 0.70 of the window can carry a patch, there are 36 among 4,403, 12 among 2,912 and 10 among 2,073.  [0.45, 0.6, 0.7, 36, 4403, 12, 2912, 10, 2073]
+  [PASS] Here this share is 0.75.  [0.749506]
+  [PASS] at the true target there is a rise within 8 km, and none more than 20 km away
+  [PASS] A circle of the same size 17 km from C had a factor of 1.081 between 7 April and 31 May 1977, and one at 20 km had 0.889 between 14 March and 12 June 1973.  [16.8124, 1.0809, 19.7919, 0.888527]
+  [PASS] these are the days
+  [PASS] Within 5 km of a point, against the median of the control images, the factor reached 1.13 in the patch on 2 December 1976, but 1.16 on 14 March 1973 and 1.27 on 7 April 1977 at the edge of the silt, 22 and 25 km from C.  [1.12982, 1.16297, 1.27168, 21.6198, 25.2199]
+  [PASS] A flat disc explains 0.55 of its change map, against a median of 0.24 for 290 natural cases.  [0.5471, 0.2433, 290]
+  [PASS] five of these are as round
+  [PASS] the model has one windy day from 27 October to 20 November 1976, the 12th of November
+  [PASS] 12 November, 5 days before the test, with 7 hours above 10 m/s and gusts of 18 m/s.  [5, 7, 17.6]
+  [PASS] the weather stations 239 to 425 km away more than 10 m/s were reported on 15 days of this time  [239.202, 425.086, 15]
+  [PASS] Between 15 other pairs of clear images the factor never rose by more than 0.038, although 10 of them had more windy hours in the model, up to 75.  [15, 0.0383834, 10, 75]
+  [PASS] a new session was given the 68 images under random names  [68]
+  [PASS] it put this patch first of eight, 1.1 km from C,  [1.08462]
+  [PASS] first of 8 areas  [8]
+  [PASS] it named seven dates for it, all after the test
+  [PASS] Test 6 is unclear by its rule: more than two dates besides those of December
+  [PASS] such as a bright area 26 km wide at the end of May 1977 and a dark one 22 km wide in September 1977  [26, 22]
+  [PASS] the one is brighter and the other darker
+Limitations, abstract, Table 1 and README
+  [PASS] In a Landsat image taken 15 days later, a round patch of gravel plain on the range, 22 to 25 km across, is brighter in red light by a factor of 1.09 than 21 days before the explosion.  [15, 22, 25.4062, 1.09112, 21]
+  [PASS] In a Landsat image taken 15 days later, a round patch of gravel plain on the range, 22 to 25 km across, is brighter in red light by a factor of 1.09 than 21 days before the explosion.  [15, 22, 25.4062, 1.09112, 21]
+  [PASS] a round area 22 to 25 km across on China's test range, centred at 40.81 N, 89.76 E, became brighter in red light by a factor of 1.09  [22, 25.4062, 40.807, 89.7551, 1.09112]
+  [PASS] The patch, 21 days before the test (a) and 15 days after it (b)  [21, 15]
+  [PASS] The last clear image before the test is 21 days older  [21]
+  [PASS] Three days later the factor is 1.013 and the strength 0.31 +- 0.15. The high sun (61 degrees) may hide a change.  [1.01295, 0.309218, 0.146223, 61.01]
+  [PASS] Table 1: three tests passed, five unclear, none failed
+  [PASS] holds the 68 usable images in red light  [68]
+  [PASS] the 10,460 places and 135 maps of the natural changes  [10460, 135]
+  [PASS] the results at its 28 places  [28]
+  [PASS] They need the original images, about 8.5 GB  [8.53]
+  [PASS] but 22 serious and 27 smaller points  [22, 27]
+  [PASS] one of them found a factor of 1.090, and the other, from two older files that it fetched itself, 1.092.  [1.09, 1.092]
+
+ALL 143 CHECKS PASSED

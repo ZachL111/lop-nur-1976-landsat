@@ -1,0 +1,18 @@
+what,value,unit,found_in
+images of the deserts,705,,data/manifest/wide_files.tsv
+"deserts, west",85.5,degrees east,PREDICTIONS.md
+"deserts, east",99.5,degrees east,PREDICTIONS.md
+"deserts, south",38.5,degrees north,PREDICTIONS.md
+"deserts, north",44,degrees north,PREDICTIONS.md
+"rise of the patch, measured as the natural ones",1.0882,,results/lookalikes.json
+"film, points along the frame",11.66,m,results/kh9_lineup.json
+"film, points across the frame",12.66,m,results/kh9_lineup.json
+"film, edge north of C",0.193,km,results/summary.json
+"film, height of the sun",29.17,degrees,results/film_sun.json
+"film of 6 November, nearest end",18.0,km,results/kh9_november.json
+"film of 6 November, farthest end",30.1,km,results/kh9_november.json
+original images,8.53,GB,data/manifest/downloads.tsv and wide_files.tsv
+"reviews, serious points",22,,REVIEW.md
+"reviews, smaller points",27,,REVIEW.md
+"first review, factor",1.090,,"report of the review, which is not in the repository"
+"second review, factor",1.092,,"report of the review, which is not in the repository"

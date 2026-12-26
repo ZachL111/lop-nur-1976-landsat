@@ -1,60 +1,114 @@
 # Data
 
-The one-command build works from the files in this folder (about 45 MB), in `review/`, and from seven results in `results/` that are taken as they are. The originals are not in the repository. They are listed with their address, size and checksum, and the programs that fetched them are in `code/`. All of them are free, and none needs an account.
+All sources were read in December 2026. The tables are plain CSV files, the other files are NumPy
+archives. Kilometres are counted from the point C at 40.8070 N, 89.7551 E, which lies at 732,394 m
+east and 4,520,991 m north in UTM zone 45 (EPSG:32645). In every image the first row is the
+northernmost and the first column the westernmost. A factor is a brightness divided by the one
+before, and an empty field means that there is no value.
 
-| Place | What it is |
+## Images of the place
+
+| File | Contents |
 |---|---|
-| `derived/` | Small exact cut-outs of the originals and grids made from them, written by the programs named below |
-| `manifest/` | `downloads.tsv` lists every original file: address, size, SHA-256 and the time it was saved. `wide_files.tsv` does the same for the 705 pictures of Test 5. `scenes.json` and `wide.json` are the lists of Landsat pictures from the catalogue. `kh9_frames.json`, `kh9_frames2.json` and `kh9_1212_operation951.json` are entries of the film catalogue. `opened.csv` says when the data of each test were first opened, `github_pushes.csv` when GitHub received each push, up to the last one before the list was made |
-| `manual_points.json` | Known places on the range, typed in by hand, each with its source |
-| `seismic_positions.csv` | Positions of the air tests from the seismic network, typed in by hand, each with its source |
-| `external/` | Not in the repository. The download programs put the originals here |
-| `SHA256SUMS` | Checksums of every file in `data/` and `review/`, without this list itself, and of the seven kept results. `python tools/manifest.py --check` compares them |
+| `images_1976.npz` | 14 images of Landsat 2 with every value as in the original file: 27 October, 2 December and 21 December 1976 in bands 4 to 7, named by date and band, and band 5 of the first two in the older processing (`_older`). 1,250 rows by 1,333 columns of 60 m, from 48.424 km west to 31.556 km east and from 35.001 km south to 39.999 km north of C |
+| `pictures.npz` | 73 images in red light (band 5), named by date, path and row: the 68 usable ones, that of 27 October 1976 to which all are matched, and four of 14 and 15 November 1976 that cannot be used. Bad scan lines are taken out, and the image is averaged to 120 m and moved into place. 625 rows by 666 columns of the same area. The number is four times the brightness step, and 0 means that nothing was seen |
+| `pictures.csv` | All 106 images of Landsat 1 to 3 that touch the patch: name in the catalogue, time, height of the sun, whether the image is usable and why not, the shift in points of 120 m, and how clearly the shift stands out |
+| `film_1976-11-20.npz` | The film of 20 November 1976 on points of 240 m, 205 rows by 342 columns: its change against older film and against Landsat of 27 October, both in brightness steps of Landsat, and on the same ground the change in the Landsat image of 2 December (`december`) and the brightness of 27 October (`october`) |
+| `film_blocks.npz` | The film in blocks of 0.96 km, 50 by 50, at the patch (`km_0`) and at 28 other places along the film. In each the first map is the change in the film and the second the pattern of 2 December |
+| `natural_maps.npz` | Maps of the deserts for the 135 pairs of images in `natural_pairs.csv`, with points 2 km apart: the change of a circle of 10 km around each point against its ring, in units of 1/10,000. The number -32768 marks places that cannot carry a patch or were not clear |
 
-## What the build starts from
+## Tables
 
-The build repeats only the last part of the work. What it starts from is different for each test. A mistake in the steps before that point cannot be found by the build.
+| File | Rows | Contents |
+|---|---:|---|
+| `reflectance.csv` | 4 | Gain and offset from brightness to reflectance on 27 October 1976 for bands 4 to 7, the height of the sun, and the reflectance of snow |
+| `colour_controls.csv` | 46 | Changes in four bands on the control dates, as reflectance: 12 dates for the test of 2 December, 13 for that of 21 December, and 21 for the comparison with haze (`veil`) |
+| `strength_by_date.csv` | 41 | Strength and error for every date, as in Figure 3, with the clear share of the ground within 12 km of C. The program computes this table again |
+| `film_by_distance.csv` | 12 | Mean factors by distance from C, as in Figure 4. Computed again as well |
+| `film_places.csv` | 28 | Strength of the pattern at the other places of the film, by both measures |
+| `film_pairs.csv` | 6 | Strength of the pattern between pairs of older film frames |
+| `film_marks.csv` | 2 | The spot that two AI sessions marked in the film of 11 September 1976, and how sure they were |
+| `natural_changes.csv.gz` | 10,460 | Test 5: the factor at every place of the net of 10 km, the pair of images and the window of 80 by 75 km, and whether a rise is still there in the next clear image |
+| `natural_pairs.csv` | 135 | The pairs of images, the place of their maps in UTM coordinates, and whether the test of 1976 lies between them |
+| `natural_shapes.csv` | 291 | How round the rises are: the share of the change map that a flat disc explains. The window `the patch` is the patch itself |
+| `places.csv` | 16 | The target, places of tests, and positions from earthquake stations with their error areas (half axes, direction, and in how many of 100 cases the area should hold the true place), each with its source |
+| `look_without_dates.csv` | 8 | The areas that a session named for Test 6, with the dates that it gave |
+| `weather_model.csv.gz` | 13,128 | ERA5 at the patch for every hour from October 1972 to July 1973 and from October 1976 to May 1977: temperature, wind at 10 m and gusts |
+| `snow_model.csv` | 165 | ERA5: snow on the ground at the patch at 04:00 UTC, in mm of water |
+| `weather_stations.csv` | 275 | Strongest wind of the day at 11 stations from 27 October to 20 November 1976 |
+| `rain_gauges.csv` | 112 | Daily rain and snow at the two nearest gauges from 27 October to 21 December 1976 |
+| `order_of_events.csv` | 10 | For every test the time on 24 December 2026 when its rules reached GitHub, when its data were opened and when the result was committed. The first is GitHub's own record, the second our own list, and the third from the history of the repository |
+| `from_the_record.csv` | 17 | Numbers of the paper that cannot be computed from this package, and where they are found. The file names are those of the working record in commit [1660b2e](https://github.com/ZachL111/lop-nur-1976-landsat/tree/1660b2ef67f6e899468ea0358fecd753a93b7415) |
 
-| Test | Starts from | Not repeated |
-|---|---|---|
-| 1. The change in the original files | `derived/window/`: every point of the window with the value of the original file, bands 4 to 7 | nothing but the cutting |
-| 2 and 3. Other dates | `derived/place/`: 106 pictures, already cleaned of bad lines, averaged to 120 m and shifted into place | cleaning, averaging and shifting |
-| 4. Snow | `derived/window/` for the three pictures; `derived/test4_controls.json` holds finished changes of the control dates | the changes of the control dates |
-| 5. Natural patches | `results/lookalikes_trials.csv`, a finished list of all places with their changes | reading and measuring 705 pictures, about 6 GB |
-| Pretended targets, roundness | `derived/targets.npz`, finished contrasts, and `derived/round.csv`, finished fits | the same 705 pictures |
-| 6. Blind look | `review/blind_answer.json` and `review/blind_key.json` | the look itself |
-| 7. Place of the test | `manual_points.json`, `seismic_positions.csv`, `review/` | reading of the sources by eye |
-| 8. Film of 20 November 1976 | `derived/kh9_change.npz`, a finished change map, `derived/kh9_blocks.npz`, the same in blocks of 1 km at the patch and at 28 other places, and `derived/kh9_places.json`, finished values there | lining up the film with Landsat, and its brightness |
-| Wind, snow in the model | `derived/weather/`, `derived/era5_snow_1976.csv` | nothing but the choice of days and columns |
+## Steps before these files
 
-The originals are about 2.7 GB, and about 6 GB more for Test 5.
+The program starts from the files above and cannot find a mistake in the steps before them. These
+steps need the original files, about 8.5 GB, and the programs in commit
+[1660b2e](https://github.com/ZachL111/lop-nur-1976-landsat/tree/1660b2ef67f6e899468ea0358fecd753a93b7415)
+of this repository. Its lists `data/manifest/downloads.tsv` and `wide_files.tsv` give the address,
+size and checksum of every original file.
 
-Seven results need the originals and are kept in `results/` as they are: `film_sun.json`, `snow_points.json`, `spot_film.json`, `kh9_lineup.json`, `kh9_lineup2.json`, `kh9_november.json` and `lookalikes_trials.csv`.
+| Files | Steps that cannot be repeated from this package |
+|---|---|
+| `images_1976.npz` | Only the cutting |
+| `pictures.npz`, `pictures.csv` | Taking out bad scan lines, averaging, finding the shift and choosing the usable images |
+| `colour_controls.csv` | Measuring the four bands on the control dates |
+| `film_1976-11-20.npz`, `film_blocks.npz`, `film_places.csv`, `film_pairs.csv` | Lining up the film with Landsat, matching its brightness, and measuring at the other places and between the older frames |
+| `natural_*` | Choosing the ground that can carry a patch, measuring 705 images of the deserts, about 6 GB, and fitting the discs |
+| `film_marks.csv`, `look_without_dates.csv` | The looks themselves |
+| `places.csv` | Reading the sources |
+| `weather_*`, `snow_model.csv`, `rain_gauges.csv` | Only the choice of days and columns |
+| `from_the_record.csv` | Everything behind the number |
 
-## Where the data come from
+## The images in `../figures/`
 
-| Data | Archive | Fetched by | Small files made from it |
-|---|---|---|---|
-| Landsat 1 to 3 MSS, Collection 2 Level-1, all 106 pictures that touch the patch | US Geological Survey, copy on Microsoft Planetary Computer | `code/fetch.py` | `derived/place/` (red light at 120 m, one file for each picture), `derived/window/` (bands 4 to 7 of three pictures at 60 m, unchanged points), `derived/test4_controls.json`, `derived/veil_controls.json` |
-| Landsat 2 MSS, Collection 1, two pictures | US Geological Survey, copy in Google's public Landsat bucket | `code/fetch.py` | `derived/window/` |
-| Landsat MSS, 705 pictures of the deserts around | as the first row | `code/lookalikes.py` | the trials, in `results/lookalikes_trials.csv`; `derived/targets.npz` and `derived/round.csv` (by `code/targets.py`); `derived/even_ground.npz` (by `code/even_ground.py`) |
-| KH-9 film, public previews | US Geological Survey, EarthExplorer | `code/kh9.py`, `code/kh9_marks.py` | `derived/kh9_change.npz`, `derived/kh9_blocks.npz`, `derived/kh9_places.json`, `derived/kh9_sizes.json`, `derived/target.npz`, and the strips in `review/kh9_strips/` |
-| ERA5, hour by hour at the patch, October 1976 to May 1977 | Open-Meteo archive | `code/fetch.py` | `derived/weather/era5_1976.json` |
-| ERA5, hour by hour at the patch, October 1972 to July 1973 | Open-Meteo archive | `code/fetch.py` | `derived/weather/era5_1972.json`. The hours of October to December 1978 were fetched with it, and nobody has used them |
-| ERA5, snow on the ground | ARCO-ERA5, public copy on Google Cloud | `code/fetch_snow.py` | `derived/era5_snow_1976.csv` |
-| Daily reports of 11 stations (GSOD) | NOAA NCEI | `code/fetch.py` | `derived/weather/stations.csv` |
-| Two rain gauges (GHCN-Daily) | NOAA NCEI | by hand, then `code/keep.py gauges` | `derived/weather/rain_gauges.csv` |
-| Weekly snow charts | NOAA NCEI, made at Rutgers University | `code/snow_charts.py` | `derived/weather/snow_charts.csv` |
-| Copernicus height model, 30 m, four tiles | ESA, open bucket on AWS | `code/film_sun.py` | none, only the height of the sun in `results/film_sun.json` |
-| Seismic bulletin, event 706045 | International Seismological Centre | by hand | `derived/isc_event_706045.txt` |
+All change maps use one scale of colours, from a factor of 0.8 (dark blue) over 1 (white) to 1.2
+(brown). The numbers in the paper come from the files above and not from these images.
 
-`code/keep.py` cuts the windows, the weather and the pictures of the target. In `derived/window/` every point has the value of the original file.
+| Image | How it was made |
+|---|---|
+| `image_1976-10-27.jpg`, `image_1976-12-02.jpg` | Bands 7, 5 and 4 of `images_1976.npz` as red, green and blue. The later image is matched to the earlier one on the ground more than 22 km from C, and both have the same stretch. Bad scan lines and single bad points are filled from the points around them |
+| `change_1976-12-02.png`, `places_background.png` | Change from 27 October to 2 December in `pictures.npz`, smoothed over 0.12 and 0.19 km. The second is paler |
+| `other_dates.png` | Mean of the images of a day against the median of the control images of all other days, in points of 240 m |
+| `film_1976-11-20.png`, `film_ground_1976-12-02.png` | The maps in `film_1976-11-20.npz`, as means of 5 by 5 points |
+| `target_1976-09-11.png`, `target_1977-09-16.png` | Cut from the small public versions of KH-9 film, 4 by 4 km. The film itself is not in this folder |
+| `patch.png` | Figure 1 of the paper, for the page of the repository |
 
-## Terms and credits
+## Sources and terms
 
-- **Landsat and KH-9** pictures are in the public domain. Credit: US Geological Survey.
-- **ERA5.** `era5_1972.json`, `era5_1976.json`, `era5_snow_1976.csv` and the results in `results/weather.json` contain modified Copernicus Climate Change Service information, 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. The hourly values come from Open-Meteo.com (CC BY 4.0).
-- **Station reports.** GSOD and GHCN-Daily are free to use. Part of the reports from outside the United States were exchanged under Resolution 40 of the World Meteorological Organization and may not be passed on for commercial use. We keep only the days that we used.
-- **Snow charts.** NOAA Climate Data Record of Northern Hemisphere Snow Cover Extent (Robinson, Estilow and NOAA CDR Program, 2012), free to use with citation.
-- **Copernicus height model.** Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
-- **Seismic bulletin.** International Seismological Centre (2026), On-line Bulletin, https://doi.org/10.31905/D808B830. For the bulletin of 1964 to 1979 the Centre also asks for Storchak and others (2017), Geoscience Letters 4, 32, https://doi.org/10.1186/s40562-017-0098-z, and for its way of computing positions Bondár and Storchak (2011), Geophysical Journal International 186, 1220 to 1244, https://doi.org/10.1111/j.1365-246X.2011.05107.x (http://www.isc.ac.uk/iscbulletin/citing.php, read on 25 December 2026). For the list of reference events it asks for International Seismological Centre, IASPEI Reference Event (GT) List, https://doi.org/10.31905/32NSJF7V, and Bondár and McLaughlin (2009), Seismological Research Letters 80, 465 to 472. We have not read these papers.
+- **Landsat 1 to 3**, multispectral scanner, Level-1, from the US Geological Survey. The present files
+  (Collection 2) came by way of the
+  [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l1), the
+  two older ones (Collection 1) from
+  [Google Cloud](https://cloud.google.com/storage/docs/public-datasets/landsat). Public domain.
+- **KH-9 film**, small public versions, from the US Geological Survey,
+  [Declassified Satellite Imagery 3](https://doi.org/10.5066/F7WD3Z10). The frame of 20 November 1976
+  is D3C1212-400951F009. The images of the target are from the frames D3C1212-300532 (11 September
+  1976) and D3C1213-300528 (16 September 1977). Public domain.
+- **ERA5** by way of [Open-Meteo](https://open-meteo.com/),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and of the public copy of Google
+  Research. The files `weather_model.csv.gz` and `snow_model.csv` contain modified Copernicus Climate
+  Change Service information, 2026. Neither the European Commission nor ECMWF is responsible for any
+  use that may be made of the Copernicus information or data it contains.
+- **Weather stations and rain gauges** from the
+  [Global Surface Summary of the Day](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00516)
+  and the [Global Historical Climatology Network Daily](https://doi.org/10.7289/V5D21VHZ) of the
+  National Centers for Environmental Information. Free to use. A part of the reports from outside the
+  United States was exchanged under Resolution 40 of the World Meteorological Organization and may not
+  be passed on for commercial use.
+- **Height of the sun in the film:** measured with the Copernicus height model. Produced using
+  Copernicus WorldDEM-30, copyright DLR e.V. 2010-2014 and Airbus Defence and Space GmbH 2014-2018,
+  provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in
+  charge of the Copernicus programme by law or by delegation do not incur any liability for any use
+  of the Copernicus WorldDEM-30.
+- **Positions from earthquake stations:** Gupta (1995), see the paper, and International
+  Seismological Centre (2026), [On-line Bulletin](https://doi.org/10.31905/D808B830), event 706045. The
+  Centre also asks for these references, which we have not read: Storchak and others (2017),
+  Geoscience Letters 4, 32, [doi:10.1186/s40562-017-0098-z](https://doi.org/10.1186/s40562-017-0098-z);
+  Bondar and Storchak (2011), Geophysical Journal International 186, 1220 to 1244,
+  [doi:10.1111/j.1365-246X.2011.05107.x](https://doi.org/10.1111/j.1365-246X.2011.05107.x); for the list
+  of reference events the [IASPEI Reference Event List](https://doi.org/10.31905/32NSJF7V) and Bondar and
+  McLaughlin (2009), Seismological Research Letters 80, 465 to 472.
+- **Target and places of tests:** Zhang (2025), Gupta (1995), Gupta and Rich (1996) and cables in the
+  reading room of the CIA. The references are in the paper, and `places.csv` says which place is from which
+  source.

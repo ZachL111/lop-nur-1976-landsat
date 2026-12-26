@@ -7,6 +7,8 @@ Section 2: images and rules
   [PASS] more than 22 km from C. The factor of an image is 1 plus the mean change within 10 km of C, minus the mean change between 14 and 22 km  [22, 1, 10, 14, 22]
   [PASS] We call its centre, 40.8070 N, 89.7551 E,  [40.807, 89.7551]
   [PASS] this is the point C of the program
+  [PASS] the first session had measured 24 of the images in red light, nine control dates among them  [24]
+  [PASS] there were nine of them
   [PASS] for all eight tests the rules were on GitHub before the data were opened, and the result came last
   [PASS] Figure 3: strength_by_date.csv agrees with the images: 41 dates
   [PASS] Figure 2: the heights of the sun: 12 maps
@@ -23,34 +25,42 @@ Section 3: the change and its colours
   [PASS] Test 4 is passed by its rule
   [PASS] fits nearly as well as silt, with 3.9 and 5.3 against 1.4 and 2.8.  [3.86011, 5.31237, 1.3957, 2.79356]
   [PASS] a white veil of haze also fits worse than silt, by 9.  [8.83431]
-  [PASS] snow on the ground at the patch on each of the 101 days from 8 November to 16 February.  [101]
+  [PASS] has snow at the patch on each of the 101 days from 8 November to 16 February.  [101]
   [PASS] the first and the last of these days
   [PASS] It is thin, 0.3 to 0.9 mm of water on the days of our images, and the model has 0.5 mm on 27 October too.  [0.305, 0.916, 0.458]
   [PASS] the model has no snow on the days of the images of March and April
   [PASS] From then to 21 December its mean temperature is 4 degrees below zero.  [3.56778]
-  [PASS] The two nearest rain gauges, 175 and 239 km away, had neither rain nor snow  [174.684, 239.216]
+  [PASS] The two nearest rain gauges, 175 and 239 km away, measured neither rain nor snow in this time.  [174.684, 239.216]
   [PASS] their values are zero on every day from 27 October to 21 December
+  [PASS] Another file has 7.9 mm at the nearer one on 30 November  [7.9]
+  [PASS] this is its only amount, and it names rain without an amount at each station on one other day
 Section 4: before and after
   [PASS] a factor of 1.062, two thirds of the rise, on another date  [1.062]
   [PASS] this is two thirds
   [PASS] On 27 control dates that show at least a fifth of the circle the factor lies between 0.954 and 1.033.  [27, 0.954361, 1.03276]
-  [PASS] 0.954 to 1.033 on 27 dates; one more at the limit  [0.954361, 1.03276, 27]
+  [PASS] 0.954 to 1.033 on 27 dates; a clouded one at the limit  [0.954361, 1.03276, 27]
   [PASS] on none of the 27 control dates was the place nearly as bright  [27]
   [PASS] On 27 other dates that show enough of the place it was never nearly as bright.  [27]
+  [PASS] The factor of 0.954, the lowest on a control date, comes from bad scan lines that our filter left in.  [0.954361]
+  [PASS] Without the points that differ from the image of October 1976 by more than a quarter it is 1.00. The next lowest factor is 0.964.  [0.9993, 0.964125]
+  [PASS] it is the lowest
   [PASS] Test 2 is unclear by its rule: exactly one control date reaches the limit, 22 November 1978
-  [PASS] one of them reaches the limit, 22 November 1978 with 0.77 +- 0.21.  [0.769044, 0.210445]
-  [PASS] Their strengths are 0.35 +- 0.32, 0.14 +- 0.15, 0.77 +- 0.21 and 0.48 +- 0.25 on 4, 13 and 22 November and 1 December.  [0.352262, 0.31796, 0.136774, 0.145818, 0.769044, 0.210445, 0.481989, 0.252241]
-  [PASS] the days of these images
-  [PASS] only that of 13 November has as much clear ground as the rule asks for, and its strength is below a third
-  [PASS] all four have more of the pattern, 0.39 to 0.79, than any image from before the test. The most there is 0.33,  [0.386562, 0.790397, 0.331958]
-  [PASS] the most is in January 1973
+  [PASS] One of them reaches the limit, 22 November 1978 with 0.77 +- 0.21.  [0.769044, 0.210445]
+  [PASS] late in 1978 there are four days with an image, and one of them is 22 November
+  [PASS] Only that of 13 November has as much clear ground as the rule asks for, and by it, with 0.14 +- 0.15, the patch was temporary.  [0.136774, 0.145818]
+  [PASS] it is the only one, and its strength is below a third
+  [PASS] There it differs from the three other images of late 1978 by 0.55 of the rise of the patch, these from each other by at most 0.11.  [0.545582, 0.110854]
+  [PASS] More than 8 km east of C its strength is 1.62, more than that of the patch.  [1.61893]
+  [PASS] the three other images have 0.39, 0.43 and 0.57 of the pattern, and no image from before the test has more than 0.33  [0.386562, 0.427952, 0.5725, 0.331958]
+  [PASS] that is an image of January 1973 with the sun as low
+  [PASS] It is 0.08 more than 8 km west of C, 0.73 and 1.06 in the next two parts of 8 km each, and 1.62 further east. In the three other images no part has more than 0.72.  [0.080641, 0.734837, 1.06367, 1.61893, 0.719287]
   [PASS] Test 3: no image of 14 and 15 November 1976 can be used
   [PASS] images with a sun of 22 degrees or less  [21.8]
   [PASS] both with the sun 30 to 32 degrees high, gives a strength of 0.23 +- 0.20,  [29.56, 32.11, 0.229223, 0.1958]
   [PASS] at equal sun, strength 0.23 +- 0.20  [0.229223, 0.1958]
   [PASS] Test 3 is unclear by its rule, which asks for two errors
-  [PASS] have a mean strength of 0.23, the 22 others one of 0.03.  [0.230873, 22, 0.0297366]
-  [PASS] Its mean on the five dates is 0.994.  [0.993632]
+  [PASS] have a mean strength of 0.23, the 22 others 0.03.  [0.230873, 22, 0.0297366]
+  [PASS] On the five control dates with the sun below 30 degrees the mean factor is 0.994.  [0.993632]
   [PASS] there are five control dates with the sun below 30 degrees
   [PASS] Its strength was 0.87 +- 0.13 on 21 December, 0.48 +- 0.12 on 13 February and 0.34 +- 0.14 on 7 April 1977.  [0.873795, 0.131065, 0.476539, 0.124255, 0.336212, 0.138543]
   [PASS] at the end of April it was gone: on 26 April the strength is within its error
@@ -58,13 +68,13 @@ Section 4: before and after
   [PASS] In the southern half of the circle the factor was 1.046 on that day and 1.081 on 2 December.  [1.04608, 1.0815]
   [PASS] Figure 2: in June 1973 and September 1977 a part of the plain is darker by about two thirds of the rise: 0.59 and 0.71
   [PASS] It ends 0.2 km north of C and holds 0.49 of the circle, and the next frames are missing  [0.193, 0.488995]
-  [PASS] The result, 1.14 +- 1.14, is unclear.  [1.14208, 1.14322]
+  [PASS] the result, 1.14 +- 1.14, is unclear.  [1.14208, 1.14322]
   [PASS] Test 8 is unclear by its rule, which asks for three errors
-  [PASS] The trend was chosen on 28 other places of the frame  [28]
+  [PASS] The surface was chosen on 28 other places of the frame  [28]
   [PASS] The result is 0.53 +- 0.15, with at most 0.33 at the other places.  [0.528749, 0.150714, 0.329545]
   [PASS] strength 1.14 +- 1.14; by a second measure 0.53 +- 0.15  [1.14208, 1.14322, 0.528749, 0.150714]
   [PASS] by the limits for the second measure the patch was there
-  [PASS] In blocks of 1 km the same measure gives 0.85 +- 0.29, and with other trends 0.55 to 1.14.  [0.852177, 0.290833, 0.545382, 1.13517]
+  [PASS] In blocks of 1 km the same measure gives 0.85 +- 0.29, and with other surfaces 0.55 to 1.14.  [0.852177, 0.290833, 0.545382, 1.13517]
   [PASS] the sun stood 29 degrees high in the film, nearly as high as on 27 October (31) and much higher than on 2 December (22).  [29.17, 30.91, 21.8]
   [PASS] the factor is 1.095 to 1.144, against 1.091 to 1.102 on the same ground on 2 December.  [1.09471, 1.14392, 1.09098, 1.10191]
   [PASS] but it ends 18 to 30 km west of C.  [18, 30.1]
@@ -86,7 +96,7 @@ Section 5: the place of the test
   [PASS] moves to 22 km from C.  [22.4449]
   [PASS] Both marked the same spot in the image of 11 September 1976, 83 and 71 m from G0  [83.251, 71.2076]
   [PASS] both were about half sure of it
-  [PASS] On 10 October, 14 days after that test, a small disc around G0 with a radius of 2.2 km is brighter by a factor of 1.069 in Landsat.  [14, 2.1875, 1.06851]
+  [PASS] On 10 October, 14 days after the air test of 26 September, a small disc around G0 with a radius of 2.2 km is brighter by a factor of 1.069 in Landsat.  [14, 2.1875, 1.06851]
   [PASS] in both images of that day none of more than 500 other places has such a step
   [PASS] at the end of October most of it was gone: 0.32 and 0.11 are left
   [PASS] It changes our factor by only 0.003,  [0.00327852]
@@ -109,12 +119,16 @@ Section 6: natural causes
   [PASS] 304 of 10,460 places; limit 36 in 1,000, allowed 25  [304, 10460, 35.7145, 25]
   [PASS] at 304 of 10,460 places between two images  [304, 10460]
   [PASS] Test 5 is unclear by its rule: the limit is above 25 and the rate below 50 in 1,000
+  [PASS] In the 35 pairs of images with at most a hundredth of cloud by the catalogue the rate is 18 in 1,000, or 98 of 5,380 places, and in the others 41 in 1,000, or 206 of 5,080.  [35, 18.2156, 98, 5380, 40.5512, 206, 5080]
+  [PASS] we looked at 48 of the rises, drawn at random. By eye 30 are plainly of this kind and 4 more probably.  [48, 30, 4]
+  [PASS] they are different places among these rises
+  [PASS] 15 of them come from the 35 clear pairs, and 14 of these hold cloud, haze or a shadow all the same. 3 rises are plainly a change of the ground, 3 come from snow on mountains nearby, and 8 stay unclear.  [15, 35, 14, 3, 3, 8]
   [PASS] Of 368 windows of 80 by 75 km, the size that the first session had searched, 92 hold such a rise, 49 one as strong as ours.  [368, 92, 49]
   [PASS] the next clear image from the same orbit, which leaves 30 windows.  [30]
-  [PASS] Of the 304 rises, 131 have no later image and were counted as gone. Of the other 173, 70 lasted.  [304, 131, 173, 70]
+  [PASS] Of the 304 rises, 131 have no later image and were counted as gone, and of the other 173 only 70 lasted.  [304, 131, 173, 70]
   [PASS] With free centres 134 of the 368 windows hold such a rise.  [134, 368]
   [PASS] With points of the net as targets it is 201 among 6,551.  [201, 6551]
-  [PASS] Where at least 0.45, 0.60 and 0.70 of the window can carry a patch, there are 36 among 4,403, 12 among 2,912 and 10 among 2,073.  [0.45, 0.6, 0.7, 36, 4403, 12, 2912, 10, 2073]
+  [PASS] Where at least 0.45, 0.60 and 0.70 of the window can carry a patch, it is 36 among 4,403, 12 among 2,912 and 10 among 2,073.  [0.45, 0.6, 0.7, 36, 4403, 12, 2912, 10, 2073]
   [PASS] Here this share is 0.75.  [0.749506]
   [PASS] at the true target there is a rise within 8 km, and none more than 20 km away
   [PASS] A circle of the same size 17 km from C had a factor of 1.081 between 7 April and 31 May 1977, and one at 20 km had 0.889 between 14 March and 12 June 1973.  [16.8124, 1.0809, 19.7919, 0.888527]
@@ -124,8 +138,13 @@ Section 6: natural causes
   [PASS] five of these are as round
   [PASS] the model has one windy day from 27 October to 20 November 1976, the 12th of November
   [PASS] 12 November, 5 days before the test, with 7 hours above 10 m/s and gusts of 18 m/s.  [5, 7, 17.6]
-  [PASS] the weather stations 239 to 425 km away more than 10 m/s were reported on 15 days of this time  [239.202, 425.086, 15]
-  [PASS] Between 15 other pairs of clear images the factor never rose by more than 0.038, although 10 of them had more windy hours in the model, up to 75.  [15, 0.0383834, 10, 75]
+  [PASS] Weather stations 239 to 425 km away reported more than 10 m/s on 15 days of this time.  [239.202, 425.086, 15]
+  [PASS] Between 15 other pairs of clear images, more than a day apart and with weather data, the factor never rose by more than 0.038, although 10 of them had more windy hours in the model, up to 75.  [15, 0.0383834, 10, 75]
+  [PASS] The same lines make the largest rise between the other pairs of images in Section 6.1, 0.038. Without this pair it is 0.032.  [0.0383834, 0.0323918]
+  [PASS] this pair begins with the image of 26 November 1972
+  [PASS] From 11 to 28 September 1973 the factor rose by 0.060, and from 17 September 1977 to 13 November 1978 by 0.062.  [0.0601116, 0.0619703]
+  [PASS] no other pair without weather data rose as much
+  [PASS] From 2 to 3 March 1977, on neighbouring orbits, it rose by 0.05.  [0.0485006]
   [PASS] a new session was given the 68 images under random names  [68]
   [PASS] it put this patch first of eight, 1.1 km from C,  [1.08462]
   [PASS] first of 8 areas  [8]
@@ -139,13 +158,16 @@ Limitations, abstract, Table 1 and README
   [PASS] a round area 22 to 25 km across on China's test range, centred at 40.81 N, 89.76 E, became brighter in red light by a factor of 1.09  [22, 25.4062, 40.807, 89.7551, 1.09112]
   [PASS] The patch, 21 days before the test (a) and 15 days after it (b)  [21, 15]
   [PASS] The last clear image before the test is 21 days older  [21]
-  [PASS] Three days later the factor is 1.013 and the strength 0.31 +- 0.15. The high sun (61 degrees) may hide a change.  [1.01295, 0.309218, 0.146223, 61.01]
+  [PASS] Three days later the factor is 1.013 and the strength 0.31 +- 0.15.  [1.01295, 0.309218, 0.146223]
+  [PASS] Since 12 June it had risen by 0.032, but from 11 to 28 September, without a test, it rose by 0.060. The high sun (61 degrees) may hide a change.  [0.0323918, 0.0601116, 61.01]
+  [PASS] Their rules were fixed before the original files for each test were opened, but after the patch had been measured in 24 images.  [24]
+  [PASS] Their rules were fixed before the original files for each test were opened, but after the patch had been measured in 24 images.  [24]
   [PASS] Table 1: three tests passed, five unclear, none failed
   [PASS] holds the 68 usable images in red light  [68]
   [PASS] the 10,460 places and 135 maps of the natural changes  [10460, 135]
   [PASS] the results at its 28 places  [28]
-  [PASS] They need the original images, about 8.5 GB  [8.53]
+  [PASS] These need the original images, about 8.5 GB  [8.53]
   [PASS] but 22 serious and 27 smaller points  [22, 27]
   [PASS] one of them found a factor of 1.090, and the other, from two older files that it fetched itself, 1.092.  [1.09, 1.092]
 
-ALL 143 CHECKS PASSED
+ALL 165 CHECKS PASSED

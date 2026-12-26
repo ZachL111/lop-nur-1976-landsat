@@ -3,23 +3,25 @@
 November 1976".
 
 Recomputes the numbers of the paper from the files in data/ and compares them
-with those printed in lop-nur-1976-landsat.tex and in README.md. A printed
-number passes if the computed value rounds to it.
+with those printed in lop-nur-1976-landsat.tex, in README.md and in
+data/README.md. A printed number passes if the computed value rounds to it.
 
   Section 2  the images, the order of events, the tables behind the figures
-  Section 3  the change of 2 December 1976, its size and its colours, and the
-             snow of the weather model
+  Section 3  the change of 2 December 1976, its size and its colours, the
+             snow of the weather model and the rain at two stations
   Section 4  the factor and the strength on every date, and the film of
              20 November 1976
   Section 5  the places, the error areas, the small disc of October 1976
   Section 6  the natural changes, the wind, the look without dates
-  Others     limitations, abstract, Table 1, README
+  Others     limitations, abstract, Table 1, README, notes in data/README.md
 
 The numbers in data/from_the_record.csv cannot be recomputed from this
 package. They are only compared with the text. The strengths at the 28 other
-places of the film and between the older frames are read from tables as well.
-Not checked are quotations from the literature and the verdict on the claim,
-whose weights are in the working record that the paper names.
+places of the film and between the older frames are read from tables as well,
+and so is what the eye saw in 48 of the natural rises. Not checked are
+quotations from the literature, the points that data/README.md calls not
+checked, and the verdict on the claim, whose weights are in the working record
+that the paper names.
 
 Usage:
     python3 -I -B verify.py
@@ -68,6 +70,7 @@ def running_text(name):
 
 
 PAPER, README = running_text("lop-nur-1976-landsat.tex"), running_text("README.md")
+NOTES = running_text("data/README.md")
 
 
 def report(good, text):
@@ -398,6 +401,9 @@ def section_2(dates, record):
     printed("We call its centre, # N, # E,", *C_DEGREES)
     check("this is the point C of the program", math.dist(utm(*C_DEGREES), C) < 10)
 
+    known = record["images measured before the rules"], record["control dates among them"]
+    printed("the first session had measured # of the images in red light, nine control dates among them", known[0])
+    check("there were nine of them", known[1] == 9)
     events = table("order_of_events.csv")
     check("for all eight tests the rules were on GitHub before the data were opened, and the result came last",
           set(re.findall("[1-8]", " ".join(e["test"] for e in events))) == set("12345678") and all(
@@ -536,7 +542,7 @@ def section_3_snow():
         else:
             spells.append([day])
     longest = max(spells, key=len)
-    printed("snow on the ground at the patch on each of the # days from 8 November to 16 February.", len(longest))
+    printed("has snow at the patch on each of the # days from 8 November to 16 February.", len(longest))
     check("the first and the last of these days", (longest[0], longest[-1]) == ("1976-11-08", "1977-02-16"))
     on_images = [water[day] for day in ("1976-11-20", "1976-12-02", "1976-12-21", "1977-02-13")]
     printed("It is thin, # to # mm of water on the days of our images, and the model has # mm on 27 October too.",
@@ -548,10 +554,20 @@ def section_3_snow():
     printed("From then to 21 December its mean temperature is # degrees below zero.", -np.mean(air))
     gauges = table("rain_gauges.csv")
     away = {row["name"]: math.hypot(*km_from_c(float(row["lat"]), float(row["lon"]))) for row in gauges}
-    printed("The two nearest rain gauges, # and # km away, had neither rain nor snow", *sorted(away.values()))
+    printed("The two nearest rain gauges, # and # km away, measured neither rain nor snow in this time.",
+            *sorted(away.values()))
     days = {row["date"] for row in gauges}
     check("their values are zero on every day from 27 October to 21 December", len(gauges) == 2 * len(days) == 112 and
           (min(days), max(days)) == ("1976-10-27", "1976-12-21") and all(float(row["water_mm"]) == 0 for row in gauges))
+    nearer, other = sorted(away, key=away.get)
+    amounts = [(row["name"], row["date"], float(row["summary_water_mm"]))
+               for row in gauges if float(row["summary_water_mm"] or 0) > 0]
+    named = [(row["name"], row["date"], row["summary_water_mm"])
+             for row in gauges if row["summary_names_rain_or_snow"] == "yes"]
+    printed("Another file has # mm at the nearer one on 30 November", amounts[0][2])
+    check("this is its only amount, and it names rain without an amount at each station on one other day",
+          [entry[:2] for entry in amounts] == [(nearer, "1976-11-30")] and
+          sorted(named) == sorted([(nearer, "1976-11-15", ""), (other, "1976-11-08", "")]))
 
 
 # ---------------------------------------------------------------------------
@@ -566,9 +582,18 @@ def section_4_other_dates(dates):
     factors = [dates.factor[name] for name in shown.values()]
     printed("On # control dates that show at least a fifth of the circle the factor lies between # and #.",
             len(shown), min(factors), max(factors))
-    printed("# to # on # dates; one more at the limit", min(factors), max(factors), len(shown))
+    printed("# to # on # dates; a clouded one at the limit", min(factors), max(factors), len(shown))
     printed("on none of the # control dates was the place nearly as bright", len(shown))
     printed("On # other dates that show enough of the place it was never nearly as bright.", len(shown), where=README)
+    bad, change = "1972-11-26_151031", dates.matched["1972-11-26_151031"] - dates.reference
+    change = np.where(np.abs(change) <= 0.25 * dates.reference, change, np.nan)
+    without_lines = 1 + rise(change, dates.circle, dates.ring) / dates.level
+    lowest, next_lowest = sorted(factors)[:2]
+    printed("The factor of #, the lowest on a control date, comes from bad scan lines that our filter left in.",
+            dates.factor[bad], where=NOTES)
+    printed("Without the points that differ from the image of October 1976 by more than a quarter it is #. The next "
+            "lowest factor is #.", without_lines, next_lowest, where=NOTES)
+    check("it is the lowest", lowest == dates.factor[bad])
     measured = [name for name in dates.usable if math.isfinite(dates.strength[name])]
     others = {day: name for day, name in dates.best(measured, dates.seen).items()
               if name in dates.controls and day not in shown}
@@ -576,28 +601,49 @@ def section_4_other_dates(dates):
     check("Test 2 is unclear by its rule: exactly one control date reaches the limit, 22 November 1978",
           max(factors) < LIMIT and high == ["1978-11-22"])
     late = [(day, name) for day, name in sorted(dates.best(measured, dates.clear_share).items()) if day > "1978-10"]
-    printed("one of them reaches the limit, 22 November 1978 with # +- #.", *dates.with_error(dict(late)["1978-11-22"]))
-    printed("Their strengths are # +- #, # +- #, # +- # and # +- # on 4, 13 and 22 November and 1 December.",
-            *(value for _, name in late for value in dates.with_error(name)))
-    check("the days of these images",
+    printed("One of them reaches the limit, 22 November 1978 with # +- #.", *dates.with_error(dict(late)["1978-11-22"]))
+    check("late in 1978 there are four days with an image, and one of them is 22 November",
           [day for day, _ in late] == ["1978-11-04", "1978-11-13", "1978-11-22", "1978-12-01"])
-    enough = [(day, dates.strength[name]) for day, name in late if dates.clear_share[name] >= 0.1]
-    check("only that of 13 November has as much clear ground as the rule asks for, and its strength is below a third",
-          len(enough) == 1 and enough[0][0] == "1978-11-13" and enough[0][1] < 1 / 3)
-    strip = strengths_on_the_strip(dates)
-    values = [strip[day] for day, _ in late]
-    before = {day: value for day, value in strip.items() if day < "1976-11-17"}
-    printed("all four have more of the pattern, # to #, than any image from before the test. The most there is #,",
-            min(values), max(values), max(before.values()))
-    check("the most is in January 1973", max(before, key=before.get).startswith("1973-01"))
+    enough = [(day, name) for day, name in late if dates.clear_share[name] >= 0.1]
+    printed("Only that of 13 November has as much clear ground as the rule asks for, and by it, with # +- #, the patch "
+            "was temporary.", *dates.with_error(enough[0][1]))
+    check("it is the only one, and its strength is below a third",
+          [day for day, _ in enough] == ["1978-11-13"] and dates.strength[enough[0][1]] < 1 / 3)
+
+    # the strip of ground in the image of 22 November 1978
+    maps, clear = {day: dates.maps[name] for day, name in late}, [day for day, _ in late if day != "1978-11-22"]
+    strip = dates.zone & np.isfinite(maps["1978-11-22"])
+
+    def apart(day):
+        """How far the map of a day lies from the mean of the other clear images of late 1978, as a share of the rise
+        of the patch. A difference that is the same everywhere does not count."""
+        others = np.nanmean([maps[other] for other in clear if other != day], axis=0)
+        change = (maps[day] - others)[strip & np.isfinite(maps[day] - others)]
+        return rms(change - np.median(change)) / (dates.factor[DECEMBER] - 1) / dates.level
+
+    printed("There it differs from the three other images of late 1978 by # of the rise of the patch, these from "
+            "each other by at most #.", apart("1978-11-22"), max(map(apart, clear)))
+    east, on_strip = average(dates.east, BLOCK), strengths_on_the_strip(dates)
+    parts = [strengths_on_the_strip(dates, part) for part in (
+        east < -8, (east >= -8) & (east < 0), (east >= 0) & (east < 8), east >= 8)]
+    printed("More than 8 km east of C its strength is #, more than that of the patch.", parts[3]["1978-11-22"])
+    before = {day: value for day, value in on_strip.items() if day < "1976-11-17"}
+    printed("the three other images have #, # and # of the pattern, and no image from before the test has more than #",
+            *(on_strip[day] for day in clear), max(before.values()))
+    lowest = max(before, key=before.get)
+    check("that is an image of January 1973 with the sun as low", lowest.startswith("1973-01") and
+          min(dates.sun[name] for name in dates.usable if name.startswith(lowest)) < dates.sun["1978-11-22_151031"])
+    printed("It is # more than 8 km west of C, # and # in the next two parts of 8 km each, and # further east. In the "
+            "three other images no part has more than #.", *(part["1978-11-22"] for part in parts),
+            np.nanmax([part.get(day, math.nan) for part in parts for day in clear]), where=NOTES)
 
 
-def strengths_on_the_strip(dates):
-    """Strength for every day on the strip of ground that the image of 22 November 1978 shows."""
+def strengths_on_the_strip(dates, part=True):
+    """Strength for every day on the strip of ground that the image of 22 November 1978 shows, or on a part of it."""
     maps = {name: dates.maps[name] for name in dates.usable if math.isfinite(dates.strength[name])}
     maps[OCTOBER] = average(dates.reference, BLOCK)
     controls = [name for name in maps if name in dates.controls or name == OCTOBER]
-    strip, found = dates.zone & np.isfinite(maps["1978-11-22_151031"]), {}
+    strip, found = dates.zone & part & np.isfinite(maps["1978-11-22_151031"]), {}
     for name in maps:
         points = (strip & np.isfinite(maps[name])).sum()
         if name != DECEMBER and points >= 0.6 * strip.sum() and points > found.get(name[:10], (0, 0))[0]:
@@ -639,9 +685,10 @@ def section_4_low_sun(dates):
     def mean(values, names):
         return np.mean([values[name] for name in names])
 
-    printed("have a mean strength of #, the # others one of #.",
+    printed("have a mean strength of #, the # others #.",
             mean(dates.strength, low), len(high), mean(dates.strength, high))
-    printed("Its mean on the five dates is #.", mean(dates.factor, low))
+    printed("On the five control dates with the sun below 30 degrees the mean factor is #.", mean(dates.factor, low),
+            where=NOTES)
     check("there are five control dates with the sun below 30 degrees", len(low) == 5)
 
 
@@ -696,13 +743,13 @@ def section_4_film(dates, record):
     value = pattern_slope(against_older, december, distance < 22)
     elsewhere = [float(row["strength_against_older_film"]) for row in places if row["strength_against_older_film"]]
     error = max(rms([float(row["strength"]) for row in pairs]), rms(elsewhere))
-    printed("The result, # +- #, is unclear.", value, error)
+    printed("the result, # +- #, is unclear.", value, error)
     check("Test 8 is unclear by its rule, which asks for three errors", 0.25 < value < 3 * error)
 
     # the second measure: against Landsat, with a free trend of third degree
     second = film_strength(change, december, east, north, 3)
     others = [float(row["strength_against_landsat"]) for row in places]
-    printed("The trend was chosen on # other places of the frame", len(others))
+    printed("The surface was chosen on # other places of the frame", len(others))
     printed("The result is # +- #, with at most # at the other places.", second, rms(others), max(map(abs, others)))
     printed("strength # +- #; by a second measure # +- #", value, error, second, rms(others))
     check("by the limits for the second measure the patch was there", second >= 0.5 and second >= 3 * rms(others))
@@ -711,7 +758,7 @@ def section_4_film(dates, record):
     here = [film_strength(*blocks["km_0"].astype(float), block_east, block_north, degree) for degree in range(5)]
     elsewhere = [film_strength(*blocks[key].astype(float), block_east, block_north, 3)
                  for key in blocks.files if key != "km_0"]
-    printed("In blocks of 1 km the same measure gives # +- #, and with other trends # to #.",
+    printed("In blocks of 1 km the same measure gives # +- #, and with other surfaces # to #.",
             here[3], rms(elsewhere), min(here), max(here))
 
     # two later checks: the height of the sun, and the bright strip along the southern edge
@@ -850,8 +897,8 @@ def section_5_target(dates, places, at):
             *(1000 * math.dist((float(mark["km_east"]), float(mark["km_north"])), target) for mark in marks))
     check("both were about half sure of it", all(45 <= float(mark["sure_of_100"]) <= 55 for mark in marks))
     steps, radius, height = small_disc(dates, target)
-    printed("On 10 October, # days after that test, a small disc around G0 with a radius of # km is brighter by a "
-            "factor of # in Landsat.", days_between("1976-09-26", "1976-10-10"), radius, 1 + height)
+    printed("On 10 October, # days after the air test of 26 September, a small disc around G0 with a radius of # km is "
+            "brighter by a factor of # in Landsat.", days_between("1976-09-26", "1976-10-10"), radius, 1 + height)
     on_the_day = [steps[name] for name in steps if name.startswith("1976-10-10")]
     check("in both images of that day none of more than 500 other places has such a step",
           all(others > 500 and higher == 0 for _, others, higher in on_the_day))
@@ -931,6 +978,29 @@ def section_6_places(record):
     check("Test 5 is unclear by its rule: the limit is above 25 and the rate below 50 in 1,000",
           upper > 25 and high.mean() < 0.05)
 
+    # how much of this is cloud: by the catalogue, and by eye
+    clear = {row["pair"] for row in table("natural_pairs.csv") if max(int(row["cloud_of_first"]),
+                                                                      int(row["cloud_of_second"])) <= 1}
+    in_clear = np.array([row["pair"] in clear for row in rows])
+    printed("In the # pairs of images with at most a hundredth of cloud by the catalogue the rate is # in 1,000, or # "
+            "of # places, and in the others # in 1,000, or # of #.", len(clear & set(pairs)), *(value for part in (
+                in_clear, ~in_clear) for value in (1000 * high[part].mean(), high[part].sum(), part.sum())))
+    looked_at = table("natural_rises_by_eye.csv")
+    seen = [row["seen"] for row in looked_at]
+    plain, probable = seen.count("cloud, haze or shadow"), seen.count("probably cloud, haze or shadow")
+    printed("we looked at # of the rises, drawn at random. By eye # are plainly of this kind and # more probably.",
+            len(looked_at), plain, probable)
+    place = ("pair", "east_m", "north_m", "factor")
+    rises = {tuple(row[key] for key in place) for row, rose in zip(rows, high) if rose}
+    check("they are different places among these rises", len({tuple(row[key] for key in place) for row in looked_at}
+                                                             & rises) == len(looked_at))
+    clouded = [("cloud" in row["seen"]) for row in looked_at if row["pair"] in clear]
+    printed("# of them come from the # clear pairs, and # of these hold cloud, haze or a shadow all the same. # rises "
+            "are plainly a change of the ground, # come from snow on mountains nearby, and # stay unclear.",
+            len(clouded),
+            len(clear & set(pairs)), sum(clouded), *(seen.count(word) for word in (
+                "change of the ground", "snow on mountains nearby", "unclear")), where=NOTES)
+
     windows = {}
     for row, value in zip(rows, factor):
         windows.setdefault((row["pair"], row["window"]), []).append((value, row["still_there"] == "yes"))
@@ -943,7 +1013,7 @@ def section_6_places(record):
     printed("the next clear image from the same orbit, which leaves # windows.",
             sum(any(lasting for _, lasting in window) for window in windows))
     lasting, no_later = (sum(row["still_there"] == word for row in rows) for word in ("yes", "not seen again"))
-    printed("Of the # rises, # have no later image and were counted as gone. Of the other #, # lasted.",
+    printed("Of the # rises, # have no later image and were counted as gone, and of the other # only # lasted.",
             high.sum(), no_later, high.sum() - no_later, lasting)
 
 
@@ -991,7 +1061,7 @@ def section_6_free_centre():
     for least in (0, 0.45, 0.60, 0.70):
         counted += [least, (rises & quiet & (share >= least)).sum(), (quiet & (share >= least)).sum()]
     printed("With points of the net as targets it is # among #.", *counted[1:3])
-    printed("Where at least #, # and # of the window can carry a patch, there are # among #, # among # and # among #.",
+    printed("Where at least #, # and # of the window can carry a patch, it is # among #, # among # and # among #.",
             *counted[3::3], *(counted[k] for k in (4, 5, 7, 8, 10, 11)))
     printed("Here this share is #.", ours[0])
     check("at the true target there is a rise within 8 km, and none more than 20 km away", ours[1] and ours[2] < limit)
@@ -1053,23 +1123,36 @@ def section_6_wind(dates):
             days_between("1976-11-12", "1976-11-17"), windy.sum(), gust[windy].max())
     reports = [row for row in table("weather_stations.csv") if float(row["strongest_wind_m_s"] or 0) > 10]
     away = [math.hypot(*km_from_c(float(row["lat"]), float(row["lon"]))) for row in reports]
-    printed("the weather stations # to # km away more than 10 m/s were reported on # days of this time",
+    printed("Weather stations # to # km away reported more than 10 m/s on # days of this time.",
             min(away), max(away), len({row["date"] for row in reports}))
 
     best = dates.best([name for name in dates.usable if dates.seen[name] >= 0.2], dates.seen)
     factor = {**{day: dates.factor[name] for day, name in best.items()}, "1976-10-27": 1.0}
-    days, rises, windy_hours = sorted(factor), [], []
+    days, rises, windy_hours, pairs, no_weather = sorted(factor), [], [], [], {}
     for first, second in zip(days, days[1:]):
         between = (hours >= np.datetime64(first + "T04:00")) & (hours < np.datetime64(second + "T04:00"))
-        if days_between(first, second) > 1 and between.sum() == 24 * days_between(first, second):   # no weather missing
-            if first < "1976-11-17" <= second:
-                before_december = (wind[between] > 10).sum()
-            else:
-                rises.append(factor[second] - factor[first])
-                windy_hours.append((wind[between] > 10).sum())
-    printed("Between # other pairs of clear images the factor never rose by more than #, although # of them had more "
-            "windy hours in the model, up to #.",
+        if days_between(first, second) == 1:
+            continue
+        if between.sum() < 24 * days_between(first, second):
+            no_weather[first, second] = factor[second] - factor[first]
+        elif first < "1976-11-17" <= second:
+            before_december = (wind[between] > 10).sum()
+        else:
+            rises.append(factor[second] - factor[first])
+            windy_hours.append((wind[between] > 10).sum())
+            pairs.append(first)
+    printed("Between # other pairs of clear images, more than a day apart and with weather data, the factor never rose "
+            "by more than #, although # of them had more windy hours in the model, up to #.",
             len(rises), max(rises), sum(number > before_december for number in windy_hours), max(windy_hours))
+    printed("The same lines make the largest rise between the other pairs of images in Section 6.1, #. Without this "
+            "pair it is #.", max(rises), sorted(rises)[-2], where=NOTES)
+    check("this pair begins with the image of 26 November 1972", pairs[int(np.argmax(rises))] == "1972-11-26")
+    largest = [no_weather["1973-09-11", "1973-09-28"], no_weather["1977-09-17", "1978-11-13"]]
+    printed("From 11 to 28 September 1973 the factor rose by #, and from 17 September 1977 to 13 November 1978 by #.",
+            *largest, where=NOTES)
+    check("no other pair without weather data rose as much", sorted(no_weather.values())[-2:] == sorted(largest))
+    printed("From 2 to 3 March 1977, on neighbouring orbits, it rose by #.",
+            factor["1977-03-03"] - factor["1977-03-02"], where=NOTES)
 
 
 def section_6_look(dates):
@@ -1108,8 +1191,15 @@ def the_rest(dates, record, diameters):
     printed("The patch, # days before the test (a) and # days after it (b)", before, after)
     printed("The last clear image before the test is # days older", before)
     june = dates.with_strength(dates.usable)["1973-06-30"]
-    printed("Three days later the factor is # and the strength # +- #. The high sun (# degrees) may hide a change.",
-            dates.factor[june], *dates.with_error(june), dates.sun[june])
+    printed("Three days later the factor is # and the strength # +- #.", dates.factor[june], *dates.with_error(june))
+    clearest = dates.best([name for name in dates.usable if dates.seen[name] >= 0.2], dates.seen)
+    steps = [dates.factor[clearest[second]] - dates.factor[clearest[first]]
+             for first, second in (("1973-06-12", "1973-06-30"), ("1973-09-11", "1973-09-28"))]
+    printed("Since 12 June it had risen by #, but from 11 to 28 September, without a test, it rose by #. The high sun "
+            "(# degrees) may hide a change.", *steps, dates.sun[june])
+    for text in (PAPER, README):
+        printed("Their rules were fixed before the original files for each test were opened, but after the patch had "
+                "been measured in # images.", record["images measured before the rules"], where=text)
     results = re.findall(r"& (pass|unclear|fail) &", PAPER)
     check("Table 1: three tests passed, five unclear, none failed",
           [results.count(word) for word in ("pass", "unclear", "fail")] == [3, 5, 0])
@@ -1117,7 +1207,7 @@ def the_rest(dates, record, diameters):
     printed("the # places and # maps of the natural changes",
             len(table("natural_changes.csv.gz")), len(table("natural_pairs.csv")))
     printed("the results at its # places", len(table("film_places.csv")))
-    printed("They need the original images, about # GB", record["original images"])
+    printed("These need the original images, about # GB", record["original images"])
     printed("but # serious and # smaller points", record["reviews, serious points"], record["reviews, smaller points"])
     printed("one of them found a factor of #, and the other, from two older files that it fetched itself, #.",
             record["first review, factor"], record["second review, factor"])

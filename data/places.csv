@@ -1,7 +1,7 @@
 name,kind,lat,lon,km_east,km_north,half_axis_long_km,half_axis_short_km,long_axis_from_north_deg,holds_of_100,source
-"G0, target for air drops",target,40.786675,89.726231,-2.363,-2.338,,,,,"Zhang 2025, pages 10, 16 and 52, read in search extracts: 40 47 12.03 N, 89 43 34.43 E"
-"GZ-2, marker for air drops, 1970",target,40.78639,89.71278,-3.497,-2.405,,,,,CIA cables of 21 August and 15 September 1970: 40-47-11N 089-42-46E
-"GZ-3, tower, 1966",target,40.79694,89.82028,5.537,-0.947,,,,,CIA cable of 21 August 1970: 40-47-49N 089-49-13E
+"G0, target for air drops",target,40.786675,89.726231,-2.363,-2.338,,,,,"Zhang 2026, pages 10, 16 and 52, read in search extracts: 40 47 12.03 N, 89 43 34.43 E"
+"GZ-2, marker for air drops, 1970",target,40.78639,89.71278,-3.497,-2.405,,,,,"CIA cable of 15 September 1970, page 1: 40-47-11N 089-42-46E, air drop marker being refurbished on 22 August 1970. The cable of 21 August 1970, page 2, has the same position"
+"GZ-3, tower, 1966",target,40.79694,89.82028,5.537,-0.947,,,,,"CIA cable of 21 August 1970, page 2: 40-47-49N 089-49-13E, without a word about a test. Wikipedia lists the tower test of 28 December 1966 at 40.7989 N 89.8216 E, 0.24 km away"
 Test of 16 October 1964,test,40.8152,89.7925,3.128,1.005,,,,,"Gupta and Rich 1996, abstract"
 Test of 27 June 1973,test,40.7985,89.8091,4.588,-0.804,,,,,"Gupta 1995, page 211, found in Landsat pictures of 12 and 30 June 1973"
 Gupta 1995,"seismic, 17 November 1976",40.696,89.627,-10.436,-12.661,12.35,3.0,141.44,95,"Gupta 1995, Tables 2 and D.1"

@@ -31,16 +31,17 @@ Where no other source is named, the values were measured in the images of Landsa
 | `film_pairs.csv` | 6 | Strength of the pattern between pairs of older film frames |
 | `film_marks.csv` | 2 | The spot that two AI sessions marked in the film of 11 September 1976, and how sure they were |
 | `natural_changes.csv.gz` | 10,460 | Test 5: the factor at every place of the net of 10 km, the pair of images and the window of 80 by 75 km, and whether a rise is still there in the next clear image |
-| `natural_pairs.csv` | 135 | The pairs of images, the place of their maps in UTM coordinates, and whether the test of 1976 lies between them |
+| `natural_pairs.csv` | 135 | The pairs of images, the cloud number of the catalogue for each image in hundredths, the place of their maps in UTM coordinates, and whether the test of 1976 lies between them |
+| `natural_rises_by_eye.csv` | 48 | What one AI session saw in 48 of the 304 rises, see the notes below |
 | `natural_shapes.csv` | 291 | How round the rises are: the share of the change map that a flat disc explains. The window `the patch` is the patch itself |
 | `places.csv` | 16 | The target, places of tests, and positions from earthquake stations with their error areas (half axes, direction, and in how many of 100 cases the area should hold the true place), each with its source |
 | `look_without_dates.csv` | 8 | The areas that a session named for Test 6, with the dates that it gave |
 | `weather_model.csv.gz` | 13,128 | ERA5 at the patch for every hour from October 1972 to July 1973 and from October 1976 to May 1977: temperature, wind at 10 m and gusts |
 | `snow_model.csv` | 165 | ERA5: snow on the ground at the patch at 04:00 UTC, in mm of water |
 | `weather_stations.csv` | 275 | Global Surface Summary of the Day: strongest wind of the day at 11 stations from 27 October to 20 November 1976 |
-| `rain_gauges.csv` | 112 | Global Historical Climatology Network Daily: rain and snow at the two nearest gauges from 27 October to 21 December 1976 |
+| `rain_gauges.csv` | 112 | Rain and snow at the two nearest gauges from 27 October to 21 December 1976: the amount in the Global Historical Climatology Network Daily (`water_mm`), and the amount and the sign for rain or snow in the Global Surface Summary of the Day (`summary_`) |
 | `order_of_events.csv` | 10 | For every test the time on 24 December 2026 when its rules reached GitHub, when its data were opened and when the result was committed. The first is GitHub's own record, the second our own list, and the third from the history of the repository |
-| `from_the_record.csv` | 17 | Numbers of the paper that cannot be computed from this package, and where they are found. The file names are those of the working record in commit [1660b2e](https://github.com/ZachL111/lop-nur-1976-landsat/tree/1660b2ef67f6e899468ea0358fecd753a93b7415) |
+| `from_the_record.csv` | 19 | Numbers of the paper that cannot be computed from this package, and where they are found. The file names are those of the working record in commit [1660b2e](https://github.com/ZachL111/lop-nur-1976-landsat/tree/1660b2ef67f6e899468ea0358fecd753a93b7415) |
 
 ## Steps before these files
 
@@ -57,10 +58,61 @@ size and checksum of every original file.
 | `colour_controls.csv` | Measuring the four bands on the control dates |
 | `film_1976-11-20.npz`, `film_blocks.npz`, `film_places.csv`, `film_pairs.csv` | Lining up the film with Landsat, matching its brightness, and measuring at the other places and between the older frames |
 | `natural_*` | Choosing the ground that can carry a patch, measuring 705 images of the deserts, about 6 GB, and fitting the discs |
-| `film_marks.csv`, `look_without_dates.csv` | The looks themselves |
+| `film_marks.csv`, `look_without_dates.csv`, `natural_rises_by_eye.csv` | The looks themselves |
 | `places.csv` | Reading the sources |
 | `weather_*`, `snow_model.csv`, `rain_gauges.csv` | Only the choice of days and columns |
 | `from_the_record.csv` | Everything behind the number |
+
+## Notes that the paper leaves out
+
+The program checks the measured numbers in these notes:
+
+- **Bad scan lines.** The factor of 0.954, the lowest on a control date, comes from bad scan lines that our
+  filter left in. The date is 26 November 1972. Without the points that differ from the image of October
+  1976 by more than a quarter it is 1.00. The next lowest factor is 0.964. The same lines make the largest
+  rise between the other pairs of images in Section 6.1, 0.038. Without this pair it is 0.032.
+- **22 November 1978.** Thin cloud and its shadows lie on the whole strip of ground in this image, so its
+  strength changes from part to part. It is 0.08 more than 8 km west of C, 0.73 and 1.06 in the next two parts
+  of 8 km each, and 1.62 further east. In the three other images no part has more than 0.72. The difference
+  in Section 4.1 is the root mean square over blocks of 1 km, against the mean of the other images. A
+  difference that is the same everywhere does not count.
+- **Wind.** The sentence on 15 other pairs of images in Section 6.1 leaves out the pairs for which this folder
+  has no weather. From 11 to 28 September 1973 the factor rose by 0.060, and from 17 September 1977 to
+  13 November 1978 by 0.062. It also leaves out successive days. From 2 to 3 March 1977, on neighbouring
+  orbits, it rose by 0.05. That is the error of a single date and hardly a change of the ground.
+- **Low sun.** On the five control dates with the sun below 30 degrees the mean factor is 0.994. So the low
+  sun raises the strengths of these dates, but not their factors.
+- **Natural rises by eye.** After the verdict 48 of the 304 rises were drawn with NumPy, as the first 48 of
+  `default_rng(19761117).permutation(304)`, counted in the order of `natural_changes.csv.gz`. One AI session
+  looked at both images of each without the cloud number of the catalogue, and then a second time at the
+  doubtful ones. 15 of them come from the 35 clear pairs, and 14 of these hold cloud, haze or a shadow all the
+  same. 3 rises are plainly a change of the ground, 3 come from snow on mountains nearby, and 8 stay unclear.
+  So the catalogue overlooks thin cloud, and the count in the clear pairs is still too high.
+
+These are not checked by the program:
+
+- **Rain on 30 November 1976.** The summary has 7.9 mm at Tikanlik, the other file has nothing. The
+  [raw reports](https://noaa-global-hourly-pds.s3.amazonaws.com/1976/51765099999.csv) of the station give 8 mm
+  once. But all six of that day have a clear or almost clear sky, a visibility of 40 km and no sign of rain or
+  snow. So the amount is probably a coding error. By the raw reports the light rain is a slight shower at
+  Ruoqiang on 8 November and drizzle or snow grains at Tikanlik on 15 November.
+- **Dust.** The raw reports from 27 October to 2 December 1976 have dust in the air on 2 days at Tikanlik and
+  on 8 at [Ruoqiang](https://noaa-global-hourly-pds.s3.amazonaws.com/1976/51777099999.csv). The only dust
+  storm among them was at Ruoqiang on 30 November, when the film had probably shown the patch already. From
+  March to May 1976 both stations report raised dust or a storm on 5 to 15 days a month.
+- **Height of the sun in the film.** A first try gave 16 degrees and not 29, because the mountains lay up to
+  1.2 km off in our map of the film, far from the patch.
+- **Two ideas that gave nothing.** Dark ground gained more than bright ground, as under thin dust, but on the
+  control dates too. And no tail of the patch in the direction of the wind stands out.
+- **How far a bomb can miss.** That of June 1967 missed the target by 65 or 315 m, depending on the source
+  ([one](https://thebulletin.org/2024/04/the-short-march-to-chinas-hydrogen-bomb/),
+  [two](https://news.china.com/domestic/945/20251207/49052323.html)).
+- **The place for 1966.** The cable of 21 August 1970 gives the position and names no test. Wikipedia lists the
+  tower test of 28 December 1966 at 0.24 km from it.
+- **What could settle the question.** A full scan of the film frame D3C1212-400951F009 costs 30 dollars. Ten
+  earthquake stations in Central Asia have records of this test that were digitised
+  ([report](https://www.ldeo.columbia.edu/~richards/my_papers/AFRL-RV-PS-TR-2015-0089.pdf), page 89). And a
+  sharper count of natural patches would need rules fixed in advance and new images.
 
 ## The images in `../figures/`
 
@@ -111,6 +163,6 @@ All change maps use one scale of colours, from a factor of 0.8 (dark blue) over 
   [doi:10.1111/j.1365-246X.2011.05107.x](https://doi.org/10.1111/j.1365-246X.2011.05107.x); for the list
   of reference events the [IASPEI Reference Event List](https://doi.org/10.31905/32NSJF7V) and Bondar and
   McLaughlin (2009), Seismological Research Letters 80, 465 to 472.
-- **Target and places of tests:** Zhang (2025), Gupta (1995), Gupta and Rich (1996) and cables in the
+- **Target and places of tests:** Zhang (2026), Gupta (1995), Gupta and Rich (1996) and cables in the
   reading room of the CIA. The references are in the paper, and `places.csv` says which place is from which
   source.

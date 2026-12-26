@@ -103,13 +103,13 @@
 \begin{abstract}
 On 17~November 1976 China exploded a nuclear weapon of about 4~megatons in the air over its test range near Lop Nur. In a Landsat
 image taken 15~days later, a round patch of gravel plain on the range, 22 to 25~km across, is brighter in red light by a factor of
-1.09 than 21~days before the explosion. Eight tests ask whether the explosion made it. Their rules were fixed before
-their data were opened. Three were passed, five gave no clear answer, and none was failed. The change is real, has the colours of bright
-silt and not of snow, was probably there three days after the explosion, and had faded by the end of April 1977. We conclude that the
-explosion probably made the patch. This is not confirmed. The conclusion rests on one line of a book of 2025 that we could read only in
-search extracts. It gives the target for air drops, which lies inside the patch, as the place of this explosion. Without it the question
-would be open. Natural changes of this size occur in the deserts around, and also on the same plain. The positions from earthquake stations
-disagree, and the one that is listed as a reference lies 16~km away. A verifier recomputes the numbers from the data supplied with the paper.
+1.09 than 21~days before the explosion. Eight tests ask whether the explosion made it. Their rules were fixed before the original
+files for each test were opened, but after the patch had been measured in 24~images. Three tests were passed, five gave no clear answer,
+and none was failed. The change is real, has the colours of bright silt or of drying ground and not of snow, was probably there three days
+after the explosion, and had faded by the end of April 1977. We conclude that the explosion probably made the patch. This is not confirmed.
+The conclusion rests on one line of a recent book that we could read only in search extracts. It gives the target for air drops, which lies
+inside the patch, as the place of this explosion. Without it the question would be open. Natural changes of this size occur in the deserts around, and also on the same plain. The positions from earthquake stations
+disagree, and the one that is listed as a reference lies 16~km away. A verifier recomputes the numbers.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -181,8 +181,8 @@ The circles have radii of 10, 14 and 22~km. The white dot is the target for air 
 
 The archives hold 106~images of Landsat 1 to~3 that touch the patch, from October 1972 to December
 1978~\cite{landsat}. Of these 68, from 44~days, can be matched to that of 27~October 1976. We use red light (band~5), and for the colours also green (band~4)
-and near infrared light (bands 6 and~7). For the natural changes we took 705 further images of the deserts from 85.5 to 99.5~E and 38.5 to
-44~N. Of the film of the spy satellite KH-9 we used the small public versions, with points about 12~m apart~\cite{kh9}.
+and near infrared (bands 6 and~7). For the natural changes we took 705 further images of the deserts from 85.5 to 99.5~E and 38.5 to
+44~N. Of KH-9 spy film we used small public versions, with points about 12~m apart~\cite{kh9}.
 
 Each image is moved by whole points onto that of 27~October 1976, and bad scan lines are taken out. A straight line then matches its
 brightness to that image on the ground more than 22~km from~C.
@@ -191,18 +191,19 @@ within 10~km in October.
 
 Many images show only a part of the patch. For them we use the strength, which says how much of the pattern of 2~December is in the
 image, in blocks of about 1~km: 1 for all of it and 0 for nothing. The change is taken against the median of the control
-images, those from before the test and from more than six months after it. The error of a strength is the scatter of
-the same number on the control dates.
+images, those from before the test and from more than six months after it. The error of a strength is its scatter on the control dates.
 
 \subsection{Rules fixed beforehand}\label{sec:rules}
 
 Each of the eight tests had its question, its data and its limits for pass, fail and unclear in writing before its data were opened.
 The rules went to GitHub on 24~December 2026, into a private repository. Four additions followed, each before the
-measurement that it deals with. No rule was changed afterwards, although two turned out to be bad (Section~\ref{sec:natural}).
+measurement that it deals with. No rule was changed afterwards, although two turned out to be bad (Section~\ref{sec:natural}). But the
+first session had measured 24~of the images in red light, nine control dates among them, and we knew its numbers. So the pass of Test~1
+says only that the original files hold the same change.
 
 The rules also fix when the claim counts as supported or confirmed. For this the results (Table~\ref{tab:tests}) are combined with weights,
-for example for how often a test of this kind leaves such a mark. The weights are judgements, set before the tests but after the patch had
-been seen. We therefore give the verdict only in words, and Section~\ref{sec:conclusion} says how easily it changes.
+for example for how often a test of this kind leaves such a mark. They are judgements, set before the tests but after the patch had
+been seen. So we give the verdict only in words, and Section~\ref{sec:conclusion} says how easily it changes.
 
 \begin{table}[htbp]
 \centering
@@ -215,7 +216,7 @@ been seen. We therefore give the verdict only in words, and Section~\ref{sec:con
  & Question & Result & Main numbers \\
 \midrule
 1 & Is the change in the original files? & pass & factor 1.093 in two processings from two hosts \\
-2 & Is the place as bright on another date? & unclear & 0.954 to 1.033 on 27 dates; one more at the limit \\
+2 & Is the place as bright on another date? & unclear & 0.954 to 1.033 on 27 dates; a clouded one at the limit \\
 3 & When did the ground change? & unclear & clouds before it; at equal sun, strength $0.23\pm0.20$ \\
 4 & Snow or silt? & pass & snow fits worse, by 14.0 and 14.2 in chi-square \\
 5 & How often does nature do this? & unclear & 304 of 10,460 places; limit 36 in 1,000, allowed 25 \\
@@ -237,11 +238,11 @@ bright silt beside the plain and this ground. On 2 and 21~December snow fits wor
 On 2~December a white veil of haze also fits worse than silt, by~9. The colours do not say what happened to the ground.
 A rise by the same share in all bands, as from ground that dries, fits nearly as well as silt, with 3.9 and 5.3 against 1.4 and 2.8.
 
-A small doubt about snow remains. The weather model ERA5~\cite{era5} has snow on the ground at the patch on each of the 101~days from
+A small doubt about snow remains. The weather model ERA5~\cite{era5} has snow at the patch on each of the 101~days from
 8~November to 16~February. It is thin, 0.3 to 0.9~mm of water on the days of our images, and the model has 0.5~mm on 27~October
-too. From then to 21~December its mean temperature is 4~degrees below zero. The two nearest rain gauges, 175 and 239~km away, had neither rain nor snow in this time~\cite{ghcn}. Rain at the nearer one on
-30~November in another file is probably a coding error. Its raw reports show a clear sky~\cite{gsod}. A weak rest of the pattern was still there in
-March and April, when the model has none.
+too. From then to 21~December its mean temperature is 4~degrees below zero. The two nearest rain gauges, 175 and 239~km away, measured neither rain nor snow in this
+time~\cite{ghcn}. Another file has 7.9~mm at the nearer one on 30~November, probably a coding error, and names light rain at each on one
+other day~\cite{gsod}. A weak rest of the pattern was still there in March and April, when the model has no snow.
 
 \begin{figure}[t]
 \centering
@@ -260,8 +261,8 @@ March and April, when the model has none.
 }
 \end{tikzpicture}
 \caption{The same ground, 52 by 52~km, against the median of all control images, in the colours of Figure~\ref{fig:patch}(c). The circle has a radius
-of 10~km. Grey was not seen. On 21~December thin cloud lies north of it. In June 1973 and September 1977 a part of the plain is darker, by about two
-thirds of the rise of the patch.}
+of 10~km. Grey was not seen. On 21~December thin cloud lies north of the circle, and on 22~November 1978 cloud and shadow lie on what is seen.
+In June 1973 and September 1977 a part of the plain, also inside the circle, is darker, by about two thirds of the rise of the patch.}
 \label{fig:dates}
 \end{figure}
 
@@ -271,13 +272,13 @@ thirds of the rise of the patch.}
 
 Test~2 asked whether the place reaches a factor of 1.062, two thirds of the rise, on another date (Figure~\ref{fig:dates}). On 27~control
 dates that show at least a fifth of the circle the factor lies between 0.954 and 1.033. Dates that show less are judged by the
-strength, and one of them reaches the limit, 22~November 1978 with $0.77\pm0.21$. So the test is unclear.
+strength. One of them reaches the limit, 22~November 1978 with $0.77\pm0.21$. That image holds only the northern edge of the patch, under
+thin cloud, as we saw after the verdict. There it differs from the three other images of late 1978 by 0.55~of the rise of the patch, these
+from each other by at most~0.11. More than 8~km east of~C its strength is 1.62, more than that of the patch. So the test is unclear.
 
-That image holds only the northern edge of the patch. It is one of four from late 1978 that were to show whether the patch was still
-there. They do not agree. Their strengths are $0.35\pm0.32$, $0.14\pm0.15$, $0.77\pm0.21$ and $0.48\pm0.25$ on 4, 13 and 22~November and 1~December. Only
-that of 13~November has as much clear ground as the rule asks for, and by it the patch was temporary. But on the strip of ground seen on 22~November
-all four have more of the pattern, 0.39 to 0.79, than any image from before the test. The most there is 0.33,
-in January 1973 with the sun as low. We do not know why.
+The images of late 1978 were to show whether the patch was still there. Only that of 13~November has as much clear ground as the rule asks for, and
+by it, with $0.14\pm0.15$, the patch was temporary. But its northern edge was a little brighter than usual. On this strip the three other
+images have 0.39, 0.43 and 0.57 of the pattern, and no image from before the test has more than 0.33, that of January 1973 with the sun as low.
 
 Test~3 asked whether the patch was missing three days before the test. The images of 14 and 15~November are clouded there. It also asked
 whether the ground had changed at all. The strong signals of December come from images with a sun of 22~degrees or less, and an older mark that shows
@@ -314,22 +315,23 @@ After the test the patch faded (Figure~\ref{fig:strength}). Its strength was $0.
 neighbouring orbits, show how far single dates can be off. The patch may have faded faster than this, because thin cloud
 may reach into it on 21~December. In the southern half of the circle the factor was 1.046 on that day and 1.081 on 2~December.
 A part of the winter values may also come from the low sun alone. The five control dates with the sun below 30~degrees have a mean
-strength of 0.23, the 22~others one of 0.03. The factor does not show this. Its mean on the five dates is 0.994.
+strength of 0.23, the 22~others 0.03.
 
 \subsection{Three days after the test}\label{sec:film}
 
 A frame of KH-9 film was exposed on 20~November 1976, three days after the test (Figure~\ref{fig:film}). It ends 0.2~km north of~C
-and holds 0.49 of the circle, and the next frames are missing from the catalogue. Test~8 compares it with older film, which was poor, with clouds over~C and bright bands. The
-result, $1.14\pm1.14$, is unclear. A second measure, added before the frame was measured at~C, compares the film
-directly with Landsat of 27~October and leaves a smooth trend free. It could count only against the claim. The trend was chosen on
-28~other places of the frame, where the right answer is zero. The result is $0.53\pm0.15$, with at most 0.33 at the other places.
-This is too low, because the trend takes away a part of the patch and the points are finer than the blocks of all
-other strengths. In blocks of 1~km the same measure gives $0.85\pm0.29$, and with other trends 0.55 to 1.14. The 28~places overlap, so
-the true error is larger. So the patch was probably there three days after the test, at about full strength.
+and holds 0.49 of the circle, and the next frames are missing from the catalogue. Test~8 compares it with older film. This was poor, with clouds
+over~C and bright bands, and the result, $1.14\pm1.14$, is unclear.
+
+A second measure, added before the frame was measured at~C, compares the film
+directly with Landsat of 27~October. The two differ by a slow drift of brightness across the frame, so a smooth surface is fitted together with the
+pattern. This measure could count only against the claim. The surface was chosen on 28~other places of the frame, where the right answer is zero.
+The result is $0.53\pm0.15$, with at most 0.33 at the other places. This is too low, because the surface takes away a part of the patch and the points
+are finer than the blocks of all other strengths. In blocks of 1~km the same measure gives $0.85\pm0.29$, and with other surfaces 0.55 to 1.14. The
+28~places overlap, so the true error is larger. So the patch was probably there three days after the test, at about full strength.
 
 Two later checks support this and do not count in the verdict. By the light on the mountain slopes the sun stood 29~degrees
-high in the film, nearly as high as on 27~October (31) and much higher than on 2~December (22). A first try had given 16~degrees, because the
-mountains lay up to 1.2~km off in our map of the film. So the patch is not an old mark that
+high in the film, nearly as high as on 27~October (31) and much higher than on 2~December (22). So the patch is not an old mark that
 shows only at low sun. And with up to 4~km of the film's southern edge left out, where a strip is too bright, the factor is 1.095 to 1.144, against
 1.091 to 1.102 on the same ground on 2~December. Film of 6~November, before the test, could have refuted the claim, but it ends 18 to 30~km west of~C.
 
@@ -373,25 +375,24 @@ test. By a note most air bursts had their ground zero in the target circle, 160~
 (Figure~\ref{fig:places}), 3.3~km from~C and 2.6 to 2.8~km from the middle of the flat disc that fits the change best, which is known to about a
 kilometre. The rule of Test~7 asked for 8~km. So the test is passed, and this pass decides the verdict. It is weaker than it looks:
 \begin{enumerate}
-  \item It was hardly a risk for the claim. We knew from an American cable of 1970~\cite{cableaug} and from Wikipedia~\cite{wiki}, which
+  \item It was hardly a risk for the claim. We knew from an American cable of 1970~\cite{cables} and from Wikipedia~\cite{wiki}, which
     cites the same book, that the target for air drops lies inside the patch. All five places of tests and targets that we knew
     lie 3 to 6~km from~C. A US brief of May 1973 speaks of a further ground zero, whose place we do not know~\cite{pdb}.
   \item The rule was one-sided. A record far from~C needed a stated accuracy to count as a fail, a near one none. And we went on looking
     after a verdict that did not let us publish.
-  \item G0 is where the bomb was aimed, not where it burst. That of June 1967 missed the target by 65 or 315~m,
-    depending on the source~\cite{zhang2024,china1967}. The book tells of one that burst away from it in 1972 and of one that
-    failed and fell 6~km away in 1979.
+  \item G0 is where the bomb was aimed, not where it burst. The book tells of one bomb that burst away from the target in 1972 and of one
+    that failed and fell 6~km away in 1979.
   \item The book also gives G0 for the test of 27~June 1973, but Gupta found that test in Landsat images 7~km further east~\cite{gupta}.
     So the book is probably wrong there, and maybe about 1976 too. Gupta's place, 4.7~km from~C, is also in the patch. If the book is right, Gupta's
     seismic position of 1976, which he measured from that of 1973, moves to 22~km from~C.
 \end{enumerate}
 
-The target was in use that autumn. Two separate sessions were given KH-9 images without dates and without a word about tests. Both marked the
-same spot in the image of 11~September 1976, 83 and 71~m from G0, and were about half sure of it. A note had told the first the name of the
-range, and the second guessed it. The marking was probably made for the air test of 26~September 1976. Neither found
-the mark of a burst that counts. On 10~October, 14~days after that test, a small disc around G0 with a radius of 2.2~km is
-brighter by a factor of 1.069 in Landsat. None of more than 500 other places has such a step on that day. The film of 11~September cannot tell whether the disc was there
-before the test. At the end of October most of it was gone. It changes our factor by only 0.003, but it suggests that the use of the range can brighten this ground and that such a mark fades within weeks.
+The target was in use that autumn. Two separate sessions were given KH-9 images without dates and without a word about tests. One had been told the
+name of the range by a note, and the other guessed it. Both marked the same spot in the image of 11~September 1976, 83 and 71~m from G0, and were
+about half sure of it. Neither found the mark of a burst that counts. On 10~October, 14~days after the air test of 26~September, a small disc around G0
+with a radius of 2.2~km is brighter by a factor of 1.069 in Landsat. None of more than 500 other places has such a step on that day. The film of
+11~September cannot tell whether the disc was there before that test. At the end of October most of it was gone. It changes our factor by only 0.003,
+but it suggests that use of the range can brighten this ground and that such a mark fades in weeks.
 
 \begin{figure}[t]
 \centering
@@ -425,9 +426,9 @@ before the test. At the end of October most of it was gone. It changes our facto
   \addplot graphics[xmin=-2.083, xmax=1.917, ymin=-2.010, ymax=1.990] {figures/target_1976-09-11.png};
 \end{axis}
 \end{tikzpicture}
-\caption{(a)~Dots: the target G0, its marker of 1970, and the places of tests of 1964, 1966 and 1973. Crosses: positions of the test of 17~November 1976 from
-earthquake stations, the British one read from a drawing. Broken line: Gupta's error area. Dotted line: that of the bulletin of today, larger than
-the map. (b),~(c)~The target in KH-9 film, freshly marked shortly before the tests of 26~September 1976 and 17~September 1977, with blocks from the
+\caption{(a)~Dots: the target G0, its marker of 1970, and the places of tests of 1964, 1966 and 1973~\cite{guptarich,cables,wiki,gupta}. Crosses:
+positions of the test of 17~November 1976 from earthquake stations, the British one read from a drawing. Broken line: Gupta's error area. Dotted line: that of the bulletin of today, larger than
+the map. (b),~(c)~The target in KH-9 film, marked shortly before the tests of 26~September 1976 and 17~September 1977. The blocks come from
 compression.}
 \label{fig:places}
 \end{figure}
@@ -439,8 +440,8 @@ should hold the true place in 95 of 100~cases and holds neither C nor G0~\cite{g
 same position as a reference that is known to 5~km~\cite{isc}. If that is right, the bomb did not burst at G0, which is 13~km away. But it is
 Gupta's own position and no second measurement. The Centre's bulletin of 1995 and a US service have it 8 and 12~km west-southwest of~C, and a British study
 about 28~km southwest. The bulletin of today has it 16~km northeast. Its error area, about 126 by 40~km, should hold the true
-place in 90 of 100~cases and holds both C and G0~\cite{isc}. In Gupta's study five other air bursts lie 6 to 31~km from G0, each outside its error
-area, as we saw after the verdict. Either those bombs had other targets, or the error areas are too small.
+place in 90 of 100~cases and holds both C and G0~\cite{isc}. In Gupta's study five other air bursts lie 6 to 31~km from G0, and G0 lies outside the error area of
+each, as we saw after the verdict. Either they had other targets, or these areas are too small.
 
 \section{Natural causes}\label{sec:natural}
 
@@ -452,27 +453,31 @@ by as much. The upper limit of the rate is 36 in 1,000~places, and the rule
 allowed 25 for a pass. Of 368~windows of 80 by 75~km, the size that the first session had searched, 92 hold such a rise,
 49 one as strong as ours.
 
+This count includes thin cloud, haze and shadows, which the rule for clear ground lets pass. After the verdict we looked at 48 of the rises, drawn at
+random. By eye 30 are plainly of this kind and 4 more probably. In the 35~pairs of images with at most a hundredth of cloud by the catalogue
+the rate is 18 in 1,000, or 98 of 5,380 places, and in the others 41 in 1,000, or 206 of 5,080. So the ground changes less often than the full count
+says, but the test stays unclear.
+
 Two details helped the claim. The centre of our patch was chosen freely, while nature had to hit a fixed net of places 10~km apart.
-With free centres 134 of the 368~windows hold such a rise. And one of the rules was bad. It counts a rise only if it is still there in the
+With free centres 134 of the 368~windows hold such a rise. And one rule was bad. It counts a rise only if it is still there in the
 next clear image from the same orbit, which leaves 30~windows. Our own patch would not pass that. Of the 304~rises, 131 have
-no later image and were counted as gone. Of the other 173, 70 lasted. We saw this before the test ran and added a stricter count
-of all rises. The verdict needs both.
+no later image and were counted as gone, and of the other 173 only 70 lasted. We saw this before the test ran and added a stricter
+count of all rises. The verdict needs both.
 
 The same plain changes without a test too. A circle of the same size 17~km from~C had a factor of 1.081 between 7~April and
 31~May 1977, and one at 20~km had 0.889 between 14~March and 12~June 1973. Smaller spots change more. Within 5~km of a point,
 against the median of the control images, the factor reached 1.13 in the patch on 2~December 1976, but 1.16 on 14~March 1973 and 1.27 on
 7~April 1977 at the edge of the silt, 22 and 25~km from~C.
 
-After the verdict we counted how often nature makes such a rise within 8~km of a given point while the ground further out stays as quiet as here. With points
-of the net as targets it is 201 among 6,551. Where at least 0.45, 0.60 and 0.70 of the window can carry a patch, there are 36
-among 4,403, 12 among 2,912 and 10 among 2,073. Here this share is 0.75. The patch is also rounder than most natural ones. A flat disc explains 0.55 of its
-change map, against a median of 0.24 for 290~natural cases. Five of these are as round. None of this counts in the verdict.
+How often does nature make such a rise within 8~km of a point named beforehand, while the ground further out is as quiet as here? We counted this after
+the verdict. With points of the net as targets it is 201 among 6,551. Where at least 0.45, 0.60 and 0.70 of the window can carry a patch, it is 36
+among 4,403, 12 among 2,912 and 10 among 2,073. Here this share is 0.75. The patch is also rounder than most. A flat disc explains 0.55 of its
+change map, against a median of 0.24 for 290~natural cases. Five are as round. None of this counts in the verdict.
 
-Wind is the other natural cause to think of. Gupta writes of winds of 18 to 21~m/s on about 80~days a year~\cite{gupta}. In ERA5 one
-windy day falls between the last image without the patch and the film that shows it, 12~November, 5~days before the test, with 7~hours
-above 10~m/s and gusts of 18~m/s. At one or more of the weather stations 239 to 425~km away more than 10~m/s were reported on
-15~days of this time~\cite{gsod}. But stronger wind left no such patch at other times. Between 15~other pairs of clear images the
-factor never rose by more than 0.038, although 10 of them had more windy hours in the model, up to~75.
+Wind is the other natural cause to think of. Gupta writes of winds of 18 to 21~m/s on about 80~days a year~\cite{gupta}. ERA5 has one windy day between the last image without the patch and
+the film that shows it, 12~November, 5~days before the test, with 7~hours above 10~m/s and gusts of 18~m/s. Weather stations 239 to
+425~km away reported more than 10~m/s on 15~days of this time~\cite{gsod}. But stronger wind left no such patch at other times. Between 15~other pairs of clear images, more than a day
+apart and with weather data, the factor never rose by more than 0.038, although 10 of them had more windy hours in the model, up to~75.
 
 \subsection{A look without dates}\label{sec:look}
 
@@ -483,39 +488,41 @@ rule. The result stays unclear. The session was not without hints. A line of the
 It also named other changes on this plain, such as a bright area 26~km wide at the end of May 1977 and a dark one
 22~km wide in September 1977, and thought of drying ground, salt and moisture. We cannot rule these out.
 
-Two ideas gave nothing. Dark ground gained more than bright ground, as under thin dust, but on the control dates too. And no tail of the patch
-in the direction of the wind stands out.
-
 \section{Conclusion}\label{sec:conclusion}
 
 By the rules fixed beforehand the claim is supported. No test was failed, and results and weights together lie above the limit in both
-counts of natural changes. It is not confirmed, because that would have needed a pass in each of the first five tests. The verdict
-stands if the centre of a natural patch is as free as that of ours. But it is easily lost, as we found afterwards. It falls if, besides, only
-ground nearly as even as here can carry a natural patch, if the weight for a test of this kind leaving such a mark is halved, if the pass in
-Test~4 or in Test~7 counts half, if all passes count less, if the place is counted against the claim before the book is opened, or without the
-book. With all weights at their least favourable values, also fixed beforehand, the test would be the less likely cause.
-If the counts near a given point replace the weights for nature, place and book, the verdict stands with some of them only. The calculation is in the
-working record.
+counts of natural changes. It is not confirmed. That needs a pass in each of the first five tests and a higher limit, and the lower limit must
+hold even with the least favourable weights. With these, also set beforehand, the test would be the less likely cause.
 
-We conclude that the test probably made the patch. The change is real and has the colours of silt, not of snow. It was probably there three days after the test, it lies around the
-target of the range, and on none of the 27~control dates was the place nearly as bright. But the conclusion hangs on the book. Whoever does not
-accept that one line should regard the question as open.
+The verdict stands if the centre of a natural patch is as free as that of ours. But it is easily lost, as we found afterwards. It falls
+\begin{itemize}
+  \item if, besides, only ground nearly as even as here can carry a natural patch,
+  \item if the weight for a test of this kind leaving such a mark is halved,
+  \item if the pass in Test~4 or in Test~7 counts half, or if all passes count less,
+  \item if the place is counted against the claim before the book is opened, or without the book.
+\end{itemize}
+If the later counts of Section~\ref{sec:nature} replace the weights for nature, place and book, the verdict falls with the count over
+all points and stands with the three others, where the land is more like that here.
 
-Several things could settle it. The film of 20~November 1976, frame D3C1212-400951F009, can be ordered as a full scan for 30~dollars~\cite{kh9}. It shows
-things of about a metre, so it may tell the work of a blast from that of the wind. Whole pages of Zhang's book, the sixth chapter of Gupta's thesis, the
-digitised records of this test from ten earthquake stations in Central Asia~\cite{afrl}, and a sharper count of natural patches, fixed in advance and tried on
-new images, would help too. The best evidence would be a Chinese record of the burst point.
+We conclude that the test probably made the patch. The change is real and has the colours of bright silt or of drying ground, not of snow. It was
+probably there three days after the test, it lies around the target, and on none of the 27~control dates was the place nearly as bright.
+But the conclusion hangs on the book. Without that one line the question would be open.
+
+The best evidence would be a Chinese record of the burst point. The film of 20~November 1976 can be ordered as a full scan~\cite{kh9}, which shows
+things of about a metre and may tell the work of a blast from that of the wind. Whole pages of Zhang's book, the sixth chapter of Gupta's thesis and a
+sharper count of natural patches on new images would help too.
 
 \section{Limitations}\label{sec:limits}
 
 \begin{enumerate}
   \item Nature makes such patches, also on this plain. The last clear image before the test is 21~days older, and a windy day falls into this time.
   \item The other large air test with Landsat images left no such patch. That of 27~June 1973 had about 2.4~megatons and burst at about
-    7,000~feet~\cite{inr}. Three days later the factor is 1.013 and the strength $0.31\pm0.15$. The high sun (61~degrees) may hide a change.
+    7,000~feet~\cite{inr}. Three days later the factor is 1.013 and the strength $0.31\pm0.15$. Since 12~June it had risen by 0.032, but from 11 to
+    28~September, without a test, it rose by 0.060. The high sun (61~degrees) may hide a change.
   \item The book gives a target, and we read it only in extracts. We know no measured burst point, and the seismic position that is
     listed as a reference lies 16~km from~C.
-  \item The weather model has thin snow on every winter day on which the patch is seen. And in late 1978 its northern edge looks a little
-    as in December 1976.
+  \item The weather model has thin snow on every winter day on which the patch is seen. And in late 1978 its northern edge was brighter than in
+    any image from before the test.
   \item We do not know what made the ground brighter, and we have not modelled it. Our guess is dust raised by the blast, but
     silt brought by the wind would have the same colour.
   \item The centre and the circles were chosen after the change had been seen, and the earlier prediction of a mark had failed.
@@ -527,33 +534,28 @@ new images, would help too. The best evidence would be a Chinese record of the b
 \section{Data and verification}\label{sec:data}
 
 The directory \code{data/} holds the 68~usable images in red light, the images of October and December 1976 in all bands, change maps of the film, the
-10,460~places and 135~maps of the natural changes, the weather, the positions and the order of events. From these files the program \code{verify.py} recomputes
-the numbers of Sections~\ref{sec:change} to~\ref{sec:limits} and compares them with those printed in the source of this paper. It cannot check the steps
-before: the choice and the shift of the images, the lining up of the film, the sun's height in it, the results at its 28~places, and the maps of the
-natural changes. They need the original images, about 8.5~GB, and the programs of the working record. Nor can it check quotations from the literature.
+10,460~places and 135~maps of the natural changes, the weather, the positions and the order of events. From these files \code{verify.py} recomputes
+the numbers of Sections~\ref{sec:change} to~\ref{sec:limits} and compares them with the source of this paper. It cannot check quotations, nor the steps before: the choice and the shift of the images, the lining up of the film, the sun's height in it, the results at
+its 28~places, the maps of the natural changes and the look at 48 of them. These need the original images, about 8.5~GB.
 
 The rules of 24~December 2026 are the file \code{PREDICTIONS.md} in commit \code{14bbd72} of
-\href{https://github.com/ZachL111/lop-nur-1976-landsat}{github.com/ZachL111/lop-nur-1976-landsat}. The four additions are in \code{e39ed13},
-\code{1248f64}, \code{25ef280} and \code{c8bfdb0}. Commit \code{1660b2e} holds the working record: programs, file lists with checksums,
-weights and verdict in numbers, session reports and answers to both reviews. The notes of the session that found the patch are not public.
-
-The present Landsat files came by way of the Microsoft Planetary Computer, ERA5 by way of Open-Meteo and Google Research.
-This work contains modified Copernicus Climate Change Service information, 2026. Neither the
-European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
+\href{https://github.com/ZachL111/lop-nur-1976-landsat}{github.com/ZachL111/lop-nur-1976-landsat}. Commit \code{1660b2e} holds the working record: the
+four additions, programs, file lists with checksums, weights and verdict in numbers, session reports and answers to both reviews. The notes of the first
+session are not public.
 
 \section*{AI assistance and verification}
 \addcontentsline{toc}{section}{AI assistance and verification}
 
 Zachary J. Lewis is the sole author. The author credits \textbf{Claude Opus 5.6} (Anthropic) as AI research assistant. An AI session found the
-patch. Further sessions fixed the rules, fetched the data, wrote the programs, ran the tests, searched the literature and prepared the
-manuscript under the author's direction. Three separate sessions made the looks without dates. Two more were given the finished
-work and asked to refute it. They found no fatal error, but 22~serious and 27~smaller points. Both wrote that the verdict can stand, but
-not the text of that time. This led to corrections and to the later checks. With its own program one of them found
-a factor of 1.090, and the other, from two older files that it fetched itself, 1.092. This is a research preprint. It has not been
+patch. Others fixed the rules, fetched the data, wrote the programs, ran the tests, searched the literature and prepared the
+manuscript under the author's direction. Three more made the looks without dates. Two were asked to refute the
+finished work. They found no fatal error, but 22~serious and 27~smaller points, and wrote that the verdict can stand, but not the text of that time.
+With its own program one of them found a factor of 1.090, and the other, from two older files that it fetched itself, 1.092. One more session checked
+this paper. This led to corrections and to later checks. This is a research preprint. It has not been
 reviewed by a human expert, and nobody has been contacted.
 
 {\footnotesize\raggedright
-\begin{thebibliography}{23}
+\begin{thebibliography}{20}
 \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 
 \bibitem{telegadas}
@@ -575,7 +577,7 @@ Chinese nuclear test, memorandum, 17~November 1976.
 \bibitem{zhang}
 H.~Zhang,
 The Untold Story of China's Nuclear Weapon Development and Testing: A Technical History,
-MIT Press (2025). We read only extracts of pages 9, 10, 16, 52, 120, 128 and 129, in
+MIT Press (2026, on sale since November 2025). We read only extracts of pages 9, 10, 16, 52, 120, 128 and 129, in
 \href{https://books.google.com/books?id=3jGaEQAAQBAJ}{Google Books}.
 
 \bibitem{zimmerman}
@@ -625,8 +627,9 @@ Cloud Storage public datasets, among them Landsat Collection~1.
 \bibitem{era5}
 H.~Hersbach and others,
 The ERA5 global reanalysis,
-Q.\ J.\ R.\ Meteorol.\ Soc.\ \textbf{146} (2020), 1999--2049. We read the abstract.
-\doi{10.1002/qj.3803}.
+Q.\ J.\ R.\ Meteorol.\ Soc.\ \textbf{146} (2020), 1999--2049.
+\doi{10.1002/qj.3803}. We read the abstract. This work contains modified Copernicus Climate Change Service information, 2026.
+Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
 
 \bibitem{ghcn}
 M.~J.~Menne and others,
@@ -638,28 +641,22 @@ National Centers for Environmental Information,
 Global Surface Summary of the Day.
 \href{https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00516}{ncei.noaa.gov}.
 
-\bibitem{cableaug}
-Cable of 21~August 1970, CIA reading room, page~2, RDP78B03824A000700020004-4.
-\href{https://archive.org/details/cia-readingroom-document-cia-rdp78b03824a000700020004-4}{archive.org}.
+\bibitem{cables}
+CIA cables: 15~September 1970, page~1, with the marker,
+\href{https://archive.org/details/cia-readingroom-document-cia-rdp78b03824a000800030029-5}{RDP78B03824A000800030029-5};
+21~August 1970, page~2, positions only,
+\href{https://archive.org/details/cia-readingroom-document-cia-rdp78b03824a000700020004-4}{RDP78B03824A000700020004-4}.
 
 \bibitem{wiki}
 Wikipedia,
-\href{https://en.wikipedia.org/w/index.php?title=Operation_21-75&oldid=1393189214}{Operation 21-75}, version 1393189214 (read 24~December 2026).
+\href{https://en.wikipedia.org/w/index.php?title=Operation_21-75&oldid=1393189214}{Operation 21-75}, version 1393189214, and
+\href{https://en.wikipedia.org/w/index.php?title=List_of_nuclear_weapons_tests_of_China&oldid=1393009635}{List of nuclear weapons tests of China},
+version 1393009635 (read 24 and 26~December 2026).
 
 \bibitem{pdb}
 CIA,
 The President's Daily Brief, 26~May 1973, page~6, RDP79T00936A011600010047-7.
 \href{https://archive.org/details/cia-readingroom-document-0005993833}{archive.org}.
-
-\bibitem{zhang2024}
-H.~Zhang,
-The short march to China's hydrogen bomb,
-Bull.\ At.\ Sci.\ (11~April 2024).
-\href{https://thebulletin.org/2024/04/the-short-march-to-chinas-hydrogen-bomb/}{thebulletin.org}.
-
-\bibitem{china1967}
-Article on the aircraft of China's first hydrogen bomb, in Chinese (7~December 2025).
-\href{https://news.china.com/domestic/945/20251207/49052323.html}{news.china.com}.
 
 \bibitem{isc}
 International Seismological Centre,
@@ -670,12 +667,6 @@ On-line Bulletin, event 706045,
 US Department of State,
 China explodes a hydrogen bomb, RSGN-12 (29~June 1973).
 \href{https://nsarchive2.gwu.edu/nukevault/ebb433/docs/13.pdf}{nsarchive2.gwu.edu}.
-
-\bibitem{afrl}
-P.~G.~Richards and others,
-Digitization of nuclear explosion seismograms from the former Soviet Union,
-report AFRL-RV-PS-TR-2015-0089 (2015), 89.
-\href{https://www.ldeo.columbia.edu/~richards/my_papers/AFRL-RV-PS-TR-2015-0089.pdf}{ldeo.columbia.edu}.
 
 \end{thebibliography}
 }

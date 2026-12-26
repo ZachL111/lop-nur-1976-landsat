@@ -19,30 +19,32 @@ The patch 21 days before the test (a) and 15 days after it (b), in false colour,
 its centre, at 40.81 N, 89.76 E. The full circle has a radius of 10 km. The white dot is the target for
 air drops.
 
-Eight tests ask whether the explosion made it. Their rules were fixed before their data were opened.
-Three were passed, five gave no clear answer, and none was failed. By the rules the claim is
-supported, but not confirmed, and this verdict is easily lost.
+Eight tests ask whether the explosion made it. Their rules were fixed before the original files for each
+test were opened, but after the patch had been measured in 24 images. Three tests were passed, five gave
+no clear answer, and none was failed. By the rules the claim is supported, but not confirmed, and this
+verdict is easily lost.
 
 - The change is in the original files. On 27 other dates that show enough of the place it was never
-  nearly as bright.
-- Its colours are those of bright silt, not of snow.
+  nearly as bright. The one date that comes near, 22 November 1978, is spoiled by thin cloud.
+- Its colours are those of bright silt or of drying ground, not of snow.
 - Film from a spy satellite probably shows the patch three days after the explosion. By the end of
   April 1977 it had faded.
 
 What speaks against it:
 
-- The conclusion rests on one line of a book of 2025 that we could read only in search extracts. It
+- The conclusion rests on one line of a recent book that we could read only in search extracts. It
   gives the target for air drops, which lies inside the patch, as the place of this explosion.
   Without it the question would be open.
 - Natural changes of this size occur in the deserts around, at 304 of 10,460 places between two
-  images, and also on the same plain.
+  images, though many of these are thin cloud or its shadow, and also on the same plain.
 - The positions from earthquake stations disagree, and the one that is listed as a reference lies
   16 km away.
 - A large air test of June 1973 left no such patch. An earlier AI session had predicted a mark of it,
   and nothing was there. Nobody had predicted this patch.
-- A weather model has a thin layer of snow at the patch from 8 November to 16 February.
-- In four images of late 1978 the northern edge of the patch looks a little as in December 1976. We do
-  not know why.
+- A weather model has a thin layer of snow at the patch from 8 November to 16 February, but it has some
+  on 27 October too, when there was no patch.
+- In late 1978 the northern edge of the patch was a little brighter than in any image from before the
+  test.
 
 What made the ground brighter is not known. We found no earlier report of the patch, but one source
 that we could read only in part may hold one.
@@ -54,13 +56,14 @@ that we could read only in part may hold one.
 | [lop-nur-1976-landsat.pdf](lop-nur-1976-landsat.pdf), [lop-nur-1976-landsat.tex](lop-nur-1976-landsat.tex) | The paper and its source |
 | [verify.py](verify.py), [verification.txt](verification.txt) | Program that recomputes the numbers in the paper, and its recorded output |
 | [requirements.txt](requirements.txt) | The one package that the program needs, NumPy |
-| [data/](data/README.md) | Landsat images of the place from 1972 to 1978, change maps of the film and of the deserts around, weather, positions and the order of events, with sources and terms |
+| [data/](data/README.md) | Landsat images of the place from 1972 to 1978, change maps of the film and of the deserts around, weather, positions and the order of events, with sources, terms and small points that the paper leaves out |
 | [figures/](figures) | The images in the figures of the paper, and the figure above |
 | [SHA256SUMS](SHA256SUMS) | File hashes for this copy |
 
 The rules of the eight tests and the whole working record are in earlier commits of this repository.
 The rules are the file `PREDICTIONS.md` in commit
-[14bbd72](https://github.com/ZachL111/lop-nur-1976-landsat/tree/14bbd723cbafd0ff1e08dc5400dbd32170745a56). Commit
+[14bbd72](https://github.com/ZachL111/lop-nur-1976-landsat/tree/14bbd723cbafd0ff1e08dc5400dbd32170745a56). Four
+additions are in `e39ed13`, `1248f64`, `25ef280` and `c8bfdb0`. Commit
 [1660b2e](https://github.com/ZachL111/lop-nur-1976-landsat/tree/1660b2ef67f6e899468ea0358fecd753a93b7415) holds the programs, the lists
 of the original files with their checksums, the weights and the verdict in numbers, and the answers
 to two reviews.
@@ -94,9 +97,9 @@ python3 -m venv .venv
 ```
 
 The program reads the files in `data/`, computes the numbers again and compares them with those
-printed in the paper and on this page. It takes about half a minute. It cannot check the steps
-before, such as the choice of the images and the lining up of the film.
-[data/README.md](data/README.md) lists them. Expected output is recorded in
+printed in the paper, on this page and in [data/README.md](data/README.md). It takes about half a
+minute. It cannot check the steps before, such as the choice of the images and the lining up of the
+film. They are listed in [data/README.md](data/README.md) too. Expected output is recorded in
 [verification.txt](verification.txt).
 
 ## Status and disclosure

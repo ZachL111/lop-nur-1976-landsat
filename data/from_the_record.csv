@@ -1,4 +1,6 @@
 what,value,unit,found_in
+images measured before the rules,24,,PREDICTIONS.md
+control dates among them,9,,PREDICTIONS.md
 images of the deserts,705,,data/manifest/wide_files.tsv
 "deserts, west",85.5,degrees east,PREDICTIONS.md
 "deserts, east",99.5,degrees east,PREDICTIONS.md

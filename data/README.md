@@ -19,9 +19,11 @@ before, and an empty field means that there is no value.
 
 ## Tables
 
+Where no other source is named, the values were measured in the images of Landsat and KH-9.
+
 | File | Rows | Contents |
 |---|---:|---|
-| `reflectance.csv` | 4 | Gain and offset from brightness to reflectance on 27 October 1976 for bands 4 to 7, the height of the sun, and the reflectance of snow |
+| `reflectance.csv` | 4 | Gain and offset from brightness to reflectance on 27 October 1976 for bands 4 to 7 and the height of the sun, from the metadata of the Landsat file, and the reflectance of snow that the rules assumed |
 | `colour_controls.csv` | 46 | Changes in four bands on the control dates, as reflectance: 12 dates for the test of 2 December, 13 for that of 21 December, and 21 for the comparison with haze (`veil`) |
 | `strength_by_date.csv` | 41 | Strength and error for every date, as in Figure 3, with the clear share of the ground within 12 km of C. The program computes this table again |
 | `film_by_distance.csv` | 12 | Mean factors by distance from C, as in Figure 4. Computed again as well |
@@ -35,8 +37,8 @@ before, and an empty field means that there is no value.
 | `look_without_dates.csv` | 8 | The areas that a session named for Test 6, with the dates that it gave |
 | `weather_model.csv.gz` | 13,128 | ERA5 at the patch for every hour from October 1972 to July 1973 and from October 1976 to May 1977: temperature, wind at 10 m and gusts |
 | `snow_model.csv` | 165 | ERA5: snow on the ground at the patch at 04:00 UTC, in mm of water |
-| `weather_stations.csv` | 275 | Strongest wind of the day at 11 stations from 27 October to 20 November 1976 |
-| `rain_gauges.csv` | 112 | Daily rain and snow at the two nearest gauges from 27 October to 21 December 1976 |
+| `weather_stations.csv` | 275 | Global Surface Summary of the Day: strongest wind of the day at 11 stations from 27 October to 20 November 1976 |
+| `rain_gauges.csv` | 112 | Global Historical Climatology Network Daily: rain and snow at the two nearest gauges from 27 October to 21 December 1976 |
 | `order_of_events.csv` | 10 | For every test the time on 24 December 2026 when its rules reached GitHub, when its data were opened and when the result was committed. The first is GitHub's own record, the second our own list, and the third from the history of the repository |
 | `from_the_record.csv` | 17 | Numbers of the paper that cannot be computed from this package, and where they are found. The file names are those of the working record in commit [1660b2e](https://github.com/ZachL111/lop-nur-1976-landsat/tree/1660b2ef67f6e899468ea0358fecd753a93b7415) |
 

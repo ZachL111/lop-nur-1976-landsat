@@ -15,9 +15,13 @@ explosion. The explosion probably made the patch. This is not confirmed.
 
 ![The patch before the test, after it, and the change in red light](figures/patch.png)
 
+The patch 21 days before the test (a) and 15 days after it (b), in false colour, and the change (c). C is
+its centre, at 40.81 N, 89.76 E. The full circle has a radius of 10 km. The white dot is the target for
+air drops.
+
 Eight tests ask whether the explosion made it. Their rules were fixed before their data were opened.
-Three were passed, five gave no clear answer, and none was failed. The rules, their weights and all
-results together give the verdict "supported, not confirmed", and it is easily lost.
+Three were passed, five gave no clear answer, and none was failed. By the rules the claim is
+supported, but not confirmed, and this verdict is easily lost.
 
 - The change is in the original files. On 27 other dates that show enough of the place it was never
   nearly as bright.

@@ -601,7 +601,7 @@ def section_4_other_dates(dates):
     check("Test 2 is unclear by its rule: exactly one control date reaches the limit, 22 November 1978",
           max(factors) < LIMIT and high == ["1978-11-22"])
     late = [(day, name) for day, name in sorted(dates.best(measured, dates.clear_share).items()) if day > "1978-10"]
-    printed("One of them reaches the limit, 22 November 1978 with # +- #.", *dates.with_error(dict(late)["1978-11-22"]))
+    printed("One of them reaches the limit, 22 November 1978 with # +- #, so by the rule the test is unclear.", *dates.with_error(dict(late)["1978-11-22"]))
     check("late in 1978 there are four days with an image, and one of them is 22 November",
           [day for day, _ in late] == ["1978-11-04", "1978-11-13", "1978-11-22", "1978-12-01"])
     enough = [(day, name) for day, name in late if dates.clear_share[name] >= 0.1]
@@ -626,14 +626,14 @@ def section_4_other_dates(dates):
     east, on_strip = average(dates.east, BLOCK), strengths_on_the_strip(dates)
     parts = [strengths_on_the_strip(dates, part) for part in (
         east < -8, (east >= -8) & (east < 0), (east >= 0) & (east < 8), east >= 8)]
-    printed("More than 8 km east of C its strength is #, more than that of the patch.", parts[3]["1978-11-22"])
+    printed("More than 8 km east of C its strength is #.", parts[3]["1978-11-22"])
     before = {day: value for day, value in on_strip.items() if day < "1976-11-17"}
     printed("the three other images have #, # and # of the pattern, and no image from before the test has more than #",
             *(on_strip[day] for day in clear), max(before.values()))
     lowest = max(before, key=before.get)
     check("that is an image of January 1973 with the sun as low", lowest.startswith("1973-01") and
           min(dates.sun[name] for name in dates.usable if name.startswith(lowest)) < dates.sun["1978-11-22_151031"])
-    printed("It is # more than 8 km west of C, # and # in the next two parts of 8 km each, and # further east. In the "
+    printed("More than 8 km west of C it is #, in the next two parts of 8 km each # and #, and further east #. In the "
             "three other images no part has more than #.", *(part["1978-11-22"] for part in parts),
             np.nanmax([part.get(day, math.nan) for part in parts for day in clear]), where=NOTES)
 
@@ -1001,6 +1001,8 @@ def section_6_places(record):
             len(clear & set(pairs)), sum(clouded), *(seen.count(word) for word in (
                 "change of the ground", "snow on mountains nearby", "unclear")), where=NOTES)
 
+    printed("But # of the # rises that we saw from the clear pairs are clouded too.", sum(clouded), len(clouded))
+
     windows = {}
     for row, value in zip(rows, factor):
         windows.setdefault((row["pair"], row["window"]), []).append((value, row["still_there"] == "yes"))
@@ -1150,6 +1152,16 @@ def section_6_wind(dates):
     largest = [no_weather["1973-09-11", "1973-09-28"], no_weather["1977-09-17", "1978-11-13"]]
     printed("From 11 to 28 September 1973 the factor rose by #, and from 17 September 1977 to 13 November 1978 by #.",
             *largest, where=NOTES)
+
+    def on_common_ground(first, second):
+        """The rise on the ground that both images show, without the points that differ by more than a quarter."""
+        before, after = dates.matched[best[first]], dates.matched[best[second]]
+        change = np.where(np.abs(after / before - 1) <= 0.25, after - before, np.nan)
+        return rise(change, dates.circle, dates.ring) / dates.level
+
+    printed("On the ground that both images show, without the points that differ by more than a quarter, the rises are "
+            "# and #.", on_common_ground("1973-09-11", "1973-09-28"), on_common_ground("1977-09-17", "1978-11-13"),
+            where=NOTES)
     check("no other pair without weather data rose as much", sorted(no_weather.values())[-2:] == sorted(largest))
     printed("From 2 to 3 March 1977, on neighbouring orbits, it rose by #.",
             factor["1977-03-03"] - factor["1977-03-02"], where=NOTES)
@@ -1194,8 +1206,8 @@ def the_rest(dates, record, diameters):
     printed("Three days later the factor is # and the strength # +- #.", dates.factor[june], *dates.with_error(june))
     clearest = dates.best([name for name in dates.usable if dates.seen[name] >= 0.2], dates.seen)
     steps = [dates.factor[clearest[second]] - dates.factor[clearest[first]]
-             for first, second in (("1973-06-12", "1973-06-30"), ("1973-09-11", "1973-09-28"))]
-    printed("Since 12 June it had risen by #, but from 11 to 28 September, without a test, it rose by #. The high sun "
+             for first, second in (("1973-06-12", "1973-06-30"), ("1977-05-13", "1977-05-31"))]
+    printed("Since 12 June it had risen by #, but from 13 to 31 May 1977, without a test, it rose by # too. The high sun "
             "(# degrees) may hide a change.", *steps, dates.sun[june])
     for text in (PAPER, README):
         printed("Their rules were fixed before the original files for each test were opened, but after the patch had "

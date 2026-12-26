@@ -45,15 +45,15 @@ Section 4: before and after
   [PASS] Without the points that differ from the image of October 1976 by more than a quarter it is 1.00. The next lowest factor is 0.964.  [0.9993, 0.964125]
   [PASS] it is the lowest
   [PASS] Test 2 is unclear by its rule: exactly one control date reaches the limit, 22 November 1978
-  [PASS] One of them reaches the limit, 22 November 1978 with 0.77 +- 0.21.  [0.769044, 0.210445]
+  [PASS] One of them reaches the limit, 22 November 1978 with 0.77 +- 0.21, so by the rule the test is unclear.  [0.769044, 0.210445]
   [PASS] late in 1978 there are four days with an image, and one of them is 22 November
   [PASS] Only that of 13 November has as much clear ground as the rule asks for, and by it, with 0.14 +- 0.15, the patch was temporary.  [0.136774, 0.145818]
   [PASS] it is the only one, and its strength is below a third
   [PASS] There it differs from the three other images of late 1978 by 0.55 of the rise of the patch, these from each other by at most 0.11.  [0.545582, 0.110854]
-  [PASS] More than 8 km east of C its strength is 1.62, more than that of the patch.  [1.61893]
+  [PASS] More than 8 km east of C its strength is 1.62.  [1.61893]
   [PASS] the three other images have 0.39, 0.43 and 0.57 of the pattern, and no image from before the test has more than 0.33  [0.386562, 0.427952, 0.5725, 0.331958]
   [PASS] that is an image of January 1973 with the sun as low
-  [PASS] It is 0.08 more than 8 km west of C, 0.73 and 1.06 in the next two parts of 8 km each, and 1.62 further east. In the three other images no part has more than 0.72.  [0.080641, 0.734837, 1.06367, 1.61893, 0.719287]
+  [PASS] More than 8 km west of C it is 0.08, in the next two parts of 8 km each 0.73 and 1.06, and further east 1.62. In the three other images no part has more than 0.72.  [0.080641, 0.734837, 1.06367, 1.61893, 0.719287]
   [PASS] Test 3: no image of 14 and 15 November 1976 can be used
   [PASS] images with a sun of 22 degrees or less  [21.8]
   [PASS] both with the sun 30 to 32 degrees high, gives a strength of 0.23 +- 0.20,  [29.56, 32.11, 0.229223, 0.1958]
@@ -123,6 +123,7 @@ Section 6: natural causes
   [PASS] we looked at 48 of the rises, drawn at random. By eye 30 are plainly of this kind and 4 more probably.  [48, 30, 4]
   [PASS] they are different places among these rises
   [PASS] 15 of them come from the 35 clear pairs, and 14 of these hold cloud, haze or a shadow all the same. 3 rises are plainly a change of the ground, 3 come from snow on mountains nearby, and 8 stay unclear.  [15, 35, 14, 3, 3, 8]
+  [PASS] But 14 of the 15 rises that we saw from the clear pairs are clouded too.  [14, 15]
   [PASS] Of 368 windows of 80 by 75 km, the size that the first session had searched, 92 hold such a rise, 49 one as strong as ours.  [368, 92, 49]
   [PASS] the next clear image from the same orbit, which leaves 30 windows.  [30]
   [PASS] Of the 304 rises, 131 have no later image and were counted as gone, and of the other 173 only 70 lasted.  [304, 131, 173, 70]
@@ -143,6 +144,7 @@ Section 6: natural causes
   [PASS] The same lines make the largest rise between the other pairs of images in Section 6.1, 0.038. Without this pair it is 0.032.  [0.0383834, 0.0323918]
   [PASS] this pair begins with the image of 26 November 1972
   [PASS] From 11 to 28 September 1973 the factor rose by 0.060, and from 17 September 1977 to 13 November 1978 by 0.062.  [0.0601116, 0.0619703]
+  [PASS] On the ground that both images show, without the points that differ by more than a quarter, the rises are 0.004 and 0.029.  [0.00393453, 0.0292209]
   [PASS] no other pair without weather data rose as much
   [PASS] From 2 to 3 March 1977, on neighbouring orbits, it rose by 0.05.  [0.0485006]
   [PASS] a new session was given the 68 images under random names  [68]
@@ -159,7 +161,7 @@ Limitations, abstract, Table 1 and README
   [PASS] The patch, 21 days before the test (a) and 15 days after it (b)  [21, 15]
   [PASS] The last clear image before the test is 21 days older  [21]
   [PASS] Three days later the factor is 1.013 and the strength 0.31 +- 0.15.  [1.01295, 0.309218, 0.146223]
-  [PASS] Since 12 June it had risen by 0.032, but from 11 to 28 September, without a test, it rose by 0.060. The high sun (61 degrees) may hide a change.  [0.0323918, 0.0601116, 61.01]
+  [PASS] Since 12 June it had risen by 0.032, but from 13 to 31 May 1977, without a test, it rose by 0.032 too. The high sun (61 degrees) may hide a change.  [0.0323918, 0.0321454, 61.01]
   [PASS] Their rules were fixed before the original files for each test were opened, but after the patch had been measured in 24 images.  [24]
   [PASS] Their rules were fixed before the original files for each test were opened, but after the patch had been measured in 24 images.  [24]
   [PASS] Table 1: three tests passed, five unclear, none failed
@@ -170,4 +172,4 @@ Limitations, abstract, Table 1 and README
   [PASS] but 22 serious and 27 smaller points  [22, 27]
   [PASS] one of them found a factor of 1.090, and the other, from two older files that it fetched itself, 1.092.  [1.09, 1.092]
 
-ALL 165 CHECKS PASSED
+ALL 167 CHECKS PASSED

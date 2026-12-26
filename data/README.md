@@ -72,13 +72,16 @@ The program checks the measured numbers in these notes:
   1976 by more than a quarter it is 1.00. The next lowest factor is 0.964. The same lines make the largest
   rise between the other pairs of images in Section 6.1, 0.038. Without this pair it is 0.032.
 - **22 November 1978.** Thin cloud and its shadows lie on the whole strip of ground in this image, so its
-  strength changes from part to part. It is 0.08 more than 8 km west of C, 0.73 and 1.06 in the next two parts
-  of 8 km each, and 1.62 further east. In the three other images no part has more than 0.72. The difference
+  strength changes from part to part. More than 8 km west of C it is 0.08, in the next two parts of 8 km
+  each 0.73 and 1.06, and further east 1.62. In the three other images no part has more than 0.72. The difference
   in Section 4.1 is the root mean square over blocks of 1 km, against the mean of the other images. A
   difference that is the same everywhere does not count.
 - **Wind.** The sentence on 15 other pairs of images in Section 6.1 leaves out the pairs for which this folder
   has no weather. From 11 to 28 September 1973 the factor rose by 0.060, and from 17 September 1977 to
-  13 November 1978 by 0.062. It also leaves out successive days. From 2 to 3 March 1977, on neighbouring
+  13 November 1978 by 0.062. The ground did not change that much. The images come from neighbouring orbits
+  and show different parts of the circle, and that of 28 September 1973 has many bad scan lines. On the
+  ground that both images show, without the points that differ by more than a quarter, the rises are 0.004
+  and 0.029. The sentence also leaves out successive days. From 2 to 3 March 1977, on neighbouring
   orbits, it rose by 0.05. That is the error of a single date and hardly a change of the ground.
 - **Low sun.** On the five control dates with the sun below 30 degrees the mean factor is 0.994. So the low
   sun raises the strengths of these dates, but not their factors.

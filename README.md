@@ -25,7 +25,8 @@ no clear answer, and none was failed. By the rules the claim is supported, but n
 verdict is easily lost.
 
 - The change is in the original files. On 27 other dates that show enough of the place it was never
-  nearly as bright. The one date that comes near, 22 November 1978, is spoiled by thin cloud.
+  nearly as bright. Among the dates that show less of it only one comes near, 22 November 1978, and thin
+  cloud spoils that image.
 - Its colours are those of bright silt or of drying ground, not of snow.
 - Film from a spy satellite probably shows the patch three days after the explosion. By the end of
   April 1977 it had faded.
@@ -36,7 +37,7 @@ What speaks against it:
   gives the target for air drops, which lies inside the patch, as the place of this explosion.
   Without it the question would be open.
 - Natural changes of this size occur in the deserts around, at 304 of 10,460 places between two
-  images, though many of these are thin cloud or its shadow, and also on the same plain.
+  images, though by eye most of these are thin cloud, haze or shadow, and also on the same plain.
 - The positions from earthquake stations disagree, and the one that is listed as a reference lies
   16 km away.
 - A large air test of June 1973 left no such patch. An earlier AI session had predicted a mark of it,
